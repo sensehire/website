@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+.lighthouse/
+.DS_Store
+# Kept locally, never in this public repository: internal documents (benchmark, audit, readiness,
+# feature-to-code traceability) and the screenshot capture tools. The site builds without them.
+project-docs/
+tools/product-shots/

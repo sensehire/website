@@ -1,0 +1,28 @@
+{
+  "name": "sensehire-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SenseHire marketing website \u2014 static site generated into docs/ (GitHub Pages root).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch --serve",
+    "serve": "node tools/serve.mjs docs 4321",
+    "check": "node tools/check-site.mjs",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "lighthouse": "node tools/lighthouse.mjs",
+    "images": "node tools/images.mjs",
+    "brand-assets": "node tools/brand-assets.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "1.60.0",
+    "esbuild": "^0.28.2",
+    "lighthouse": "^12.2.0",
+    "sharp": "^0.35.5"
+  }
+}

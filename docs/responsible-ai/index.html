@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0+4FyEI1G3mHPnUuNk8L8EMM/nP94vVGFU/Sn9Vn1aw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Responsible AI in Hiring | SenseHire</title>
+<meta name="description" content="What the AI in SenseHire does and does not do: people make every decision, scores cite their evidence, emotion is not scored, limits are stated.">
+<link rel="canonical" href="https://sensehire.ai/responsible-ai/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080C18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SenseHire">
+<meta property="og:title" content="Responsible AI in Hiring">
+<meta property="og:description" content="What the AI in SenseHire does and does not do: people make every decision, scores cite their evidence, emotion is not scored, limits are stated.">
+<meta property="og:url" content="https://sensehire.ai/responsible-ai/">
+<meta property="og:image" content="https://sensehire.ai/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/brand/sensehire-mark-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('sensehire-site-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.remove('light','dark');d.classList.add(t,'js')})();</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=ec10711dc6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sensehire.ai/"},{"@type":"ListItem","position":2,"name":"Responsible AI","item":"https://sensehire.ai/responsible-ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the AI decide who gets hired?","acceptedAnswer":{"@type":"Answer","text":"No. The evaluation produces a score and a recommendation as decision support. A recruiter review, a manager review and a final decision are each recorded by a person, and a decision that differs from the AI recommendation is stored with the reviewer's reason. There is no automatic rejection anywhere in the product."}},{"@type":"Question","name":"Is the AI free of bias?","acceptedAnswer":{"@type":"Answer","text":"We do not claim that, and you should be wary of anyone who does. What the product does: every candidate for a role gets the same template and rubric, graded scores cite the words they rest on, reviewers must give a reason to override a recommendation, and an adverse-impact monitor (the four-fifths rule) is built in, although it needs demographic data that the product does not collect today. No independent bias audit has been published yet."}},{"@type":"Question","name":"Do you analyse emotion or facial expressions?","acceptedAnswer":{"@type":"Answer","text":"Emotion, sentiment and deception are not scored and are not shown to reviewers; reports mark such signals \"not measured\". Face tracking is used for integrity checks such as face presence and where the candidate is looking. If a candidate opts in to the optional biometric analysis, the browser can also estimate expression-based signals during the interview; they do not affect the score. Server-side face analytics were retired by an architecture decision."}},{"@type":"Question","name":"Do integrity flags affect the score?","acceptedAnswer":{"@type":"Answer","text":"Yes, and the report shows how. Integrity is one of the six competencies. Each recorded incident takes points off the integrity score, low-severity incidents fewer than others, and a low integrity score reduces the overall score. An answer that could not be verified as the candidate's own voice is withheld from scoring and caps the recommendation. Every incident is listed with its evidence for a reviewer to adjudicate, and the product tells reviewers not to take adverse action on signals alone."}},{"@type":"Question","name":"What do candidates consent to?","acceptedAnswer":{"@type":"Answer","text":"Before the interview starts, candidates are asked to consent to recording, AI-assisted evaluation, browser telemetry and identity photos. Biometric face analysis and screen sharing are separate, optional and off by default. Consent is recorded per purpose and can be withdrawn later from the candidate's settings."}},{"@type":"Question","name":"Can a candidate contest an integrity flag?","acceptedAnswer":{"@type":"Answer","text":"Yes. A candidate can submit an appeal with an explanation. It goes to the reviewer and never changes a decision automatically."}}]}</script>
+
+
+</head>
+<body data-sales-email="sales@sensehire.ai">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" data-header>
+  <div class="container container--wide site-header__bar">
+    <a class="brand" href="/" aria-label="SenseHire home"><img src="/assets/img/brand/sensehire-logo-195.png" srcset="/assets/img/brand/sensehire-logo-390.png 2x, /assets/img/brand/sensehire-logo-585.png 3x" alt="SenseHire" width="195" height="24" fetchpriority="low"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul role="list">
+        <li data-menu>
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-platform">Platform<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="menu-platform" hidden>
+          <div class="container container--wide mega__inner">
+            <div class="mega__groups" style="--cols:3">
+              <div class="mega__group">
+                <p class="mega__label" id="menu-platform-interview">Interview and assess</p>
+                <ul aria-labelledby="menu-platform-interview">
+                  <li><a class="mega__link" href="/platform/ai-interviews/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/></svg></span>
+                    <span><span class="mega__title">AI Interviews</span><span class="mega__desc">Structured voice interviews with an on-screen interviewer</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/technical-assessments/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+                    <span><span class="mega__title">Coding and Whiteboard</span><span class="mega__desc">Run code against hidden tests and sketch designs, in the same session</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/interview-integrity/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h.01M15 9h.01"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></span>
+                    <span><span class="mega__title">Interview Integrity</span><span class="mega__desc">Identity, voice and environment checks, each with evidence</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/evaluation-reports/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+                    <span><span class="mega__title">Evaluation Reports</span><span class="mega__desc">Rubric scores with cited answers, decided by a reviewer</span></span>
+                  </a></li>
+                </ul>
+              </div><div class="mega__group">
+                <p class="mega__label" id="menu-platform-hire">Source and hire</p>
+                <ul aria-labelledby="menu-platform-hire">
+                  <li><a class="mega__link" href="/platform/candidate-management/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+                    <span><span class="mega__title">Candidate Management</span><span class="mega__desc">CV parsing, requisitions, shortlists, drives and outreach</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/talent-intelligence/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+                    <span><span class="mega__title">Talent Intelligence</span><span class="mega__desc">A map of where skills are, and who fits each role</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/analytics/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-8"/></svg></span>
+                    <span><span class="mega__title">Analytics and Reporting</span><span class="mega__desc">Role dashboards and an assistant that answers in numbers</span></span>
+                  </a></li>
+                </ul>
+              </div><div class="mega__group">
+                <p class="mega__label" id="menu-platform-plan">Plan and govern</p>
+                <ul aria-labelledby="menu-platform-plan">
+                  <li><a class="mega__link" href="/platform/workforce-intelligence/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+                    <span><span class="mega__title">Workforce Intelligence</span><span class="mega__desc">Skills, gaps and build, buy or transfer decisions</span></span>
+                  </a></li><li><a class="mega__link" href="/platform/administration/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+                    <span><span class="mega__title">Administration and Privacy</span><span class="mega__desc">Roles, audit trail, consent and data requests</span></span>
+                  </a></li>
+                </ul>
+              </div>
+            </div>
+            <aside class="mega__feature" aria-label="Overview">
+              <p class="mega__label" style="margin-left:0">Overview</p>
+              <p class="h4" style="color:var(--text)">One platform, from requisition to workforce plan</p>
+              <p>See how interviewing, hiring and planning share the same candidates, skills and audit trail.</p>
+              <a class="link-arrow" href="/platform/" data-track="nav_feature" data-track-label="platform">Platform overview<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </aside>
+          </div>
+        </div>
+      </li><li data-menu>
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-solutions">Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="menu-solutions" hidden>
+          <div class="container container--wide mega__inner">
+            <div class="mega__groups" style="--cols:2">
+              <div class="mega__group">
+                <p class="mega__label" id="menu-solutions-teams">By team</p>
+                <ul aria-labelledby="menu-solutions-teams">
+                  <li><a class="mega__link" href="/solutions/enterprise-hiring/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
+                    <span><span class="mega__title">Enterprise Talent Acquisition</span><span class="mega__desc">Consistent first-round interviews across every requisition</span></span>
+                  </a></li><li><a class="mega__link" href="/solutions/gcc/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span>
+                    <span><span class="mega__title">Global Capability Centers</span><span class="mega__desc">Plan the centre, find the city, hire against the gap</span></span>
+                  </a></li><li><a class="mega__link" href="/solutions/technology-hiring/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span>
+                    <span><span class="mega__title">Technology Hiring</span><span class="mega__desc">Voice, code and system design assessed in one sitting</span></span>
+                  </a></li>
+                </ul>
+              </div><div class="mega__group">
+                <p class="mega__label" id="menu-solutions-programmes">By programme</p>
+                <ul aria-labelledby="menu-solutions-programmes">
+                  <li><a class="mega__link" href="/solutions/high-volume-hiring/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></span>
+                    <span><span class="mega__title">High-Volume and Campus Drives</span><span class="mega__desc">Interview a whole intake in scheduled waves</span></span>
+                  </a></li><li><a class="mega__link" href="/candidate-experience/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span>
+                    <span><span class="mega__title">Candidate Experience</span><span class="mega__desc">What candidates see, consent to and can practise</span></span>
+                  </a></li>
+                </ul>
+              </div>
+            </div>
+            <aside class="mega__feature" aria-label="Estimate">
+              <p class="mega__label" style="margin-left:0">Estimate</p>
+              <p class="h4" style="color:var(--text)">How many interviewer hours would this return?</p>
+              <p>A calculator with every assumption visible and editable. Estimates, not promises.</p>
+              <a class="link-arrow" href="/roi-calculator/" data-track="nav_feature" data-track-label="solutions">Open the ROI calculator<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </aside>
+          </div>
+        </div>
+      </li><li><a class="nav-link" href="/pricing/">Pricing</a></li><li data-menu>
+        <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-trust">Trust<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega" id="menu-trust" hidden>
+          <div class="container container--wide mega__inner">
+            <div class="mega__groups" style="--cols:3">
+              <div class="mega__group">
+                <p class="mega__label" id="menu-trust-trust">Trust</p>
+                <ul aria-labelledby="menu-trust-trust">
+                  <li><a class="mega__link" href="/security/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                    <span><span class="mega__title">Security and Privacy</span><span class="mega__desc">How data is isolated, encrypted, audited and erased</span></span>
+                  </a></li><li><a class="mega__link" href="/responsible-ai/" aria-current="page">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.9.6-1.9 1-3 1s-2.100-.4-3-1z"/><path d="m2 16 3-8 3 8c-.9.6-1.900 1-3 1s-2.100-.4-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+                    <span><span class="mega__title">Responsible AI</span><span class="mega__desc">What the AI scores, what it never does, and who decides</span></span>
+                  </a></li>
+                </ul>
+              </div><div class="mega__group">
+                <p class="mega__label" id="menu-trust-resources">Resources</p>
+                <ul aria-labelledby="menu-trust-resources">
+                  <li><a class="mega__link" href="/tour/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 14 9-14 9z"/></svg></span>
+                    <span><span class="mega__title">Product Tour</span><span class="mega__desc">Walk through the product with sample data</span></span>
+                  </a></li><li><a class="mega__link" href="/faq/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.100 9a3 3 0 0 1 5.800 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+                    <span><span class="mega__title">Questions and Answers</span><span class="mega__desc">Capabilities, deployment, data and pricing</span></span>
+                  </a></li>
+                </ul>
+              </div><div class="mega__group">
+                <p class="mega__label" id="menu-trust-company">Company</p>
+                <ul aria-labelledby="menu-trust-company">
+                  <li><a class="mega__link" href="/company/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span>
+                    <span><span class="mega__title">About SenseHire</span><span class="mega__desc">Why we built it and the principles we hold to</span></span>
+                  </a></li><li><a class="mega__link" href="/contact/">
+                    <span class="mega__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                    <span><span class="mega__title">Contact</span><span class="mega__desc">Request a demo or talk to sales</span></span>
+                  </a></li>
+                </ul>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button>
+      <a class="btn btn--ghost btn--sm hide-md" href="/sign-in/" data-track="sign_in" data-track-label="header">Sign in</a>
+      <a class="btn btn--primary btn--sm hide-sm" href="/contact/" data-track="cta_demo" data-track-label="header">Request a demo</a>
+      <button class="icon-btn menu-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu"><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="site-drawer" data-drawer hidden>
+  <nav aria-label="Mobile">
+    <details>
+        <summary>Platform<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drawer__group">
+          <p class="drawer__label">Interview and assess</p>
+            <a class="drawer__sublink" href="/platform/ai-interviews/">AI Interviews</a><a class="drawer__sublink" href="/platform/technical-assessments/">Coding and Whiteboard</a><a class="drawer__sublink" href="/platform/interview-integrity/">Interview Integrity</a><a class="drawer__sublink" href="/platform/evaluation-reports/">Evaluation Reports</a><p class="drawer__label">Source and hire</p>
+            <a class="drawer__sublink" href="/platform/candidate-management/">Candidate Management</a><a class="drawer__sublink" href="/platform/talent-intelligence/">Talent Intelligence</a><a class="drawer__sublink" href="/platform/analytics/">Analytics and Reporting</a><p class="drawer__label">Plan and govern</p>
+            <a class="drawer__sublink" href="/platform/workforce-intelligence/">Workforce Intelligence</a><a class="drawer__sublink" href="/platform/administration/">Administration and Privacy</a>
+        </div>
+      </details><details>
+        <summary>Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drawer__group">
+          <p class="drawer__label">By team</p>
+            <a class="drawer__sublink" href="/solutions/enterprise-hiring/">Enterprise Talent Acquisition</a><a class="drawer__sublink" href="/solutions/gcc/">Global Capability Centers</a><a class="drawer__sublink" href="/solutions/technology-hiring/">Technology Hiring</a><p class="drawer__label">By programme</p>
+            <a class="drawer__sublink" href="/solutions/high-volume-hiring/">High-Volume and Campus Drives</a><a class="drawer__sublink" href="/candidate-experience/">Candidate Experience</a>
+        </div>
+      </details><a class="drawer__link" href="/pricing/">Pricing</a><details>
+        <summary>Trust<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drawer__group">
+          <p class="drawer__label">Trust</p>
+            <a class="drawer__sublink" href="/security/">Security and Privacy</a><a class="drawer__sublink" href="/responsible-ai/">Responsible AI</a><p class="drawer__label">Resources</p>
+            <a class="drawer__sublink" href="/tour/">Product Tour</a><a class="drawer__sublink" href="/faq/">Questions and Answers</a><p class="drawer__label">Company</p>
+            <a class="drawer__sublink" href="/company/">About SenseHire</a><a class="drawer__sublink" href="/contact/">Contact</a>
+        </div>
+      </details>
+  </nav>
+  <div class="drawer__actions">
+    <a class="btn btn--secondary btn--lg" href="/sign-in/" data-track="sign_in" data-track-label="drawer">Sign in</a>
+    <a class="btn btn--primary btn--lg" href="/contact/" data-track="cta_demo" data-track-label="drawer">Request a demo</a>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<section class="page-hero">
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol role="list">
+    <li><a href="/">Home</a></li><li aria-current="page">Responsible AI</li>
+  </ol>
+</nav>
+    <div class="page-hero__grid page-hero__grid--solo">
+      <div class="page-hero__copy">
+        <p class="eyebrow">Responsible AI</p>
+        <h1>What the AI does, what it never does, and who decides</h1>
+        <p class="lead">An interview affects someone's livelihood. We think the honest way to sell AI for hiring is to show exactly where it sits in the decision, and where it does not.</p>
+        
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="section section--flush-top" aria-labelledby="decides-title">
+  <div class="container">
+    <h2 class="sr-only" id="decides-title">Who does what</h2>
+    <div class="decides">
+      <div class="decides__col" data-reveal>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>What SenseHire does</h3>
+        <ul class="checklist" role="list">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Asks the questions in your template and follows up on the answers</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Transcribes the conversation and runs the candidate's code</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Grades technical answers against your expected answers, and shows the evidence</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Records identity, voice and environment signals with their evidence</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Writes a report with a score, a recommendation and its reasons</span></li>
+</ul>
+      </div>
+      <div class="decides__col decides__col--people" data-reveal>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>What your people decide</h3>
+        <ul class="checklist" role="list">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>What is asked, how it is weighted, and which rounds are used</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>What each integrity incident means, including whether it is benign</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Whether the recommendation is right, with a reason if they disagree</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Whether to hire, hold or reject</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>How to respond to a candidate's appeal or accommodation request</span></li>
+</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--subtle" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+  <p class="eyebrow">Principles</p>
+  <h2 id="principles-title">Eight commitments, each one visible in the product</h2>
+  
+</div>
+    <div class="feature-list">
+      <div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><div><h3 class="h4">People decide</h3><p>A report carries a recommendation, never a decision. The recruiter review, the manager review and the final decision are recorded separately, and overriding the recommendation needs a written reason. Nothing rejects a candidate automatically.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><div><h3 class="h4">Scores show their evidence</h3><p>Graded answers highlight the words each criterion rests on and list what was not heard. The report states which scores were graded and which came from rule-based measures.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3 class="h4">Emotion is not scored</h3><p>No emotion, sentiment or deception result is scored or shown to reviewers. Signals that were not captured are marked "not measured".</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg></span><div><h3 class="h4">Consent before recording</h3><p>Candidates consent to each purpose separately before the interview and can withdraw later. Biometric analysis is optional and off by default.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.9.6-1.9 1-3 1s-2.100-.4-3-1z"/><path d="m2 16 3-8 3 8c-.9.6-1.900 1-3 1s-2.100-.4-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><div><h3 class="h4">Integrity signals are evidence</h3><p>Incidents are listed with their evidence for a reviewer to adjudicate, the product warns against acting on signals alone, and candidates can appeal.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><div><h3 class="h4">The same interview for the same role</h3><p>One template and one rubric per role. Generated follow-up questions are labelled and recorded with the reason they were asked.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span><div><h3 class="h4">Models you can control</h3><p>AI runs through one gateway on self-hosted open models or an endpoint you approve. Prompts are versioned and must pass a regression set before release.</p></div></div><div class="feature-list__item" data-reveal><span class="feature-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.800 9.800 0 0 0-6.700 2.700L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><div><h3 class="h4">A record of everything</h3><p>Evaluations record the model and prompt version. Reviews are locked on submission, and platform events are written to a hash-chained audit log.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="proof-title">
+  <div class="container">
+    <div class="split">
+      <div class="split__copy" data-reveal>
+        <p class="eyebrow">In the product</p>
+        <h2 id="proof-title">The human review is a screen, not a slogan</h2>
+        <p>This is the bottom of every final report. The recruiter and the manager each record a review, and the final decision opens only after the manager's step.</p>
+        <ul class="checklist" role="list">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>"Seen by the hiring team only. Never shown to the candidate."</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>"A decision that differs from the AI recommendation needs a short reason, stored as an override."</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>"Submitted sections are permanently locked and auditable."</span></li>
+</ul>
+        <a class="link-arrow" href="/platform/evaluation-reports/" data-track="link" data-track-label="rai_report">Inside the evaluation report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div data-reveal><figure class="shot">
+  <picture>
+    <source type="image/avif" srcset="/assets/img/product/report-card-review-480.avif 480w, /assets/img/product/report-card-review-760.avif 760w, /assets/img/product/report-card-review-1100.avif 1100w, /assets/img/product/report-card-review-1436.avif 1436w" sizes="(min-width: 960px) 640px, 94vw">
+    <source type="image/webp" srcset="/assets/img/product/report-card-review-480.webp 480w, /assets/img/product/report-card-review-760.webp 760w, /assets/img/product/report-card-review-1100.webp 1100w, /assets/img/product/report-card-review-1436.webp 1436w" sizes="(min-width: 960px) 640px, 94vw">
+    <img src="/assets/img/product/report-card-review-760.webp" width="1436" height="1226" alt="Recruiter review, manager review with Approve, Hold and Reject, and final decision steps in a report." loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Product screenshot with sample data.</figcaption>
+</figure></div>
+    </div>
+    <div class="split split--reverse">
+      <div class="split__copy" data-reveal>
+        <p class="eyebrow">In the product</p>
+        <h2>The warning reviewers read before any integrity flag</h2>
+        <p>Above the list of incidents, every report tells the reviewer that signals are flagged for human review and are not an automated determination, that each proves presence and not intent, and not to take adverse action on signals alone.</p>
+        <a class="link-arrow" href="/platform/interview-integrity/" data-track="link" data-track-label="rai_integrity">What integrity checks record<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div data-reveal><figure class="shot">
+  <picture>
+    <source type="image/avif" srcset="/assets/img/product/report-card-integrity-480.avif 480w, /assets/img/product/report-card-integrity-760.avif 760w, /assets/img/product/report-card-integrity-1100.avif 1100w, /assets/img/product/report-card-integrity-1436.avif 1436w" sizes="(min-width: 960px) 640px, 94vw">
+    <source type="image/webp" srcset="/assets/img/product/report-card-integrity-480.webp 480w, /assets/img/product/report-card-integrity-760.webp 760w, /assets/img/product/report-card-integrity-1100.webp 1100w, /assets/img/product/report-card-integrity-1436.webp 1436w" sizes="(min-width: 960px) 640px, 94vw">
+    <img src="/assets/img/product/report-card-integrity-760.webp" width="1436" height="698" alt="Integrity panel with the notice that signals are flagged for human review and are not an automated determination." loading="lazy" decoding="async">
+  </picture>
+  <figcaption>Product screenshot with sample data.</figcaption>
+</figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--subtle" aria-labelledby="limits-title">
+  <div class="container">
+    <div class="split split--even split--top">
+      <div class="split__copy" data-reveal>
+        <p class="eyebrow">Said plainly</p>
+        <h2 id="limits-title">What we have not done yet</h2>
+        <p>If you are assessing an AI hiring tool, these are the questions to ask every vendor. Here are our answers.</p>
+      </div>
+      <ul class="limits" role="list" data-reveal>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>No independent bias audit has been published.</strong> We do not claim the system is free of bias.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>Adverse-impact monitoring needs data we do not collect.</strong> A four-fifths-rule monitor is built in, but the product does not collect demographic data today.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>Integrity incidents do reduce scores.</strong> They lower the integrity competency and, through it, the overall score. The report shows the arithmetic.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>Not every competency is graded on content.</strong> Communication, collaboration and engagement come from rule-based measures of the conversation.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>English is the validated language</strong> for graded interviews.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg><span><strong>There is no in-product accommodation workflow yet.</strong> Hiring teams should offer another route to candidates who need one.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="you-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+  <p class="eyebrow">Your part</p>
+  <h2 id="you-title">What we ask of the teams who use it</h2>
+  <p class="lead">A tool cannot make a hiring process fair on its own. These are the practices we ask customers to keep.</p>
+</div>
+    <ol class="steps steps--row" style="--cols:4">
+      <li class="steps__item" data-reveal><h3 class="h4">Tell candidates</h3><p>Say that an AI interviewer is used, what is recorded, and who reviews it.</p></li>
+      <li class="steps__item" data-reveal><h3 class="h4">Offer an alternative</h3><p>Give candidates who cannot or will not use it another way to be assessed.</p></li>
+      <li class="steps__item" data-reveal><h3 class="h4">Review, do not rubber-stamp</h3><p>Read the evidence, adjudicate every flag, and record your reasons.</p></li>
+      <li class="steps__item" data-reveal><h3 class="h4">Check your obligations</h3><p>Employment and data-protection law varies by place. Take your own legal advice.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--subtle" aria-labelledby="faq-title">
+  <div class="container container--text">
+    <div class="section-head" data-reveal>
+  <p class="eyebrow">Questions</p>
+  <h2 id="faq-title">Fairness and oversight</h2>
+  
+</div>
+    <div class="faq">
+  <details class="faq__item" id="does-the-ai-decide-who-gets-hired">
+    <summary><span>Does the AI decide who gets hired?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>No. The evaluation produces a score and a recommendation as decision support. A recruiter review, a manager review and a final decision are each recorded by a person, and a decision that differs from the AI recommendation is stored with the reviewer's reason. There is no automatic rejection anywhere in the product.</p></div>
+  </details><details class="faq__item" id="is-the-ai-free-of-bias">
+    <summary><span>Is the AI free of bias?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>We do not claim that, and you should be wary of anyone who does. What the product does: every candidate for a role gets the same template and rubric, graded scores cite the words they rest on, reviewers must give a reason to override a recommendation, and an adverse-impact monitor (the four-fifths rule) is built in, although it needs demographic data that the product does not collect today. No independent bias audit has been published yet.</p></div>
+  </details><details class="faq__item" id="do-you-analyse-emotion-or-facial-expressions">
+    <summary><span>Do you analyse emotion or facial expressions?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>Emotion, sentiment and deception are not scored and are not shown to reviewers; reports mark such signals "not measured". Face tracking is used for integrity checks such as face presence and where the candidate is looking. If a candidate opts in to the optional biometric analysis, the browser can also estimate expression-based signals during the interview; they do not affect the score. Server-side face analytics were retired by an architecture decision.</p></div>
+  </details><details class="faq__item" id="do-integrity-flags-affect-the-score">
+    <summary><span>Do integrity flags affect the score?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>Yes, and the report shows how. Integrity is one of the six competencies. Each recorded incident takes points off the integrity score, low-severity incidents fewer than others, and a low integrity score reduces the overall score. An answer that could not be verified as the candidate's own voice is withheld from scoring and caps the recommendation. Every incident is listed with its evidence for a reviewer to adjudicate, and the product tells reviewers not to take adverse action on signals alone.</p></div>
+  </details><details class="faq__item" id="what-do-candidates-consent-to">
+    <summary><span>What do candidates consent to?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>Before the interview starts, candidates are asked to consent to recording, AI-assisted evaluation, browser telemetry and identity photos. Biometric face analysis and screen sharing are separate, optional and off by default. Consent is recorded per purpose and can be withdrawn later from the candidate's settings.</p></div>
+  </details><details class="faq__item" id="can-a-candidate-contest-an-integrity-flag">
+    <summary><span>Can a candidate contest an integrity flag?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="faq__answer"><p>Yes. A candidate can submit an appeal with an explanation. It goes to the reviewer and never changes a decision automatically.</p></div>
+  </details>
+</div>
+  </div>
+</section>
+
+<section class="cta-band ink" aria-labelledby="cta-rai-title">
+  <div class="cta-band__glow" aria-hidden="true"></div>
+  <div class="container cta-band__inner" data-reveal>
+    <h2 id="cta-rai-title">See it run on a role you are hiring for</h2>
+    <p class="lead">Bring one open requisition. In 30 minutes we will set up the interview, run it, and walk through the report your reviewers would get.</p>
+    <div class="btn-row btn-row--center">
+      <a class="btn btn--primary btn--lg" href="/contact/" data-track="cta_demo" data-track-label="cta-rai_band">Request a demo<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="btn btn--secondary btn--lg" href="/tour/" data-track="cta_secondary" data-track-label="cta-rai_band">Take the product tour</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer ink">
+  <div class="container container--wide">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="SenseHire home"><img src="/assets/img/brand/sensehire-logo-195.png" srcset="/assets/img/brand/sensehire-logo-390.png 2x, /assets/img/brand/sensehire-logo-585.png 3x" alt="SenseHire" width="195" height="24" loading="lazy" decoding="async"></a>
+        <p>AI interviews, verified integrity and workforce intelligence on one platform, with a person accountable for every hiring decision.</p>
+      </div>
+      <nav class="footer-col" aria-label="Platform">
+        <h2>Platform</h2>
+        <ul role="list">
+          <li><a href="/platform/">Platform overview</a></li><li><a href="/platform/ai-interviews/">AI Interviews</a></li><li><a href="/platform/technical-assessments/">Coding and Whiteboard</a></li><li><a href="/platform/interview-integrity/">Interview Integrity</a></li><li><a href="/platform/evaluation-reports/">Evaluation Reports</a></li><li><a href="/platform/candidate-management/">Candidate Management</a></li><li><a href="/platform/talent-intelligence/">Talent Intelligence</a></li><li><a href="/platform/workforce-intelligence/">Workforce Intelligence</a></li><li><a href="/platform/analytics/">Analytics and Reporting</a></li><li><a href="/platform/administration/">Administration and Privacy</a></li>
+          
+        </ul>
+      </nav><nav class="footer-col" aria-label="Solutions">
+        <h2>Solutions</h2>
+        <ul role="list">
+          <li><a href="/solutions/enterprise-hiring/">Enterprise Talent Acquisition</a></li><li><a href="/solutions/gcc/">Global Capability Centers</a></li><li><a href="/solutions/technology-hiring/">Technology Hiring</a></li><li><a href="/solutions/high-volume-hiring/">High-Volume and Campus Drives</a></li><li><a href="/candidate-experience/">Candidate Experience</a></li>
+          
+        </ul>
+      </nav><nav class="footer-col" aria-label="Resources">
+        <h2>Resources</h2>
+        <ul role="list">
+          <li><a href="/tour/">Product tour</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/faq/">Questions and answers</a></li>
+          
+        </ul>
+      </nav><nav class="footer-col" aria-label="Company">
+        <h2>Company</h2>
+        <ul role="list">
+          <li><a href="/company/">About SenseHire</a></li><li><a href="/security/">Security and Privacy</a></li><li><a href="/responsible-ai/">Responsible AI</a></li><li><a href="/contact/">Request a demo</a></li><li><a href="/contact/#sales">Contact sales</a></li>
+          <li><a href="/sign-in/" data-track="sign_in" data-track-label="footer">Sign in</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SenseHire. All rights reserved.</p>
+      <ul class="footer-legal" role="list">
+        <li><a href="/legal/privacy/">Privacy</a></li><li><a href="/legal/terms/">Terms</a></li>
+      </ul>
+      <ul class="footer-social" role="list">
+        <li><a href="https://www.linkedin.com/company/sensehire" rel="noopener" aria-label="SenseHire on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li><li><a href="https://www.youtube.com/@sensehire" rel="noopener" aria-label="SenseHire on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.500 17a24 24 0 0 1 0-10 2 2 0 0 1 1.400-1.400 50 50 0 0 1 16.200 0A2 2 0 0 1 21.500 7a24 24 0 0 1 0 10 2 2 0 0 1-1.400 1.400 50 50 0 0 1-16.200 0A2 2 0 0 1 2.500 17z"/><path d="m10 15 5-3-5-3z"/></svg></a></li><li><a href="https://x.com/sensehire" rel="noopener" aria-label="SenseHire on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></svg></a></li><li><a href="https://www.facebook.com/sensehire/" rel="noopener" aria-label="SenseHire on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a href="https://www.instagram.com/sensehire" rel="noopener" aria-label="SenseHire on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.630 8 4 4 0 0 1 16 11.370z"/><path d="M17.500 6.500h.010"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="mobile-cta" data-mobile-cta>
+  <a class="btn btn--primary" href="/contact/" data-track="cta_demo" data-track-label="sticky_mobile">Request a demo</a>
+  <a class="btn btn--secondary" href="/pricing/" data-track="cta_pricing" data-track-label="sticky_mobile">See pricing</a>
+</div>
+<script src="/assets/js/site.js?v=4bb0933a05" defer></script>
+</body>
+</html>

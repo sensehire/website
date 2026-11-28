@@ -1,0 +1,159 @@
+/* ==========================================================================
+   SenseHire website — design tokens
+   Brand colours come from the product (sh-web tailwind.config.js): purple
+   #7338A5 and teal #04C1B8 on deep navy. Components read only the semantic
+   tokens below, so a dark "ink" band can sit inside a light page by
+   re-declaring the same names (see `.ink`).
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/inter-var-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-var-latin.woff2') format('woff2');
+}
+
+:root {
+  /* Brand (fixed) */
+  --brand-purple: #7338a5;
+  --brand-violet: #a573f5;
+  --brand-teal: #04c1b8;
+  --brand-mint: #02f1b6;
+  --brand-navy: #172347;
+  --gradient-brand: linear-gradient(120deg, #7338a5 0%, #4f6fc4 46%, #04c1b8 100%);
+
+  /* Type */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-display: clamp(2.5rem, 1.35rem + 4.9vw, 4.5rem);
+  --text-h1: clamp(2.25rem, 1.45rem + 3.4vw, 3.75rem);
+  --text-h2: clamp(1.85rem, 1.3rem + 2.3vw, 2.875rem);
+  --text-h3: clamp(1.3rem, 1.14rem + 0.7vw, 1.625rem);
+  --text-h4: 1.0625rem;
+  --text-lead: clamp(1.075rem, 1.01rem + 0.32vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --text-2xs: 0.75rem;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(4.25rem, 2.6rem + 6.4vw, 8rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
+  --container: 75rem;
+  --container-wide: 85rem;
+  --container-text: 46rem;
+  --header-h: 4.25rem;
+
+  /* Shape */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-slow: 620ms;
+
+  /* Layers */
+  --z-header: 100;
+  --z-menu: 110;
+  --z-drawer: 120;
+}
+
+/* ---- Light (default) ---------------------------------------------------- */
+:root,
+html.light {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-subtle: #f6f7fb;
+  --bg-muted: #eceef6;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: #0b1020;
+  --text-2: #3a4260;
+  --text-3: #596280;
+  --line: rgba(11, 16, 32, 0.1);
+  --line-strong: rgba(11, 16, 32, 0.2);
+  --accent: #7338a5;
+  --accent-hover: #5c2b87;
+  --link: #6a2f9c;
+  --accent-soft: rgba(115, 56, 165, 0.08);
+  --accent-line: rgba(115, 56, 165, 0.28);
+  --on-accent: #ffffff;
+  --teal-text: #08766f;
+  --teal-soft: rgba(4, 193, 184, 0.12);
+  --positive: #0b7a53;
+  --warning: #9a5b00;
+  --danger: #b42318;
+  --focus: #7338a5;
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --glow-a: rgba(115, 56, 165, 0.16);
+  --glow-b: rgba(4, 193, 184, 0.16);
+  --grid-line: rgba(11, 16, 32, 0.045);
+  --shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.06), 0 2px 8px -2px rgba(11, 16, 32, 0.06);
+  --shadow-md: 0 1px 2px rgba(11, 16, 32, 0.05), 0 12px 32px -12px rgba(23, 35, 71, 0.18);
+  --shadow-lg: 0 2px 4px rgba(11, 16, 32, 0.04), 0 28px 70px -28px rgba(23, 35, 71, 0.42), 0 12px 28px -14px rgba(23, 35, 71, 0.2);
+  --frame-bar: #f1f2f7;
+}
+
+/* ---- Dark, and "ink" bands that stay dark in both themes ---------------- */
+html.dark,
+.ink {
+  color-scheme: dark;
+  --bg: #080c18;
+  --bg-subtle: #0c1222;
+  --bg-muted: #121a31;
+  --surface: #0f162a;
+  --surface-raised: #141d36;
+  --text: #f3f5fb;
+  --text-2: #c6ccdd;
+  --text-3: #99a2ba;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --accent: #8b4fc8;
+  --accent-hover: #9c63d6;
+  --link: #c2a0f7;
+  --accent-soft: rgba(165, 115, 245, 0.14);
+  --accent-line: rgba(165, 115, 245, 0.4);
+  --on-accent: #ffffff;
+  --teal-text: #3ddcd0;
+  --teal-soft: rgba(4, 193, 184, 0.14);
+  --positive: #3ddc97;
+  --warning: #f5b85c;
+  --danger: #ff8a7a;
+  --focus: #c9a8ff;
+  --header-bg: rgba(8, 12, 24, 0.78);
+  --glow-a: rgba(115, 56, 165, 0.34);
+  --glow-b: rgba(4, 193, 184, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 34px 80px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --frame-bar: #141c33;
+}
+
+.ink {
+  background: var(--bg);
+  color: var(--text);
+}

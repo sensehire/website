@@ -1,0 +1,663 @@
+/* ==========================================================================
+   Site chrome: buttons, header, mega menus, mobile drawer, footer
+   ========================================================================== */
+
+/* ---- Buttons ------------------------------------------------------------ */
+.btn {
+  --btn-h: 2.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--btn-h);
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  .btn {
+    max-width: 100%;
+    padding-block: 0.6rem;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+.btn svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.btn .arrow {
+  transition: transform var(--t-med) var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(115, 56, 165, 0.7);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--secondary {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn--secondary:hover {
+  border-color: var(--text-3);
+  background: var(--bg-subtle);
+}
+
+.btn--ghost {
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  background: var(--bg-muted);
+}
+
+.btn--lg {
+  --btn-h: 3.25rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+.btn--sm {
+  --btn-h: 2.5rem;
+  padding: 0 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-row--center {
+  justify-content: center;
+}
+
+/* Text link with arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.75rem;
+  color: var(--link);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-arrow svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.link-arrow:hover {
+  text-decoration: underline;
+}
+
+.link-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---- Header ------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid transparent;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  transition: border-color var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+
+.site-header.is-stuck,
+.site-header.is-open {
+  border-bottom-color: var(--line);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+}
+
+/* Below 420 px the wordmark and the two icon buttons need the room, or the menu button runs
+   into the side gutter at 320 px. The actions' auto margin keeps the space wider above ~335 px. */
+@media (max-width: 419px) {
+  .site-header__bar {
+    gap: 0.75rem;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: 6px;
+}
+
+.brand img {
+  width: auto;
+  height: 1.375rem;
+}
+
+@media (min-width: 420px) {
+  .brand img {
+    height: 1.5rem;
+  }
+}
+
+.primary-nav {
+  display: none;
+  flex: 1;
+}
+
+.primary-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.nav-trigger,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.nav-trigger:hover,
+.nav-link:hover,
+.nav-trigger[aria-expanded='true'],
+.nav-link[aria-current='page'] {
+  background: var(--bg-muted);
+  color: var(--text);
+}
+
+.nav-trigger svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0.7;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.nav-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-2);
+}
+
+.icon-btn:hover {
+  background: var(--bg-muted);
+  color: var(--text);
+}
+
+.icon-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.theme-toggle .icon-sun,
+html.dark .theme-toggle .icon-moon,
+.menu-toggle .icon-close,
+.menu-toggle[aria-expanded='true'] .icon-open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded='true'] .icon-close {
+  display: block;
+}
+
+html.dark .theme-toggle .icon-sun {
+  display: block;
+}
+
+.header-actions .hide-sm,
+.header-actions .hide-md {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .header-actions .hide-sm {
+    display: inline-flex;
+  }
+}
+
+/* Sign in joins the bar only where the wordmark, both buttons and the two icon buttons fit;
+   below this it is in the mobile menu. */
+@media (min-width: 640px) {
+  .header-actions .hide-md {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1080px) {
+  .primary-nav {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* ---- Mega menu ---------------------------------------------------------- */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-menu);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 30px 50px -30px rgba(11, 16, 32, 0.35);
+  animation: mega-in var(--t-med) var(--ease);
+}
+
+@keyframes mega-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.mega__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2.5rem;
+  padding-block: 1.75rem 2rem;
+}
+
+.mega__groups {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.mega__label {
+  margin: 0 0 0.35rem 0.75rem;
+  color: var(--text-3);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mega__group + .mega__group {
+  margin-top: 0;
+}
+
+.mega__link {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.mega__link:hover,
+.mega__link:focus-visible {
+  background: var(--bg-subtle);
+}
+
+.mega__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--link);
+}
+
+.mega__icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.mega__title {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mega__desc {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.mega__feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-subtle);
+}
+
+.mega__feature img {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.mega__feature p {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ---- Mobile drawer ------------------------------------------------------ */
+.drawer {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  z-index: var(--z-drawer);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  padding: 0.5rem var(--gutter) 2rem;
+  animation: mega-in var(--t-med) var(--ease);
+}
+
+.drawer details {
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer summary,
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
+}
+
+.drawer__link {
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.drawer summary svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.drawer details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.drawer__group {
+  padding-bottom: 0.75rem;
+}
+
+.drawer__label {
+  margin: 0.5rem 0 0.1rem;
+  color: var(--text-3);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drawer__sublink {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text-2);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.drawer__actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+body.has-drawer {
+  overflow: hidden;
+}
+
+@media (min-width: 1080px) {
+  .drawer {
+    display: none !important;
+  }
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem) 2rem;
+  font-size: var(--text-sm);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2.5rem 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.footer-brand {
+  grid-column: 1 / -1;
+  max-width: 22rem;
+}
+
+.footer-brand img {
+  width: auto;
+  height: 1.5rem;
+}
+
+.footer-brand p {
+  margin-top: 1rem;
+  color: var(--text-3);
+}
+
+.footer-col h2 {
+  margin-bottom: 0.6rem;
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.footer-col a {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.footer-bottom a {
+  color: var(--text-2);
+}
+
+.footer-legal,
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  margin: 0;
+}
+
+.footer-legal a,
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  text-decoration: none;
+}
+
+.footer-legal a:hover,
+.footer-social a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.footer-social svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.footer-social a {
+  min-width: 2rem;
+  justify-content: center;
+}
+
+@media (min-width: 720px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* ---- Sticky mobile CTA --------------------------------------------------- */
+.mobile-cta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateY(110%);
+  transition: transform var(--t-med) var(--ease);
+}
+
+.mobile-cta.is-visible {
+  transform: none;
+}
+
+.mobile-cta .btn {
+  flex: 1;
+}
+
+@media (min-width: 720px) {
+  .mobile-cta {
+    display: none;
+  }
+}
+
+.mega ul,
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,241 @@
+{
+  "interview-room": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "interview-room-focus": {
+    "width": 2032,
+    "height": 1334,
+    "widths": [
+      480,
+      760,
+      1000,
+      1500
+    ]
+  },
+  "interview-code": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "interview-code-focus": {
+    "width": 972,
+    "height": 1534,
+    "widths": [
+      480,
+      760,
+      972
+    ]
+  },
+  "interview-board": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "interview-board-focus": {
+    "width": 972,
+    "height": 1534,
+    "widths": [
+      480,
+      760,
+      972
+    ]
+  },
+  "interview-transcript": {
+    "width": 640,
+    "height": 1534,
+    "widths": [
+      420,
+      640
+    ]
+  },
+  "report-verdict": {
+    "width": 2599,
+    "height": 2150,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "report-card-verdict": {
+    "width": 1436,
+    "height": 724,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-findings": {
+    "width": 1436,
+    "height": 1024,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-evidence": {
+    "width": 1436,
+    "height": 1860,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-evidence-short": {
+    "width": 1436,
+    "height": 1290,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-competencies": {
+    "width": 1436,
+    "height": 1280,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-integrity": {
+    "width": 1436,
+    "height": 698,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "report-card-review": {
+    "width": 1436,
+    "height": 1226,
+    "widths": [
+      480,
+      760,
+      1100,
+      1436
+    ]
+  },
+  "talent-map": {
+    "width": 2320,
+    "height": 1840,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2320
+    ]
+  },
+  "talent-map-focus": {
+    "width": 1640,
+    "height": 1380,
+    "widths": [
+      640,
+      1000,
+      1640
+    ]
+  },
+  "site-planner": {
+    "width": 2320,
+    "height": 1700,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2320
+    ]
+  },
+  "site-planner-focus": {
+    "width": 690,
+    "height": 1440,
+    "widths": [
+      460,
+      690
+    ]
+  },
+  "look-female-4": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-female-1": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-female-2": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-female-3": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-male-3": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-male-1": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-male-2": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  }
+}
