@@ -7,7 +7,7 @@ The public website at [sensehire.ai](https://sensehire.ai). Static HTML, CSS and
 
 ## Everyday tasks
 
-You need Node 20 or later. Dependencies are for building and testing only; nothing from `node_modules` ships.
+Use Node 26.15.0 (`nvm use` from this directory). Dependencies are for building and testing only; nothing from `node_modules` ships.
 
 ```bash
 npm install          # once
