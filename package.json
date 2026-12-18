@@ -1,6 +1,7 @@
 {
   "name": "sensehire-website",
   "version": "2.0.0",
+  "license": "UNLICENSED",
   "private": true,
   "description": "SenseHire marketing website \u2014 static site generated into docs/ (GitHub Pages root).",
   "type": "module",
