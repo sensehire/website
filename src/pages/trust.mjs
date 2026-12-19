@@ -18,16 +18,16 @@ const controls = [
   {
     id: 'access', eyebrow: 'Access', title: 'Identity and access',
     items: [
-      ['key', 'Sign-in through OpenID Connect', 'Authorization-code flow with PKCE through the platform\'s identity service. Your identity provider can be federated during onboarding.'],
+      ['key', 'Sign-in through OpenID Connect', 'Every sign-in is handled by the platform\'s identity service: the in-app sign-in form passes the credentials and any one-time code straight to it, and single sign-on uses the authorization-code flow with PKCE. Your identity provider can be federated during onboarding.'],
       ['lock', 'Two-factor sign-in', 'Time-based one-time passwords, with brute-force protection and a password policy on the identity service.'],
-      ['users', 'Roles read from the signed token', 'Every request carries its role and tenant in a short-lived, signed token. Nothing is trusted from the request body.'],
+      ['users', 'Roles read from the signed token', 'Every request carries its role and tenant in a short-lived, signed token issued by the identity service, and services take the caller\'s identity from that token.'],
       ['network', 'Separate service identities', 'Services that call each other use their own scoped credentials, and service-only roles are removed from any user token.'],
     ],
   },
   {
     id: 'isolation', eyebrow: 'Isolation', title: 'Tenant isolation',
     items: [
-      ['database', 'A tenant on every row', 'Each record carries its tenant, taken from the token. A request for another tenant\'s record returns "not found".'],
+      ['database', 'A tenant on every row', 'Each record carries its tenant, and services check it against the tenant in the caller\'s token before returning or changing the record.'],
       ['layers', 'Row-level security where data is most sensitive', 'The candidate, workforce and skills databases also enforce isolation inside the database.'],
       ['search', 'Filtered search', 'Keyword and semantic search always run with a tenant filter.'],
       ['globe', 'One region per deployment', 'A deployment serves a single data region, and every organisation is tagged to it.'],
@@ -45,7 +45,7 @@ const controls = [
   {
     id: 'privacy', eyebrow: 'Privacy', title: 'Privacy operations',
     items: [
-      ['user-check', 'Consent by purpose', 'Recording, AI-assisted evaluation, telemetry and identity photos are consented to separately. Biometric analysis is optional and off by default.'],
+      ['user-check', 'Consent by purpose', 'Recording, AI-assisted evaluation, telemetry, identity photos and biometric analysis are each asked for separately, and each can be declined.'],
       ['file-text', 'Access and erasure requests', 'A tracked workflow with identity verification and a 30-day clock. Candidates can raise requests themselves.'],
       ['history', 'Erasure you can evidence', 'Data is quarantined, checked against legal holds, then deleted. Erasing a recording deletes its only copy of the encryption key along with every file, and a signed certificate is issued.'],
       ['clock', 'Retention policies', 'Retention runs on a schedule and each run is logged. How long recordings are kept is set for your deployment and agreed before go-live.'],
@@ -54,8 +54,8 @@ const controls = [
   {
     id: 'ops', eyebrow: 'Operations', title: 'Audit and platform security',
     items: [
-      ['history', 'Tamper-evident audit log', 'Platform events are written to an append-only, hash-chained log that is verified on a schedule.'],
-      ['gauge', 'Rate limits and bot checks', 'The API gateway applies rate limits. Public sign-up and application forms require a bot challenge in production configurations.'],
+      ['history', 'Hash-chained audit log', 'Platform events are written to an append-only audit log whose entries are hash-chained and checked on a schedule.'],
+      ['gauge', 'Rate limits and bot checks', 'The API gateway and the sign-in endpoint apply rate limits. Public sign-up and application forms support a bot challenge, which is switched on per deployment.'],
       ['code', 'Sandboxed code execution', 'Candidate code runs in a hardened, isolated sandbox with per-user and per-tenant limits.'],
       ['search', 'Security scanning in the pipeline', 'Static analysis, dependency and secret scanning, and dynamic scans are defined in the build pipeline.'],
     ],
