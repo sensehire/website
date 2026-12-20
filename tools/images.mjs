@@ -16,6 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = path.join(ROOT, 'tools/product-shots/raw');
+// Use the same portrait as the marketing interview captures, including Emma's thumbnails.
+const INTERVIEWER = 'looks/burgundy.webp';
 const OUT = path.join(ROOT, 'src/static/assets/img/product');
 
 /**
@@ -24,6 +26,27 @@ const OUT = path.join(ROOT, 'src/static/assets/img/product');
  * @type {{ name: string, src: string, crop?: [number, number, number, number], widths: number[] }[]}
  */
 const IMAGES = [
+  { name: 'education-interview', src: 'education-interview.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'education-focus', src: 'education-interview.png', crop: [652, 266, 2032, 1334], widths: [480, 840, 1440] },
+  { name: 'education-transcript', src: 'education-interview.png', crop: [28, 166, 600, 1534], widths: [420, 600] },
+  { name: 'manufacturing-scenario', src: 'manufacturing-scenario.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'manufacturing-response', src: 'manufacturing-scenario.png', crop: [1712, 166, 972, 1000], widths: [480, 760, 972] },
+  { name: 'retail-interview', src: 'retail-interview.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'retail-focus', src: 'retail-interview.png', crop: [652, 266, 2032, 1334], widths: [480, 840, 1440] },
+  { name: 'retail-scenario', src: 'retail-scenario.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'retail-response', src: 'retail-scenario.png', crop: [1712, 166, 972, 1000], widths: [480, 760, 972] },
+  { name: 'branch-interview', src: 'branch-interview.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'branch-focus', src: 'branch-interview.png', crop: [652, 266, 2032, 1334], widths: [480, 840, 1440] },
+  { name: 'branch-transcript', src: 'branch-scenario.png', crop: [28, 166, 656, 1534], widths: [420, 656] },
+  { name: 'branch-scenario', src: 'branch-scenario.png', widths: [720, 1200, 1800, 2400] },
+  { name: 'branch-response', src: 'branch-scenario.png', crop: [1712, 166, 972, 1000], widths: [480, 760, 972] },
+  { name: 'branch-verdict', src: 'branch-verdict.png', widths: [480, 760, 1100, 1416] },
+  { name: 'branch-findings', src: 'branch-findings.png', widths: [480, 760, 1100, 1416] },
+  { name: 'branch-evidence', src: 'branch-evidence.png', widths: [480, 760, 1100, 1416] },
+  { name: 'hiring-analytics', src: 'hiring-analytics.png', widths: [640, 1200, 2100] },
+  { name: 'gcc-members', src: 'GCC-directory-members.png', crop: [416, 196, 448, 329], widths: [448] },
+  { name: 'hiring-queue', src: 'GCC-recruiter.png', crop: [20, 200, 1240, 520], widths: [640, 1240] },
+  { name: 'interviewer', src: INTERVIEWER, widths: [480, 720, 1200] },
   { name: 'interview-room', src: 'stage-dark.png', widths: [720, 1200, 1800, 2400] },
   { name: 'interview-room-focus', src: 'stage-dark.png', crop: [652, 266, 2032, 1334], widths: [480, 760, 1000, 1500] },
   { name: 'interview-code', src: 'stage-code-dark.png', widths: [720, 1200, 1800, 2400] },
@@ -39,10 +62,10 @@ const IMAGES = [
   { name: 'report-card-competencies', src: 'report-card-competencies-dark.png', widths: [480, 760, 1100, 1436] },
   { name: 'report-card-integrity', src: 'report-card-integrity-dark.png', widths: [480, 760, 1100, 1436] },
   { name: 'report-card-review', src: 'report-card-review-dark.png', widths: [480, 760, 1100, 1436] },
-  { name: 'talent-map', src: 'talent-map-dark.png', crop: [540, 150, 2320, 1840], widths: [720, 1200, 1800, 2320] },
-  { name: 'talent-map-focus', src: 'talent-map-dark.png', crop: [1210, 340, 1640, 1380], widths: [640, 1000, 1640] },
-  { name: 'site-planner', src: 'site-planner-dark.png', crop: [540, 290, 2320, 1700], widths: [720, 1200, 1800, 2320] },
-  { name: 'site-planner-focus', src: 'site-planner-dark.png', crop: [2150, 550, 690, 1440], widths: [460, 690] },
+  { name: 'talent-map', src: 'talent-map-light.png', crop: [104, 0, 2672, 2280], widths: [720, 1200, 1800, 2320] },
+  { name: 'talent-map-focus', src: 'talent-map-focus-light.png', crop: [764, 172, 1992, 1480], widths: [640, 1000, 1640] },
+  { name: 'site-planner', src: 'site-planner-light.png', crop: [104, 0, 2672, 2280], widths: [720, 1200, 1800, 2320] },
+  { name: 'site-planner-focus', src: 'site-planner-light.png', crop: [2044, 224, 708, 1898], widths: [460, 690] },
 ];
 
 await rm(OUT, { recursive: true, force: true });
@@ -57,7 +80,7 @@ for (const image of IMAGES) {
   const [left, top, width, height] = image.crop ?? [0, 0, meta.width, meta.height];
   const cropW = Math.min(width, meta.width - left);
   const cropH = Math.min(height, meta.height - top);
-  const base = await source.extract({ left, top, width: cropW, height: cropH }).toBuffer();
+  const base = await source.extract({ left, top, width: cropW, height: cropH }).png().toBuffer();
   const widths = [...new Set(image.widths.map((w) => Math.min(w, cropW)))];
   for (const w of widths) {
     const resized = sharp(base).resize({ width: w, kernel: 'lanczos3' });
@@ -72,9 +95,11 @@ for (const image of IMAGES) {
 }
 
 // Interviewer looks: a head-and-shoulders crop of each of the product's interviewer pictures.
-const LOOKS = ['female-4', 'female-1', 'female-2', 'female-3', 'male-3', 'male-1', 'male-2'];
+const LOOKS = ['female-4', 'female-1', 'female-2', 'female-3', 'female-5', 'male-3', 'male-1', 'male-2', 'male-4', 'male-5'];
 for (const id of LOOKS) {
-  const base = await sharp(path.join(RAW, 'looks', `${id}.jpg`)).extract({ left: 500, top: 30, width: 600, height: 750 }).toBuffer();
+  const base = id === 'female-4'
+    ? await sharp(path.join(RAW, INTERVIEWER)).extract({ left: 475, top: 0, width: 600, height: 750 }).png().toBuffer()
+    : await sharp(path.join(RAW, 'looks', `${id}.jpg`)).extract({ left: 500, top: 30, width: 600, height: 750 }).toBuffer();
   const name = `look-${id}`;
   const widths = [160, 320];
   for (const w of widths) {

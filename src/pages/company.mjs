@@ -5,11 +5,11 @@ import { sectionHead, button, linkArrow, card, ctaBand, pageHero } from '../comp
 import { site } from '../site.config.mjs';
 
 const principles = [
-  ['user-check', 'A person signs every decision', 'We build tools that inform a hiring decision and record who made it. We will not build one that makes it.'],
-  ['search', 'Show the evidence', 'A score without its reasons is an opinion. Every graded score in the product points to the words it rests on.'],
-  ['minus', 'Say what it does not do', 'Each product page on this site ends with the limits of that capability, because that is what buyers need to know.'],
-  ['eye', 'Feelings are not scored', 'No emotion, sentiment or deception estimate is scored or shown to a reviewer. That is a design rule, recorded as an architecture decision.'],
-  ['lock', 'Privacy is a feature', 'Consent, erasure and retention are built into the product, not handled in a separate tool.'],
+  ['user-check', 'People make the decision', 'Recruiters and hiring managers record their reviews before the final decision.'],
+  ['search', 'Show the evidence', 'Reviewers can trace a graded answer to the words behind it and see where the evidence falls short.'],
+  ['minus', 'Explain the limits', 'We describe the coverage, requirements and limits of each capability before you start a trial.'],
+  ['eye', 'Separate estimates from scores', 'Reports can include estimates of expression or tone. Those estimates stay separate from the score.'],
+  ['lock', 'Privacy is a feature', 'Candidates can review their consent choices and request access to or erasure of their information.'],
   ['wallet', 'Prices in the open', 'Plans are published in rupees with their limits, so you can decide whether to talk to us.'],
 ];
 
@@ -17,15 +17,15 @@ const principles = [
 export const company = {
   path: '/company/',
   title: 'About SenseHire',
-  description: 'SenseHire builds an AI interview and talent intelligence platform: interview every qualified candidate, show the evidence, let people decide.',
+  description: 'Learn how SenseHire helps teams across industries use role-specific interviews, human review and talent intelligence to make hiring decisions.',
   priority: 0.6,
   breadcrumbs: [{ name: 'About', path: '/company/' }],
   render: () => html`
 ${pageHero({
   trail: [{ name: 'About', path: '/company/' }],
   eyebrow: 'About SenseHire',
-  title: 'Interview every qualified candidate. Show the evidence. Let people decide.',
-  lead: 'Most candidates are filtered out by a CV scan because there are not enough interviewer hours to talk to them. We are building the platform that makes a real first conversation possible for all of them, and makes the decision that follows easier to defend.',
+  title: 'Give more candidates a <em>first conversation.</em>',
+  lead: 'We build AI interview and talent intelligence tools for teams that want to hear how applicants think, see their work and make a decision they can explain.',
 })}
 
 <section class="section section--line" aria-labelledby="mission-title" id="vision">
@@ -33,13 +33,14 @@ ${pageHero({
     <div class="split split--even split--top">
       <div class="split__copy" data-reveal>
         <p class="eyebrow">Mission</p>
-        <h2 id="mission-title">Make a fair first interview something every candidate gets</h2>
-        <p>A structured interview is one of the better predictors of how someone will do in a job, and one of the first things to go when hiring gets busy. Our mission is to make it routine: the same questions for the same role, an interviewer that does not need to be booked, and a record of what was said.</p>
+        <h2 id="mission-title">Make structured interviews easier to offer</h2>
+        <p>A teacher can explain how they reached a struggling class. A shift supervisor can describe how they handled a missing delivery. We want hiring teams to hear those stories even when calendars are full.</p>
+        ${linkArrow('/industries/', 'Explore interviews by industry', 'about_industries')}
       </div>
       <div class="split__copy" data-reveal>
         <p class="eyebrow">Vision</p>
-        <h2>One record from the workforce plan to the hire</h2>
-        <p>We think planning, sourcing, interviewing and deciding belong in one system, so the skill a planner asks for is the skill a candidate is interviewed on. We started with the interview and the evidence behind it, and we are extending that record back into workforce planning for Global Capability Centers.</p>
+        <h2>Put interview evidence to work again</h2>
+        <p>Skills demonstrated today can matter for another role tomorrow. We want hiring teams to find that evidence again, with the candidate’s permission, and workforce planners to understand the skills their organisation needs next.</p>
       </div>
     </div>
   </div>
@@ -58,26 +59,25 @@ ${pageHero({
   <div class="container">
     <div class="split split--even split--top">
       <div class="split__copy" data-reveal>
-        <p class="eyebrow">Where we are</p>
-        <h2 id="stage-title">An early company with a working product</h2>
-        <p>SenseHire is at an early stage. The product on this site exists and the screenshots are real, but we do not yet have customer logos, case studies or certifications to show you, and you will not find invented ones here.</p>
-        <p>What we can offer is a working session on one of your own roles, a trial, and direct answers about what is built and what is not.</p>
+        <p class="eyebrow">Evaluating SenseHire</p>
+        <h2 id="stage-title">Bring one role to a working session</h2>
+        <p>Choose a role and bring the questions you use today. We can walk through a sample interview, inspect the report together and discuss how your team would review it.</p>
+        <p>For a closer look, ask about a 14-day trial.</p>
         <div class="btn-row">
           ${button({ href: '/contact/', label: 'Request a demo', arrow: true, track: 'cta_demo', trackLabel: 'company' })}
           ${button({ href: '/tour/', label: 'Take the product tour', variant: 'secondary', track: 'cta_tour', trackLabel: 'company' })}
         </div>
       </div>
       <div data-reveal>
-        <h3 class="h4" style="margin-bottom:1rem">On the roadmap</h3>
+        <h3 class="h4" style="margin-bottom:1rem">What to check during a trial</h3>
         <ul class="limits" role="list">
-          <li>${icon('route')}<span>Connectors for applicant tracking and HR systems, and calendar sync</span></li>
-          <li>${icon('route')}<span>Online payment and self-service sign-up</span></li>
-          <li>${icon('route')}<span>WhatsApp and SMS for candidate outreach</span></li>
-          <li>${icon('route')}<span>Independent security attestation and a published bias audit</span></li>
-          <li>${icon('route')}<span>More interview languages, starting with Hindi</span></li>
-          <li>${icon('route')}<span>Forecasting in workforce planning</span></li>
+          <li>${icon('route')}<span>How your question bank maps to the role</span></li>
+          <li>${icon('route')}<span>How a candidate experiences a monitored interview</span></li>
+          <li>${icon('route')}<span>Which evidence a hiring manager can review</span></li>
+          <li>${icon('route')}<span>Which security controls depend on deployment</span></li>
+          <li>${icon('route')}<span>Which systems need a separate integration</span></li>
+          <li>${icon('route')}<span>How your interview length affects credit usage</span></li>
         </ul>
-        <p class="note" style="margin-top:0.75rem">A roadmap is a statement of intent, not a commitment to dates.</p>
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@ ${pageHero({
   <div class="container">
     ${sectionHead({ title: 'Get in touch', id: 'reach-title' })}
     <div class="related">
-      ${card({ icon: 'play', title: 'Sales and demos', body: `Write to ${site.contact.salesEmail}, or use the form.`, href: '/contact/', cta: 'Request a demo' })}
+      ${card({ icon: 'play', title: 'Sales and demos', body: `Write to ${site.contact.supportEmail}, or use the form.`, href: '/contact/', cta: 'Request a demo' })}
       ${card({ icon: 'shield-check', title: 'Security reviews', body: 'Send your questionnaire and we will answer it against the product.', href: '/contact/?interest=security', cta: 'Request a security review' })}
       ${card({ icon: 'help-circle', title: 'Product support', body: `Existing users can reach support from Help and Support inside the product, or at ${site.contact.supportEmail}.`, href: '/faq/', cta: 'Questions and answers' })}
     </div>
@@ -102,34 +102,34 @@ const UPDATED = '28 November 2026';
 
 function leadSentence() {
   return site.lead.endpoint
-    ? 'When you submit the demo request form, the details you enter (name, work e-mail, company and anything you write) are sent to us so that we can reply.'
+    ? 'When you submit the demo request form, the details you enter (name, work e-mail, organisation, request type and any optional industry or hiring details) are sent to us so that we can reply.'
     : 'The demo request form does not transmit anything from this website. It prepares an e-mail in your own mail application, addressed to us. If you send that e-mail, we receive what you wrote and your e-mail address, as with any e-mail.';
 }
 
 function analyticsSentence() {
-  if (site.analytics.provider === 'plausible') return 'We use Plausible Analytics to count page views. It does not use cookies and does not collect personal data.';
-  if (site.analytics.provider === 'gtm') return 'We use Google Tag Manager to load analytics tags. These may set cookies and process your IP address; you will be asked for consent where the law requires it.';
-  return 'This website does not use analytics, advertising or tracking scripts, and it does not load anything from third-party servers.';
+  if (site.analytics.provider === 'plausible') return 'With your permission, Plausible Analytics receives page views and interaction events. We save your choice in local storage. You can change it in the footer.';
+  if (site.analytics.provider === 'gtm') return 'With your permission, Google Tag Manager loads analytics tags. Tags may set cookies and process your IP address. We save your choice in local storage. Change it in the footer to stop future loads.';
+  return 'Interaction events, such as opening a question, stay in the page’s memory. No analytics provider or advertising scripts are enabled. FAQ searches and interview examples run locally.';
 }
 
 /** @type {import('../components/layout.mjs').Page} */
 export const privacy = {
   path: '/legal/privacy/',
   title: 'Website Privacy Notice',
-  description: 'How the SenseHire website handles personal data: no cookies or trackers, a demo form that opens your own e-mail application, and how to contact us about privacy.',
+  description: 'How the SenseHire website handles contact requests, preferences and sign-in checks, and how to reach the team about privacy.',
   priority: 0.3,
   breadcrumbs: [{ name: 'Privacy', path: '/legal/privacy/' }],
   render: () => html`
-${pageHero({ trail: [{ name: 'Privacy', path: '/legal/privacy/' }], eyebrow: 'Legal', title: 'Website privacy notice', lead: 'This notice covers this website, sensehire.ai. It is written to be read.' })}
+${pageHero({ trail: [{ name: 'Privacy', path: '/legal/privacy/' }], eyebrow: 'Legal', title: 'Website privacy notice', lead: 'This notice covers this website, sensehire.ai. It explains what happens to your contact details and preferences.' })}
 <section class="section section--flush-top">
   <div class="container">
     <div class="prose">
-      <p class="updated">Last updated ${UPDATED}.</p>
+      <p class="updated">Last updated 20 December 2026.</p>
       <h2>Who we are</h2>
-      <p>This website is operated by SenseHire Private Limited ("SenseHire", "we"). You can reach us about privacy at <a href="mailto:${site.contact.salesEmail}">${site.contact.salesEmail}</a>; please put "Privacy" in the subject line.</p>
+      <p>This website is operated by SenseHire Private Limited ("SenseHire", "we"). You can reach us about privacy at <a href="mailto:${site.contact.supportEmail}">${site.contact.supportEmail}</a>; please put "Privacy" in the subject line.</p>
       <h2>What this website collects</h2>
       <ul>
-        <li><strong>Cookies:</strong> none. The site stores one setting in your browser's local storage, your choice of light or dark theme. It never leaves your device.</li>
+        <li><strong>Preferences:</strong> The site saves your choice of light or dark theme in your browser’s local storage. It never leaves your device.</li>
         <li><strong>Analytics and tracking:</strong> ${analyticsSentence()}</li>
         <li><strong>The demo request form:</strong> ${leadSentence()}</li>
         <li><strong>The ROI calculator:</strong> the numbers you enter are used in your browser only and are not sent anywhere.</li>
@@ -178,7 +178,7 @@ ${pageHero({ trail: [{ name: 'Terms', path: '/legal/terms/' }], eyebrow: 'Legal'
       <h2>Liability</h2>
       <p>The website is provided as it is. To the extent the law allows, SenseHire is not liable for loss arising from reliance on the website alone. Nothing in these terms limits liability that cannot be limited by law.</p>
       <h2>Contact</h2>
-      <p>Questions about these terms can be sent to <a href="mailto:${site.contact.salesEmail}">${site.contact.salesEmail}</a>.</p>
+      <p>Questions about these terms can be sent to <a href="mailto:${site.contact.supportEmail}">${site.contact.supportEmail}</a>.</p>
     </div>
   </div>
 </section>

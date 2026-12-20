@@ -1,123 +1,160 @@
-/* Lead form.
-   With SH_CONFIG.leadEndpoint set, the form POSTs JSON and reports success only on a 2xx
-   response. Without an endpoint it composes an email in the visitor's own mail app and says
-   plainly that nothing has been sent from the page. */
+/* Contact requests. Without a lead endpoint, the visitor reviews and sends an email draft.
+   With an endpoint, only an HTTP 2xx response confirms receipt. */
 (function () {
   'use strict';
   var form = document.querySelector('[data-lead-form]');
   if (!form) return;
-  // Runtime configuration is carried on <body> (see components/layout.mjs).
-  var config = { leadEndpoint: document.body.getAttribute('data-lead-endpoint') || null, salesEmail: document.body.getAttribute('data-sales-email') };
+  var endpoint = document.body.getAttribute('data-lead-endpoint');
+  var salesEmail = document.body.getAttribute('data-sales-email');
+  var fields = form.querySelector('fieldset');
   var status = form.querySelector('[data-form-status]');
   var submit = form.querySelector('[type="submit"]');
+  var submitLabel = submit.textContent;
   var copyButton = form.querySelector('[data-copy-request]');
+  var manualCopy = form.querySelector('[data-manual-copy]');
+  var draft = manualCopy.querySelector('textarea');
+  var interest = form.elements.interest;
+  var track = window.shTrack || function () {};
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var lastText = '';
+  var TIMEOUT_MS = 12000;
 
-  // Pre-select the interest from ?interest=trial etc.
-  try {
-    var wanted = new URLSearchParams(location.search).get('interest');
-    var select = form.querySelector('[name="interest"]');
-    if (wanted && select) {
-      Array.prototype.forEach.call(select.options, function (option) { if (option.value === wanted) select.value = wanted; });
-    }
-  } catch (e) { /* ignore */ }
+  var industry = form.querySelector('#f-industry');
+  // Only accept known options. Avoid forwarding incoming query parameters to the lead service.
+  var params = new URLSearchParams(location.search);
+  var sector = params.get('industry');
+  Array.prototype.forEach.call(industry.options, function (option) {
+    if (option.value === sector) option.defaultSelected = true;
+  });
+  var requested = params.get('interest');
+  if (!requested && location.hash === '#sales') requested = 'sales';
+  Array.prototype.forEach.call(interest.options, function (option) {
+    if (option.value === requested) option.defaultSelected = true;
+  });
 
   function setStatus(text, tone) {
     status.textContent = text;
-    if (tone) status.setAttribute('data-tone', tone); else status.removeAttribute('data-tone');
+    if (tone) status.setAttribute('data-tone', tone);
+    else status.removeAttribute('data-tone');
+  }
+
+  function valid(field) {
+    if (field.type === 'checkbox') return field.checked;
+    var value = field.value.trim();
+    return value.length > 0 && field.validity.valid && (field.type !== 'email' || EMAIL.test(value));
   }
 
   function validate() {
-    var firstInvalid = null;
+    var firstInvalid;
     var count = 0;
     form.querySelectorAll('[required]').forEach(function (field) {
-      var value = (field.value || '').trim();
-      var ok = value.length > 0 && (field.type !== 'email' || EMAIL.test(value));
+      var ok = valid(field);
       field.setAttribute('aria-invalid', String(!ok));
-      if (!ok) { count += 1; if (!firstInvalid) firstInvalid = field; }
+      if (!ok) { count++; if (!firstInvalid) firstInvalid = field; }
     });
-    if (firstInvalid) {
-      setStatus(count === 1 ? 'One field needs attention.' : count + ' fields need attention.', 'error');
-      firstInvalid.focus();
-      return false;
-    }
-    return true;
+    if (!firstInvalid) return true;
+    setStatus(count === 1 ? 'One field needs attention.' : count + ' fields need attention.', 'error');
+    firstInvalid.focus();
+    return false;
   }
 
-  form.querySelectorAll('input, select, textarea').forEach(function (field) {
-    field.addEventListener('input', function () { if (field.getAttribute('aria-invalid') === 'true') field.setAttribute('aria-invalid', 'false'); });
+  function clearDraft() {
+    copyButton.hidden = true;
+    manualCopy.hidden = true;
+    draft.value = '';
+  }
+
+  form.addEventListener('input', function (event) {
+    var field = event.target;
+    if (field.getAttribute('aria-invalid') === 'true' && valid(field)) field.setAttribute('aria-invalid', 'false');
+    clearDraft();
+    setStatus('');
   });
-
-  function values() {
-    var data = {};
-    new FormData(form).forEach(function (value, key) { data[key] = String(value).trim(); });
-    return data;
-  }
 
   function asText(data) {
     return [
       'Name: ' + data.name,
       'Work email: ' + data.email,
-      'Company: ' + data.company,
-      data.title ? 'Role: ' + data.title : '',
-      data.volume ? 'Interviews per month: ' + data.volume : '',
-      data.interest ? 'Interested in: ' + data.interest : '',
-      '',
-      data.message || '',
-    ].filter(function (line, index, all) { return line !== '' || (index > 0 && all[index - 1] !== ''); }).join('\n');
+      'Company or organisation: ' + data.company,
+      data.title && 'Role: ' + data.title,
+      data.volume && 'Interviews per month: ' + data.volume,
+      'Interested in: ' + interest.selectedOptions[0].text,
+      data.message && '\n' + data.message,
+      '\nI agree to SenseHire using my details to respond to this request.',
+    ].filter(Boolean).join('\n');
   }
 
-  if (copyButton) {
-    copyButton.addEventListener('click', function () {
-      if (!lastText || !navigator.clipboard) return;
-      navigator.clipboard.writeText(lastText).then(function () { copyButton.textContent = 'Copied'; });
-    });
-  }
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    if (!validate()) return;
-    var data = values();
-    lastText = asText(data);
-    var track = window.shTrack || function () {};
-
-    if (!config.leadEndpoint) {
-      var subject = 'Demo request: ' + data.company;
-      var href = 'mailto:' + config.salesEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastText);
-      setStatus('Your email app should now be open with this request ready to send to ' + config.salesEmail + '. Nothing has been sent from this page. If no email app opened, copy the request below and send it to that address.', 'ok');
-      if (copyButton) copyButton.hidden = false;
-      track('lead_compose', data.interest || 'demo');
-      // A real link click, so the browser hands the mailto: URL to the visitor's mail app.
-      var link = document.createElement('a');
-      link.href = href;
-      link.hidden = true;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      return;
+  copyButton.addEventListener('click', async function () {
+    var text = draft.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === draft.value) setStatus('Copied. Paste your request into an email to ' + salesEmail + ' and send it.', 'ok');
+    } catch (error) {
+      if (text !== draft.value) return;
+      manualCopy.hidden = false;
+      setStatus('Copy the selected text and email it to ' + salesEmail + '.', 'error');
+      draft.focus();
+      draft.select();
     }
+  });
 
-    submit.disabled = true;
-    var label = submit.textContent;
+  function compose(data) {
+    draft.value = asText(data);
+    copyButton.hidden = false;
+    var subject = (data.interest === 'demo' ? 'Demo request' : interest.selectedOptions[0].text) + ': ' + data.company;
+    var link = document.createElement('a');
+    link.href = 'mailto:' + salesEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft.value);
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setStatus('Nothing has been sent from this page. Send the draft in your email app or copy the request and email it to ' + salesEmail + '.', 'ok');
+    track('lead_compose', data.interest);
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (fields.disabled) return;
+    clearDraft();
+    if (!validate()) return;
+
+    // Keep the original seven-field contract. The unnamed checkbox gates contact only.
+    var data = {};
+    new FormData(form).forEach(function (value, key) { data[key] = String(value).trim(); });
+    // Include the displayed industry in the existing message, within its 1,000-character limit.
+    if (industry.value) data.message = ['Industry: ' + industry.selectedOptions[0].text, data.message].filter(Boolean).join('\n');
+    if (!endpoint) { compose(data); return; }
+
+    fields.disabled = true;
     submit.textContent = 'Sending…';
     setStatus('Sending your request…');
-    fetch(config.leadEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ form: 'demo-request', fields: data, page: location.href, submittedAt: new Date().toISOString() }),
-    }).then(function (response) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+    try {
+      var response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        redirect: 'error',
+        signal: controller.signal,
+        body: JSON.stringify({ form: 'demo-request', fields: data, page: location.origin + location.pathname, submittedAt: new Date().toISOString() }),
+      });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       form.reset();
-      setStatus('Thank you. Your request has been received and we will reply to ' + data.email + '.', 'ok');
-      track('lead_submit', data.interest || 'demo');
-    }).catch(function () {
-      setStatus('We could not send your request. Please try again, or email ' + config.salesEmail + ' directly.', 'error');
-      if (copyButton) copyButton.hidden = false;
-      track('lead_error', data.interest || 'demo');
-    }).then(function () {
-      submit.disabled = false;
-      submit.textContent = label;
-    });
+      setStatus('Your request has been received. Our team will reply by email.', 'ok');
+      track('lead_submit', data.interest);
+    } catch (error) {
+      var reason = controller.signal.aborted ? 'The request timed out. We could not confirm delivery.' : 'We could not confirm delivery of your request.';
+      setStatus(reason + ' Try again or email ' + salesEmail + '.', 'error');
+      draft.value = asText(data);
+      copyButton.hidden = false;
+      track('lead_error', data.interest);
+    } finally {
+      clearTimeout(timer);
+      fields.disabled = false;
+      submit.textContent = submitLabel;
+    }
   });
+  fields.disabled = false;
 })();

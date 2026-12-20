@@ -1,22 +1,25 @@
 # SenseHire website
 
-The public website at [sensehire.ai](https://sensehire.ai). Static HTML, CSS and JavaScript, generated from `src/` into `docs/`, which GitHub Pages serves.
+The public website at [sensehire.ai](https://sensehire.ai). Node generates the HTML, CSS and JavaScript from `src/`. GitHub Pages serves the committed `docs/` tree.
 
-> **`docs/` is build output. Never edit it by hand:** the next build overwrites it.
-> Internal documents live in `project-docs/` and the screenshot capture tools in `tools/product-shots/`. Both are kept locally and listed in `.gitignore`, so they are not in this public repository; references to them below apply to the local copy.
+> **Build output lives in `docs/`.** Edit the source and rebuild. Internal reports in `project-docs/` and capture scripts in `tools/product-shots/` stay local. The normal build mirrors the redesign report into `docs/.review/` when available. Git ignores that folder and the preview server blocks it. Open `docs/.review/README.md` or `docs/.review/comparison.html` from disk. Always use `node build.mjs --public` before packaging a directory for publication.
 
 ## Everyday tasks
 
-Use Node 26.15.0 (`nvm use` from this directory). Dependencies are for building and testing only; nothing from `node_modules` ships.
+Use Node 26.15.0 (`nvm use` from this directory). Dependencies support local builds, captures and tests. The site has no runtime package dependencies.
 
 ```bash
-npm install          # once
+npm ci               # fresh checkout
+npx playwright install chromium firefox webkit
 npm run build        # src/ → docs/
 npm run serve        # preview at http://localhost:4321
 npm run dev          # rebuild on change and serve
 npm run check        # links, anchors, headings, metadata, images
-npm test             # Playwright: Chromium, Firefox, WebKit, mobile
-npm run lighthouse   # lab performance runs against the local server
+npm test -- --workers=6   # desktop browsers and mobile profiles
+npm run lighthouse   # homepage lab run against the running preview
+node tools/review.mjs     # route, layout and asset sweep against the preview
+node tools/measure-layout.mjs
+node tools/measure-interactions.mjs
 ```
 
 ## Where to change things
@@ -24,11 +27,14 @@ npm run lighthouse   # lab performance runs against the local server
 | To change | Edit |
 |---|---|
 | Prices, seats, interview limits, plan features | `src/content/plans.mjs` |
+| Industry examples, sample conversations, panel notes and role prompts | `src/content/industries.mjs` feeds the homepage simulation, `/industries/` and the contact selector. Keep each example to three exchanges and maintain a stable id for shared links. |
 | Header menus and footer links | `src/content/nav.mjs` |
 | Questions and answers | `src/content/faqs.mjs` |
 | A capability page (text, sections, limits) | `src/content/platform.mjs` |
 | A solution page | `src/pages/solutions.mjs` |
 | Home, pricing, contact, trust, company, legal | the matching file in `src/pages/` |
+| Scripted interview and report preview | `src/components/preview.mjs` and `src/scripts/10-preview.js` |
+| Page-specific bundles | `build.mjs` and `src/components/layout.mjs` |
 | Colours, type, spacing | `src/styles/01-tokens.css` |
 | Contact address, lead endpoint, sign-in link, analytics, social profiles | `src/site.config.mjs` |
 | Logo, favicon, app icons, social card | replace the official files in `src/static/images/`, then `npm run brand-assets` |
@@ -38,21 +44,25 @@ Then `npm run build && npm run check`.
 
 ## Publishing
 
-1. `npm run build && npm run check && npm test`
-2. Commit `src/` and `docs/` together.
-3. Push to `main`. GitHub Pages publishes `docs/` to the domain in `CNAME`.
+1. Run `node build.mjs --public && npm run check`. Leave a fresh preview running with `npm run serve` while testing.
+2. Run `npm test -- --workers=6`, then `node tools/review.mjs`. Verify the new build uses the intended app, lead and analytics settings.
+3. Check the source and generated changes together. Keep `CNAME`, `.nojekyll`, the protected logo files and existing redirects. Exclude all private reports and raw captures.
+4. The existing release workflow publishes the committed `docs/` tree on a push to `main`. There is no build step on the server.
 
-There is no build step on the server. What is in `docs/` is what is served.
+## Configuration in `src/site.config.mjs`
 
-## Three switches in `src/site.config.mjs`
+- **`plansBaseUrl`** defaults to `http://localhost:8000/api/v1/public/plans/`. The pricing page requests the `organizations` and `individuals` HTML fragments independently. Both need public GET access with CORS and no credentials. The page checks the audience, cards and price cycles before displaying live values. If a request fails, returns invalid markup or exceeds five seconds, that audience keeps its saved plans from `src/content/plans.mjs`. Review these periodically. The saved plans reflect the December 20, 2026 public catalogs. Paid prices include GST. Preserve annual invoices to the paise and check the homepage and ROI calculator when refreshing organization plans.
+- **Before production deployment**, set `SENSEHIRE_PLANS_BASE_URL` to the full HTTPS directory ending in `/api/v1/public/plans/` when running `node build.mjs --public`. The build adds that origin to the pricing page’s connection policy. The published site skips requests to a visitor’s localhost. Configure the billing service’s sign-up links to use the application origin in `app.signInUrl`. Test both audiences and billing periods after rebuilding.
 
-- **`lead.endpoint`**: `null` means the demo form opens the visitor's e-mail application with the request written out. Set a URL and the form posts JSON to it and reports success only on a 2xx response. The payload is described in `project-docs/08-SEO-AND-CONVERSION-STRATEGY.md`.
-- **`app.signInUrl`**: the application's sign-in address, now `https://app.sensehire.ai/login`. "Sign in" appears before "Request a demo" in the header (from 640 px wide), first in the mobile menu, and in the footer; all three go to `/sign-in/`. That page asks the address for a response: any answer sends the visitor straight on; no answer within 5 seconds shows "Sign-in will be back online soon" with a Try again button. `null` removes the links and the page.
-- **`analytics.provider`**: `null` sends nothing anywhere. `plausible` or `gtm` adds the provider's script and updates the Content Security Policy. Update the privacy notice first.
+- **`lead.endpoint`** defaults to `null`. The visitor sends their prepared email or copies the request. A configured endpoint accepts JSON with `form`, `fields`, `page` and `submittedAt`. The seven fields are name, email, company, title, volume, interest and message. A selected industry is included in the message. The selector accepts the published industry ids and `other`. Permission to reply is required locally. The page reports receipt only on HTTP 2xx. Check the server contract, allowed origins, timeout and privacy notice before activation.
+- **`app.signInUrl`** points to `https://app.sensehire.ai/login`. Header, drawer and footer links use `/sign-in/`. Any HTTP response to the reachability check forwards the visitor. A failed request or five-second timeout offers a retry. Setting the address to `null` removes the links and page.
+- **`analytics.provider`** defaults to `null`. Local analytics events remain available. With `plausible` or `gtm` configured, the page asks permission before loading the provider, remembers the choice and offers a footer control. Review tag configuration, privacy wording and content security policy before enabling it.
 
 ## Product screenshots
 
-Screenshots are the real product, captured by `tools/product-shots/` from a running `sh-web` development server without adding any file to it, then processed by `npm run images`. People, conversations and reports in them are synthetic. See `project-docs/07-IMPLEMENTATION-SUMMARY.md` before regenerating.
+The sample teaching, production planning, retail and branch service interviews use synthetic conversations. The banking report uses invented answers and scores for demonstration. Keep role names, transcript text and panel notes consistent when replacing a capture.
+
+Product screens come from local product components and demonstration fixtures. The interview preview is a scripted simulation. See `project-docs/redesign/implementation.md` and `tools/images.mjs` for sources. Run `npm run images` only with the full raw capture set available. Normal builds use the committed renditions.
 
 ## Logo and icons
 
@@ -62,4 +72,4 @@ The only logo sources are the company's official files, `src/static/images/Sense
 
 ## Rules for content
 
-Every product claim on the site is traced to the code in `project-docs/12-FEATURE-TRACEABILITY-MATRIX.md`. Before adding a claim, add its evidence there. Do not add customer names, statistics, certifications or testimonials that cannot be evidenced.
+Check product claims against `project-docs/redesign/product-evidence.md` and the corresponding product sources. Record evidence before adding a claim. Do not add customer names, statistics, certifications or testimonials that cannot be evidenced.

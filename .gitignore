@@ -7,3 +7,5 @@ playwright-report/
 # feature-to-code traceability) and the screenshot capture tools. The site builds without them.
 project-docs/
 tools/product-shots/
+# Local redesign dossier. This is excluded from the GitHub Pages deployment.
+docs/.review/

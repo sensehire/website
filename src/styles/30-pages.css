@@ -3,17 +3,89 @@
    ========================================================================== */
 
 /* ---- Pricing ------------------------------------------------------------- */
+.page-hero:has(+ [data-pricing]) { padding-bottom: clamp(1.65rem, 3vw, 2.6rem); }
+.pricing-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+}
+.plan-audience label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  padding: 0 1rem;
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.plan-audience label svg { width: 1.1rem; height: 1.1rem; }
+.plan-audience input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.plan-audience label:has(:checked) {
+  color: var(--on-accent);
+  background: var(--button-sheen) var(--button-fill);
+  box-shadow: var(--shadow-sm);
+}
+.plan-audience label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+[data-pricing]:has([value="organizations"]:checked) :is([data-catalog="individuals"], [data-individual-details]),
+[data-pricing]:has([value="individuals"]:checked) :is([data-catalog="organizations"], [data-org-details]) { display:none; }
+.plan-footnote { margin-top: 1.5rem; }
+.plan-status:not(:empty) { margin-top: .65rem; }
+[data-catalog][data-source="loading"] .plan > *,
+[data-catalog][data-source="loading"] .plan-footnote,
+[data-pricing]:has([data-catalog="organizations"][data-source="loading"]) [data-org-details] { visibility: hidden; }
+.plan__credits {
+  display: grid;
+  gap: .18rem;
+  padding: .7rem .8rem;
+  border-radius: .8rem;
+  background: var(--teal-soft);
+  font-size: var(--text-2xs);
+  color: var(--text-2);
+}
+.plan__credits strong { font-size: .94rem; color: var(--text); }
+.plan__upgrade { margin-top: 1rem; font-size: var(--text-2xs); color: var(--text-3); }
+.plan .shp-amount { font-size: clamp(1.3rem, 1.65vw, 1.7rem); overflow-wrap: anywhere; }
+.plan .shp-cyc { margin-bottom: .9rem; }
+.plan .shp-cyc .plan__note { min-height: 3.1em; }
+.plan.shp-card .plan__credits { min-height: 5.75rem; align-content: center; }
+.plan.shp-card .btn { padding-inline: .6rem; white-space: normal; text-align: center; }
+.plan.shp-card { min-width: 0; overflow-wrap: anywhere; }
+.shp-card .checklist { gap: .72rem; }
+.shp-card .checklist li { align-items: start; }
+.shp-card .checklist svg { margin-top: .15rem; }
+.shp-card .checklist li span { min-width: 0; }
+@media (max-width: 699px) {
+  .plan.shp-card .plan__credits, .plan.shp-card .plan__for,
+  .plan .shp-cyc .plan__note { min-height: auto; }
+  .plan .shp-amount { font-size: 1.8rem; }
+  .plan-audience label { padding: 0 .72rem; font-size: .84rem; }
+}
+@media (min-width: 1180px) and (max-width: 1399px) {
+  .plan.shp-card .plan__for { min-height: 4.35em; }
+  .plan .shp-cyc .plan__note { min-height: 4.5em; }
+  .plan.shp-card .plan__credits { min-height: 6.5rem; }
+}
 .billing-toggle {
   display: inline-flex;
   gap: 0.25rem;
-  padding: 0.25rem;
+  padding: 0.1875rem 0.25rem;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   background: var(--bg-subtle);
 }
 
+.billing-toggle :is(label, button) { min-height: 2rem; }
+@media (pointer: coarse) {
+  .billing-toggle :is(label, button) { min-height: 2.25rem; }
+}
+
 .billing-toggle button {
-  min-height: 2.5rem;
   padding: 0 1.1rem;
   border: 0;
   border-radius: var(--r-pill);
@@ -23,10 +95,18 @@
   font-weight: 500;
 }
 
+.billing-toggle button[aria-pressed='false']:hover {
+  background: var(--teal-soft);
+}
+
 .billing-toggle button[aria-pressed='true'] {
-  background: var(--surface-raised);
-  color: var(--text);
-  box-shadow: var(--shadow-sm), 0 0 0 1px var(--line);
+  background: linear-gradient(165deg, #08766f, #065550);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 #ffffff30;
+}
+
+.billing-toggle button[aria-pressed='true'] small {
+  color: inherit;
 }
 
 .billing-toggle small {
@@ -632,14 +712,78 @@ table.data--compare tbody th {
   font-size: var(--text-sm);
 }
 
-/* With JavaScript, the no-script content stays hidden until 09-signin.js sets a state. */
-html.js .signin:not([data-state]) [data-show~='nojs'] {
-  display: none;
-}
-
 .calc__results dd .note {
   display: block;
   margin-top: 0.25rem;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+/* Commercial controls, comparison and tour */
+.page-hero:has(.contact-grid) { padding-bottom: clamp(2rem, 6vw, 5rem); }
+.form-card { box-shadow: 0 12px 60px -22px rgba(60,41,156,.27); }
+.field :is(input,select,textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.field :is(input[type="text"],input[type="email"],select,textarea):not(:focus):not([aria-invalid="true"]) { border-color: var(--text-3); }
+.field input { accent-color: var(--accent); }
+.form__optional summary { cursor: pointer; color: var(--link); }
+.form__consent input { width: 1.16rem; height: 1.16rem; flex-shrink: 0; }
+.plan--featured { background: linear-gradient(180deg,var(--accent-soft),var(--surface) 45%); }
+.plan__name { font-size: 1.3rem; }
+.plan__note, .plan__for { text-wrap: pretty; }
+@media (min-width: 700px) {
+  .plan__price { flex-direction: column; }
+  .plan__note { min-height: 4.5em; }
+  .plan__price:not(:has(small)) { padding-bottom: 1.25rem; }
+}
+@media (min-width: 700px) and (max-width: 1179px) {
+  .plan:last-of-type:nth-child(odd) { grid-column: span 2; }
+}
+@media (min-width: 960px) {
+  .plans:has(> :last-child:nth-child(-n+3)) {
+    max-width: 68rem;
+    margin-inline: auto;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+  .plans:has(> :last-child:nth-child(-n+3)) .plan { grid-column: auto; }
+}
+@media (min-width: 1180px) {
+  .plans:has(> :last-child:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  table.data--compare tr:not(.group) th:first-child { position: sticky; left: 0; width: 8.25rem; background: var(--surface); }
+  table.data--compare th, table.data--compare td { font-size: .8rem; padding-inline: .6rem; }
+}
+.tour-anchor { display: block; }
+.tour-controls { display: flex; gap: .6rem; flex-wrap: wrap; padding-top: .8rem; }
+.tour-tabs .tabs__list { justify-content: center; flex-wrap: wrap; border-radius: 1.4rem; }
+.tour__panel {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--r-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+.tour__notes h3 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.13; letter-spacing: -.04em; }
+@media (min-width: 1141px) and (max-width: 1280px) {
+  .tour-tabs .tabs__tab { padding-inline: .65rem; font-size: .86rem; }
+}
+@media (max-width: 1140px) {
+  .tour-tabs .tabs__list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-radius: 1.05rem; }
+  .tour-tabs .tabs__tab { font-size: .83rem; padding-inline: .45rem; }
+}
+@media (max-width: 560px) {
+  .tour-tabs .tabs__list { width: 100%; }
+  .tour-tabs .tabs__tab { padding-inline: 0; font-size: clamp(.7rem, 3vw, .84rem); gap: .15rem; flex-direction: column; justify-content: center; min-height: 3.26rem; border-radius: .75rem; }
+  .tour__panel .shot { grid-row: 1; }
+  .tour__panel .shot img { max-height: 22rem; object-fit: contain; }
+}
+@media (max-width: 640px) {
+  /* Frame the ranking card on phones. Enlarge still opens the complete planner. */
+  #tour-panel-planner .shot img {
+    max-height: none;
+    max-width: 20rem;
+    margin-inline: auto;
+    aspect-ratio: 354 / 461;
+    object-fit: cover;
+    object-position: top;
+  }
 }

@@ -7,6 +7,12 @@
 
 /** @type {Record<string, string>} */
 const PATHS = {
+  bank: '<path d="M2 9h20L12 3zM3 21h18M5 18v-6m7 6v-6m7 6v-6"/>',
+  factory: '<path d="M3 21V4h4l1 9 6-4v4l7-4v12zM7 17h1m3 0h1m3 0h1"/>',
+  shop: '<path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
+  care: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h8m-4-4v8"/>',
+  signal: '<path d="M8 8a6 6 0 0 0 0 8M5 5a10 10 0 0 0 0 14M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><circle cx="12" cy="12" r="1.5"/>',
+  expand: '<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
   'arrow-right': '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   'arrow-up-right': '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',

@@ -12,7 +12,7 @@
   min-height: var(--btn-h);
   padding: 0 1.25rem;
   border: 1px solid transparent;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.2;
@@ -51,24 +51,37 @@
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--button-sheen) var(--button-fill);
   color: var(--on-accent);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(115, 56, 165, 0.7);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 5px 14px -6px rgba(115, 56, 165, 0.55);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
+  background-color: var(--button-hover);
 }
 
 .btn--secondary {
+  box-shadow: var(--shadow-sm);
   border-color: var(--line-strong);
-  background: var(--surface);
+  background: linear-gradient(165deg, transparent, var(--bg-subtle)) var(--surface);
   color: var(--text);
 }
 
 .btn--secondary:hover {
   border-color: var(--text-3);
-  background: var(--bg-subtle);
+  background-color: var(--bg-muted);
+}
+
+.btn--teal {
+  color: #065550;
+  background: linear-gradient(165deg, #ffffff80, transparent) #a1eee6;
+  border-color: #63cfc6;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--teal:hover {
+  background-color: #7de3d9;
+  border-color: var(--brand-teal);
 }
 
 .btn--ghost {
@@ -80,7 +93,7 @@
 }
 
 .btn--lg {
-  --btn-h: 3.25rem;
+  --btn-h: 3.125rem;
   padding: 0 1.5rem;
   font-size: 1rem;
 }
@@ -141,7 +154,7 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
   background: var(--header-bg);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
@@ -160,31 +173,19 @@
   min-height: var(--header-h);
 }
 
-/* Below 420 px the wordmark and the two icon buttons need the room, or the menu button runs
-   into the side gutter at 320 px. The actions' auto margin keeps the space wider above ~335 px. */
-@media (max-width: 419px) {
-  .site-header__bar {
-    gap: 0.75rem;
-  }
-}
-
 .brand {
   display: inline-flex;
-  flex: none;
+  width: min(60vw, 16rem);
+  max-width: 100%;
+  min-width: 0;
   align-items: center;
   min-height: 2.75rem;
   border-radius: 6px;
 }
 
 .brand img {
-  width: auto;
-  height: 1.375rem;
-}
-
-@media (min-width: 420px) {
-  .brand img {
-    height: 1.5rem;
-  }
+  width: 100%;
+  height: auto;
 }
 
 .primary-nav {
@@ -195,7 +196,8 @@
 .primary-nav > ul {
   display: flex;
   align-items: center;
-  gap: 0.125rem;
+  justify-content: center;
+  gap: clamp(0rem, 2vw - 1.25rem, .9rem);
   margin: 0;
 }
 
@@ -209,7 +211,7 @@
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--text-2);
+  color: var(--text);
   font-size: var(--text-sm);
   font-weight: 500;
   text-decoration: none;
@@ -237,9 +239,16 @@
 
 .header-actions {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 0.5rem;
   margin-left: auto;
+}
+
+/* Make room for the wordmark without shrinking the touch targets. */
+@media (max-width: 719px) {
+  .site-header__bar { gap: .75rem; }
+  .header-actions { gap: .25rem; }
 }
 
 .icon-btn {
@@ -314,6 +323,8 @@ html.dark .theme-toggle .icon-sun {
   left: 0;
   right: 0;
   z-index: var(--z-menu);
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
   border-bottom: 1px solid var(--line);
   background: var(--bg);
   box-shadow: 0 30px 50px -30px rgba(11, 16, 32, 0.35);
@@ -329,7 +340,7 @@ html.dark .theme-toggle .icon-sun {
 
 .mega__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 19rem;
+  grid-template-columns: minmax(0, 1fr) min(20vw,18rem);
   gap: 2.5rem;
   padding-block: 1.75rem 2rem;
 }
@@ -376,7 +387,7 @@ html.dark .theme-toggle .icon-sun {
   height: 2.25rem;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: var(--surface);
+  background: var(--accent-soft);
   color: var(--link);
 }
 
@@ -525,11 +536,6 @@ body.has-drawer {
   max-width: 22rem;
 }
 
-.footer-brand img {
-  width: auto;
-  height: 1.5rem;
-}
-
 .footer-brand p {
   margin-top: 1rem;
   color: var(--text-3);
@@ -637,11 +643,13 @@ body.has-drawer {
   background: var(--header-bg);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+  visibility: hidden;
   transform: translateY(110%);
   transition: transform var(--t-med) var(--ease);
 }
 
 .mobile-cta.is-visible {
+  visibility: visible;
   transform: none;
 }
 
@@ -661,3 +669,47 @@ body.has-drawer {
   padding: 0;
   list-style: none;
 }
+
+.site-footer { background: var(--bg-subtle); }
+.mega__inner:not(:has(.mega__feature)) { grid-template-columns: 1fr; }
+.mega__feature {
+  background: linear-gradient(125deg, var(--surface), var(--accent-soft));
+  justify-content: center;
+}
+@media (min-width: 1080px) and (max-width: 1280px) {
+  .nav-trigger, .nav-link { padding-inline: clamp(.28rem, 4vw - 2.45rem, .7rem); font-size: .88rem; }
+  .site-header__bar { gap: .75rem; }
+  .header-actions { gap: .2rem; }
+}
+@media (max-width: 400px) {
+  .mobile-cta { gap: .35rem; }
+  .mobile-cta .btn { font-size: .82rem; padding-inline: .4rem; }
+}
+
+.js .basic-menu, html:not(.js) :is(.primary-nav, .theme-toggle, .menu-toggle, .tabs__list, .tour-controls) {
+  display: none;
+}
+
+.privacy-settings {
+  border: 0;
+  padding: 0;
+  min-height: 2rem;
+  background: none;
+  color: var(--button-text);
+}
+.consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 95;
+  width: min(25rem, 100% - 2rem);
+  max-height: 65dvh;
+  overflow: auto;
+  padding: 1.35rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+}
+.consent p { margin: .5rem 0 1rem; font-size: var(--text-sm); }

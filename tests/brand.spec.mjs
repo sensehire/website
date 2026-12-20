@@ -10,7 +10,9 @@ test.describe('brand', () => {
     for (const where of ['header', 'footer']) {
       const img = page.locator(`${where} .brand img`);
       await expect(img).toHaveAttribute('src', '/assets/img/brand/sensehire-logo-195.png');
-      await expect(img).toHaveAttribute('srcset', '/assets/img/brand/sensehire-logo-390.png 2x, /assets/img/brand/sensehire-logo-585.png 3x');
+      await expect(img).toHaveAttribute('srcset', '/assets/img/brand/sensehire-logo-195.png 195w, /assets/img/brand/sensehire-logo-390.png 390w, /assets/img/brand/sensehire-logo-585.png 585w');
+      await expect(img).toHaveAttribute('sizes', 'min(60vw, 16rem)');
+      await expect(img).toHaveCSS('width', '256px');
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
       expect(await img.evaluate((el) => new URL(el.currentSrc).pathname.startsWith('/assets/img/brand/sensehire-logo-'))).toBe(true);

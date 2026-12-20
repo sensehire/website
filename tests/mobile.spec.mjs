@@ -28,6 +28,19 @@ test.describe('mobile navigation', () => {
     await expect(page.locator('h1')).toBeVisible();
   });
 
+  test('moves from a sector in the drawer to a matching interview and panel guide', async ({page}) => {
+    await page.locator('[data-drawer-toggle]').click();
+    await page.locator('[data-drawer]').getByRole('link', {name:'Industries', exact:true}).click();
+    await page.locator('#industry-tab-healthcare').click();
+    await page.locator('#healthcare .industry-brief a').click();
+    await expect(page.locator('[data-industry]')).toHaveValue('healthcare');
+    await expect(page.locator('.transcript__head')).toContainText('Patient coordinator');
+    await page.locator('#hero-tab-report').click();
+    await page.locator('.demo-report .link-arrow').click();
+    await expect(page.locator('#industry-tab-healthcare')).toHaveAttribute('aria-selected','true');
+    await expect(page.locator('#healthcare')).toBeInViewport();
+  });
+
   test('touch targets in the header are at least 44px', async ({ page }) => {
     for (const selector of ['[data-drawer-toggle]', '[data-theme-toggle]', '.brand']) {
       const box = await page.locator(selector).first().boundingBox();
@@ -43,4 +56,18 @@ test.describe('mobile navigation', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(bar).not.toHaveClass(/is-visible/);
   });
+});
+
+test('home links lead to the right talent, candidate, reporting and audit sections', async ({page}, testInfo) => {
+  if (!testInfo.project.name.startsWith('mobile')) await page.setViewportSize({width: 390, height: 844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const [container, target] of [
+    ['.capabilities','talent-map'], ['.capabilities','talent-hub'],
+    ['.capabilities','cv-analysis'], ['.capabilities','job-board'],
+    ['.for-teams','reports'], ['.decision-trust','audit'],
+  ]) {
+    await page.goto('/');
+    await page.locator(container + ' a[href$="#' + target + '"]').click();
+    await expect(page.locator('#' + target)).toBeInViewport();
+  }
 });

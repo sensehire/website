@@ -1,5 +1,6 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { staticPricing } from './pricing-helpers.mjs';
 
 test.describe('header and mega menus', () => {
   test.beforeEach(async ({ page }) => { await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('/'); });
@@ -87,17 +88,19 @@ test.describe('tabs', () => {
   });
 });
 
-test.describe('pricing', () => {
+test.describe('static pricing fallback', () => {
+  test.beforeEach(async ({ page }) => staticPricing(page));
   test('shows five plans and switches between monthly and annual prices', async ({ page }) => {
     await page.goto('/pricing/');
-    await expect(page.locator('.plan')).toHaveCount(5);
+    await expect(page.locator('.plan:visible')).toHaveCount(5);
     const growth = page.locator('#growth');
-    await expect(growth).toContainText('₹39,999');
+    await expect(growth.locator('.shp-amount:visible')).toHaveText('₹14,400');
     await page.getByRole('button', { name: /Annual/ }).click();
-    await expect(growth).toContainText('₹3,99,990');
+    await expect(growth.locator('.shp-amount:visible')).toHaveText('₹12,000');
+    await expect(growth.locator('.plan__note:visible')).toContainText('₹1,44,000 yearly');
     await expect(growth.locator('[data-period="monthly"]').first()).toBeHidden();
     await page.getByRole('button', { name: 'Monthly' }).click();
-    await expect(growth).toContainText('₹39,999');
+    await expect(growth.locator('.shp-amount:visible')).toHaveText('₹14,400');
   });
 
   test('plan buttons carry the plan into the contact form', async ({ page }) => {
@@ -111,11 +114,12 @@ test.describe('pricing', () => {
 test.describe('ROI calculator', () => {
   test('computes from the inputs and recomputes on change', async ({ page }) => {
     await page.goto('/roi-calculator/');
-    // 200 interviews × 70% × (60 − 12) min ÷ 60 = 112 hours; × ₹1,800 = ₹2,01,600; Growth plan ₹39,999.
+    // 200 interviews × 70% × (60 − 12) min ÷ 60 = 112 hours; × ₹1,800 = ₹2,01,600; Business plan ₹32,600.
     await expect(page.locator('[data-out="hours"]')).toHaveText('112 hours');
     await expect(page.locator('[data-out="value"]')).toHaveText('₹2,01,600');
-    await expect(page.locator('[data-out="plan"]')).toHaveText('Growth');
-    await expect(page.locator('[data-out="net"]')).toHaveText('₹1,61,601');
+    await expect(page.locator('[data-out="plan"]')).toHaveText('Business');
+    await expect(page.locator('[data-out="planPrice"]')).toHaveText('₹32,600 a month including GST');
+    await expect(page.locator('[data-out="net"]')).toHaveText('₹1,69,000');
     await page.locator('#calc-interviews').fill('1000');
     await expect(page.locator('[data-out="moved"]')).toHaveText('700');
     await expect(page.locator('[data-out="plan"]')).toHaveText('Enterprise');
@@ -154,6 +158,7 @@ test.describe('routing', () => {
 
   test('every call-to-action link on the home page resolves', async ({ page, request }) => {
     await page.goto('/');
+    await expect(page.locator('.hero__copy .btn-row a')).toHaveText(['Take a tour', 'Explore hiring by industry']);
     const hrefs = await page.locator('main a[href^="/"], header a[href^="/"], footer a[href^="/"]').evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href').split('#')[0]))]);
     expect(hrefs.length).toBeGreaterThan(20);
     for (const href of hrefs) {
@@ -169,9 +174,9 @@ test.describe('analytics events', () => {
     page.on('request', (request) => { if (!request.url().startsWith('http://localhost')) external.push(request.url()); });
     await page.goto('/');
     await page.evaluate(() => { document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }, true); });
-    await page.locator('.hero').getByRole('link', { name: 'Request a demo' }).click();
+    await page.locator('header').getByRole('link', { name: 'Request a demo' }).click();
     const events = await page.evaluate(() => window.dataLayer);
-    expect(events).toContainEqual({ event: 'sh_cta_demo', label: 'hero', page: '/' });
+    expect(events).toContainEqual({ event: 'sh_cta_demo', label: 'header', page: '/' });
     expect(external).toEqual([]);
   });
 });

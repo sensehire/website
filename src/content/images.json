@@ -1,4 +1,164 @@
 {
+  "education-interview": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "education-focus": {
+    "width": 2032,
+    "height": 1334,
+    "widths": [
+      480,
+      840,
+      1440
+    ]
+  },
+  "education-transcript": {
+    "width": 600,
+    "height": 1534,
+    "widths": [
+      420,
+      600
+    ]
+  },
+  "manufacturing-scenario": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "manufacturing-response": {
+    "width": 972,
+    "height": 1000,
+    "widths": [
+      480,
+      760,
+      972
+    ]
+  },
+  "retail-interview": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "retail-focus": {
+    "width": 2032,
+    "height": 1334,
+    "widths": [
+      480,
+      840,
+      1440
+    ]
+  },
+  "retail-scenario": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "retail-response": {
+    "width": 972,
+    "height": 1000,
+    "widths": [
+      480,
+      760,
+      972
+    ]
+  },
+  "branch-interview": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "branch-focus": {
+    "width": 2032,
+    "height": 1334,
+    "widths": [
+      480,
+      840,
+      1440
+    ]
+  },
+  "branch-transcript": {
+    "width": 656,
+    "height": 1534,
+    "widths": [
+      420,
+      656
+    ]
+  },
+  "branch-scenario": {
+    "width": 2880,
+    "height": 1720,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "branch-response": {
+    "width": 972,
+    "height": 1000,
+    "widths": [
+      480,
+      760,
+      972
+    ]
+  },
+  "branch-verdict": {
+    "width": 1416,
+    "height": 702,
+    "widths": [
+      480,
+      760,
+      1100,
+      1416
+    ]
+  },
+  "branch-findings": {
+    "width": 1416,
+    "height": 1076,
+    "widths": [
+      480,
+      760,
+      1100,
+      1416
+    ]
+  },
+  "branch-evidence": {
+    "width": 1416,
+    "height": 1756,
+    "widths": [
+      480,
+      760,
+      1100,
+      1416
+    ]
+  },
   "interview-room": {
     "width": 2880,
     "height": 1720,
@@ -146,8 +306,8 @@
     ]
   },
   "talent-map": {
-    "width": 2320,
-    "height": 1840,
+    "width": 2672,
+    "height": 2280,
     "widths": [
       720,
       1200,
@@ -156,8 +316,8 @@
     ]
   },
   "talent-map-focus": {
-    "width": 1640,
-    "height": 1380,
+    "width": 1992,
+    "height": 1480,
     "widths": [
       640,
       1000,
@@ -165,8 +325,8 @@
     ]
   },
   "site-planner": {
-    "width": 2320,
-    "height": 1700,
+    "width": 2672,
+    "height": 2280,
     "widths": [
       720,
       1200,
@@ -175,8 +335,8 @@
     ]
   },
   "site-planner-focus": {
-    "width": 690,
-    "height": 1440,
+    "width": 708,
+    "height": 1898,
     "widths": [
       460,
       690
@@ -236,6 +396,63 @@
     "widths": [
       160,
       320
+    ]
+  },
+  "interviewer": {
+    "width": 1588,
+    "height": 991,
+    "widths": [
+      480,
+      720,
+      1200
+    ]
+  },
+  "look-female-5": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-male-4": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "look-male-5": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "gcc-members": {
+    "width": 448,
+    "height": 329,
+    "widths": [
+      448
+    ]
+  },
+  "hiring-queue": {
+    "width": 1240,
+    "height": 520,
+    "widths": [
+      640,
+      1240
+    ]
+  },
+  "hiring-analytics": {
+    "width": 2100,
+    "height": 1268,
+    "widths": [
+      640,
+      1200,
+      2100
     ]
   }
 }

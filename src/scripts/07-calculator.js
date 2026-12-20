@@ -17,24 +17,28 @@
     var cost = get('cost');
 
     var moved = Math.round(interviews * share / 100);
-    var hours = Math.max(0, moved * (minutes - review) / 60);
+    var duration = get('duration');
+    var credits = moved * Math.ceil(duration / 15) * Number(root.dataset.quarterHour);
+    var hours = moved * (minutes - review) / 60;
     var value = hours * cost;
-    var plan = plans.filter(function (p) { return p.cap === null || moved <= p.cap; })[0] || plans[plans.length - 1];
+    var plan = plans.filter(function (p) { return p.cap === null || (moved <= p.cap && duration <= p.maxMinutes && credits <= p.credits); })[0] || plans[plans.length - 1];
 
     out('interviews', inr.format(interviews));
     out('minutes', minutes + ' min');
     out('share', share + '%');
     out('review', review + ' min');
     out('cost', '₹' + inr.format(cost));
+    out('duration', duration + ' min');
+    out('credits', inr.format(credits));
     out('moved', inr.format(moved));
     out('hours', inr.format(Math.round(hours)) + ' hours');
-    out('value', '₹' + inr.format(Math.round(value)));
+    out('value', (value < 0 ? '−₹' : '₹') + inr.format(Math.abs(Math.round(value))));
     out('plan', plan.name);
     if (plan.price === null) {
       out('planPrice', 'priced by contract');
       out('net', 'Ask us for a quote');
     } else {
-      out('planPrice', '₹' + inr.format(plan.price) + ' a month before GST');
+      out('planPrice', '₹' + inr.format(plan.price) + ' a month including GST');
       var net = value - plan.price;
       out('net', (net < 0 ? '−₹' : '₹') + inr.format(Math.abs(Math.round(net))));
     }

@@ -1,18 +1,16 @@
 // @ts-check
 import { html } from '../lib/html.mjs';
 import { icon } from '../components/icons.mjs';
-import { shot, sectionHead, button, linkArrow, checklist, card, ctaBand, faqList, faqJsonLd, pageHero, looksStrip } from '../components/ui.mjs';
+import { shot, HERO_SIZES, SPLIT_SIZES, sectionHead, button, linkArrow, checklist, card, ctaBand, faqList, faqJsonLd, pageHero, looksStrip } from '../components/ui.mjs';
 import { platformPages, platformPage } from '../content/platform.mjs';
 import { pickFaqs } from '../content/faqs.mjs';
-
-const SPLIT_SIZES = '(min-width: 960px) 640px, 94vw';
 
 /** Interviewer looks as named in the product (sh-web public/interviewer/avatars.json). */
 const INTERVIEWERS = [
   { id: 'female-4', name: 'Emma' }, { id: 'female-1', name: 'Sara' }, { id: 'female-2', name: 'Leila' }, { id: 'female-3', name: 'Nadia' },
-  { id: 'male-3', name: 'Daniel' }, { id: 'male-1', name: 'Richard' }, { id: 'male-2', name: 'Ethan' },
+  { id: 'female-5', name: 'Ellie' }, { id: 'male-3', name: 'Daniel' }, { id: 'male-1', name: 'Richard' }, { id: 'male-2', name: 'Ethan' },
+  { id: 'male-4', name: 'Rohan' }, { id: 'male-5', name: 'Akash' },
 ];
-const HERO_SIZES = '(min-width: 1280px) 1160px, 94vw';
 
 /** @param {import('../content/platform.mjs').PlatformPage} data @returns {import('../components/layout.mjs').Page} */
 function capabilityPage(data) {
@@ -35,7 +33,7 @@ ${pageHero({
   title: data.h1,
   lead: data.lead,
   actions: button({ href: '/contact/', label: 'Request a demo', size: 'lg', arrow: true, track: 'cta_demo', trackLabel: `platform_${data.slug}_hero` })
-    + button({ href: '/tour/', label: 'Take the product tour', size: 'lg', variant: 'secondary', track: 'cta_tour', trackLabel: `platform_${data.slug}_hero` }),
+    + button({ href: '/tour/', label: 'Take a tour', size: 'lg', variant: 'secondary', track: 'cta_tour', trackLabel: `platform_${data.slug}_hero` }),
   media: data.hero ? shot(data.hero.name, { alt: data.hero.alt, mobile: data.hero.mobile, caption: data.hero.caption, eager: true, sizes: HERO_SIZES }) : undefined,
 })}
 
@@ -49,22 +47,23 @@ ${pageHero({
 
 ${data.slug === 'ai-interviews' ? html`<section class="section section--tight section--flush-top" aria-labelledby="looks-title">
   <div class="container">
-    <h2 class="h4" id="looks-title" style="margin-bottom:1rem">Seven interviewers to choose from</h2>
+    <h2 class="h4" id="looks-title" style="margin-bottom:1rem">Choose a face for your AI interviewer</h2>
     ${looksStrip(INTERVIEWERS)}
-    <p class="note" style="margin-top:0.75rem">The interviewer pictures used in the product. Their names are configurable.</p>
+    <p class="note" style="margin-top:0.75rem">Available avatars in the product. Avatar selection depends on your plan.</p>
   </div>
 </section>` : ''}
 
 <section class="section section--line" aria-label="${data.nav} in detail">
   <div class="container">
     ${data.sections.map((section) => {
+      const anchor = section.id ? ` id="${section.id}"` : '';
       const head = html`${section.eyebrow ? `<p class="eyebrow">${section.eyebrow}</p>` : ''}
         <h2>${section.title}</h2>`;
       const rest = html`<p>${section.body}</p>
         ${section.bullets ? checklist(section.bullets) : ''}
         ${section.link ? linkArrow(section.link.href, section.link.label, `platform_${data.slug}`) : ''}`;
       if (!section.shot) {
-        return html`<div class="split split--text">
+        return html`<div class="split split--text"${anchor}>
         <div class="split__copy" data-reveal>${head}</div>
         <div class="split__body" data-reveal>${rest}</div>
       </div>`;
@@ -74,9 +73,9 @@ ${data.slug === 'ai-interviews' ? html`<section class="section section--tight se
         ${rest}
       </div>`;
       const reverse = mediaIndex++ % 2 === 1;
-      return html`<div class="split${reverse ? ' split--reverse' : ''}">
+      return html`<div class="split${reverse ? ' split--reverse' : ''}"${anchor}>
         ${copy}
-        <div data-reveal>${shot(section.shot.name, { alt: section.shot.alt, caption: section.shot.caption, sizes: SPLIT_SIZES })}</div>
+        <div data-reveal>${shot(section.shot.name, { alt: section.shot.alt, mobile: section.shot.mobile, caption: section.shot.caption, sizes: SPLIT_SIZES })}</div>
       </div>`;
     })}
   </div>
@@ -95,9 +94,8 @@ ${data.more ? html`<section class="section section--subtle" aria-labelledby="mor
   <div class="container">
     <div class="split split--even split--top">
       <div class="split__copy" data-reveal>
-        <p class="eyebrow">Said plainly</p>
+        <p class="eyebrow">Before you start</p>
         <h2 id="limits-title">${data.limits.title}</h2>
-        <p>Knowing the edges of a product saves both of us time in a demo.</p>
       </div>
       <ul class="limits" role="list" data-reveal>
         ${data.limits.items.map((item) => `<li>${icon('minus')}<span>${item}</span></li>`)}
@@ -108,7 +106,7 @@ ${data.more ? html`<section class="section section--subtle" aria-labelledby="mor
 
 <section class="section section--line" aria-labelledby="faq-title">
   <div class="container container--text">
-    ${sectionHead({ eyebrow: 'Questions', title: `${data.nav}: common questions`, id: 'faq-title' })}
+    ${sectionHead({ eyebrow: 'Questions', title: `Common questions about ${data.nav}`, id: 'faq-title' })}
     ${faqList(faqs)}
     <p style="margin-top:1.5rem">${linkArrow('/faq/', 'All questions and answers', `platform_${data.slug}_faq`)}</p>
   </div>
@@ -116,7 +114,7 @@ ${data.more ? html`<section class="section section--subtle" aria-labelledby="mor
 
 <section class="section section--subtle" aria-labelledby="related-title">
   <div class="container">
-    ${sectionHead({ title: 'Works together with', id: 'related-title' })}
+    ${sectionHead({ title: 'Related capabilities', id: 'related-title' })}
     <div class="related">
       ${data.related.map((slug) => {
         const other = platformPage(slug);
@@ -134,7 +132,7 @@ ${ctaBand({ id: `cta-${data.slug}` })}
 export const platformDetailPages = platformPages.map(capabilityPage);
 
 const groups = [
-  { title: 'Interview and assess', slugs: ['ai-interviews', 'technical-assessments', 'interview-integrity', 'evaluation-reports'] },
+  { title: 'Interview and assess', slugs: ['ai-interviews', 'evaluation-reports', 'interview-integrity', 'technical-assessments'] },
   { title: 'Source and hire', slugs: ['candidate-management', 'talent-intelligence', 'analytics'] },
   { title: 'Plan and govern', slugs: ['workforce-intelligence', 'administration'] },
 ];
@@ -143,17 +141,17 @@ const roles = [
   ['Enterprise admin', 'Sets up the organisation, invites managers and recruiters, sees organisation-wide dashboards, plans and billing, and the workforce workspace.'],
   ['Manager', 'Owns requirements, templates and the question bank, reviews reports and records the manager review.'],
   ['Recruiter', 'Works the candidate queue, schedules interviews, and records the recruiter review.'],
-  ['Candidate', 'Takes the system check, consents, interviews, and can see and withdraw consent or raise a privacy request.'],
+  ['Candidate', 'Interviews, reviews skills in Talent Passport and manages consent and privacy requests.'],
   ['Guest', 'Browses the job board, analyses their CV, practises interviews and requests a real one.'],
 ];
 
 const foundations = [
   ['lock', 'One identity service', 'Sign-in through OpenID Connect, with short-lived tokens and roles read from the token on every request.'],
-  ['database', 'A database per service', 'Each service owns its data. Every row carries its tenant.'],
-  ['cpu', 'One AI gateway', 'All model calls pass through one gateway with versioned prompts, schema-checked output and usage records.'],
+  ['database', 'A database per service', 'Each service manages its own records and checks the organisation on requests.'],
+  ['cpu', 'One AI gateway', 'The language model gateway supports versioned prompts, structured output checks and usage records.'],
   ['key', 'Encrypted recordings', 'Recorded segments are encrypted under a key per session and linked in a hash chain.'],
-  ['history', 'An audit log that cannot be edited', 'Append-only, hash-chained and verified on a schedule.'],
-  ['layers', 'Containers throughout', 'Every service ships as a container image and is deployed with your team.'],
+  ['history', 'Tamper-evident audit log', 'Append-only, hash-chained and verified on a schedule.'],
+  ['layers', 'Containers throughout', 'Your team can review hosting and deployment requirements with us.'],
 ];
 
 /** @type {import('../components/layout.mjs').Page} */
@@ -167,32 +165,33 @@ export const platformOverview = {
 ${pageHero({
   trail: [{ name: 'Platform', path: '/platform/' }],
   eyebrow: 'Platform overview',
-  title: 'One platform for interviewing, hiring and workforce planning',
-  lead: 'Most teams stitch together an ATS, a video tool, a coding test and a spreadsheet of headcount. SenseHire keeps the role, the candidate, the interview and the decision in one record.',
+  title: 'From a hiring plan to a <em>reviewed decision.</em>',
+  lead: 'Whether you’re hiring for a hospital, a public service team or a factory, start with the work the role involves. Build an interview around it and review the candidate’s answers before deciding.',
   actions: button({ href: '/contact/', label: 'Request a demo', size: 'lg', arrow: true, track: 'cta_demo', trackLabel: 'platform_hero' })
-    + button({ href: '/tour/', label: 'Take the product tour', size: 'lg', variant: 'secondary', track: 'cta_tour', trackLabel: 'platform_hero' }),
-  media: shot('interview-code', { alt: 'Interview room with the AI interviewer, the live transcript and the code editor open side by side.', mobile: 'interview-room-focus', eager: true, sizes: HERO_SIZES, caption: 'Voice interview and code editor in one room. Product screenshot with sample data.' }),
+    + button({ href: '/tour/', label: 'Take a tour', size: 'lg', variant: 'secondary', track: 'cta_tour', trackLabel: 'platform_hero' }),
+  media: shot('manufacturing-scenario', { alt: 'A production planner describes reworking a shift after a late parts delivery.', mobile: 'manufacturing-response', eager: true, sizes: HERO_SIZES, caption: 'Workplace scenario in a sample manufacturing interview.' }),
 })}
 
 <section class="section section--line" aria-labelledby="flow-title">
   <div class="container container--wide">
-    ${sectionHead({ eyebrow: 'How it fits together', title: 'Six stages, one record', id: 'flow-title', lead: 'Each stage hands the next one structured data, so a skill named in a workforce plan is the same skill a candidate is interviewed on.' })}
+    ${sectionHead({ eyebrow: 'How it fits together', title: 'Follow a role through the hiring process', id: 'flow-title', lead: 'A workforce plan can lead to a requisition, an interview and a decision. Explore the steps your team needs.' })}
     <div class="flow" data-reveal>
       ${[
         ['Plan', 'Capabilities, roles, demand plans and skill gaps.', '/platform/workforce-intelligence/'],
-        ['Find', 'CV parsing, fit ranking and the Talent Map.', '/platform/talent-intelligence/'],
-        ['Interview', 'Voice, coding and whiteboard rounds.', '/platform/ai-interviews/'],
-        ['Verify', 'Identity, voice and environment checks.', '/platform/interview-integrity/'],
-        ['Decide', 'A scored report and three recorded reviews.', '/platform/evaluation-reports/'],
+        ['Find', 'Skills Graph, Talent Map and Rediscovery.', '/platform/talent-intelligence/'],
+        ['Interview', 'Role-specific questions and workplace scenarios.', '/platform/ai-interviews/'],
+        ['Verify', 'Interview fraud checks and human review of flags.', '/platform/interview-integrity/'],
+        ['Decide', 'Two human reviews and a final decision.', '/platform/evaluation-reports/'],
         ['Learn', 'Dashboards, reports and the Analytics Assistant.', '/platform/analytics/'],
       ].map(([title, text, href]) => `<a class="flow__step" href="${href}"><h3 class="h4">${title}</h3><p>${text}</p></a>`)}
     </div>
+    <p class="industry-note">${linkArrow('/industries/', 'See interview examples by industry', 'platform_industries')}</p>
   </div>
 </section>
 
 <section class="section section--subtle" aria-labelledby="modules-title">
   <div class="container">
-    ${sectionHead({ eyebrow: 'Capabilities', title: 'Nine capabilities, each on its own page', id: 'modules-title' })}
+    ${sectionHead({ eyebrow: 'Capabilities', title: 'Explore the platform by task', id: 'modules-title' })}
     ${groups.map((group) => html`<h3 class="group-title">${group.title}</h3>
     <div class="grid grid--3" style="margin-bottom:2.5rem">
       ${group.slugs.map((slug) => {
@@ -208,8 +207,8 @@ ${pageHero({
     <div class="split split--even split--top">
       <div class="split__copy" data-reveal>
         <p class="eyebrow">Who uses it</p>
-        <h2 id="roles-title">Five roles, each with its own workspace</h2>
-        <p>Access follows the role in the user's signed token. A recruiter does not see what an enterprise admin sees, and nobody sees another organisation's data.</p>
+        <h2 id="roles-title">The people behind each decision</h2>
+        <p>Each role has its own workspace and permissions. Recruiters follow their candidates while enterprise admins see activity across the organisation.</p>
         ${linkArrow('/platform/administration/', 'Administration and privacy', 'platform_roles')}
       </div>
       <dl class="roles" data-reveal>

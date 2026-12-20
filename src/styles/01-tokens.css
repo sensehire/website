@@ -31,12 +31,14 @@
   --brand-navy: #172347;
   --gradient-brand: linear-gradient(120deg, #7338a5 0%, #4f6fc4 46%, #04c1b8 100%);
 
+  --landscape: url('/assets/img/ridges-1520.webp');
+
   /* Type */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --text-display: clamp(2.5rem, 1.35rem + 4.9vw, 4.5rem);
   --text-h1: clamp(2.25rem, 1.45rem + 3.4vw, 3.75rem);
-  --text-h2: clamp(1.85rem, 1.3rem + 2.3vw, 2.875rem);
+  --text-h2: clamp(2rem, 1.25rem + 2.4vw, 3.25rem);
   --text-h3: clamp(1.3rem, 1.14rem + 0.7vw, 1.625rem);
   --text-h4: 1.0625rem;
   --text-lead: clamp(1.075rem, 1.01rem + 0.32vw, 1.25rem);
@@ -55,12 +57,13 @@
   --s-7: 3rem;
   --s-8: 4rem;
   --s-9: 6rem;
-  --section-y: clamp(4.25rem, 2.6rem + 6.4vw, 8rem);
+  --section-y: clamp(3.5rem, 2.4rem + 5vw, 6.5rem);
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
-  --container: 75rem;
-  --container-wide: 85rem;
+  /* At 1440px both layouts use 1360px of content and two 40px gutters. */
+  --container: 90rem;
+  --container-wide: 96rem;
   --container-text: 46rem;
-  --header-h: 4.25rem;
+  --header-h: 4.75rem;
 
   /* Shape */
   --r-xs: 6px;
@@ -73,7 +76,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --t-fast: 140ms;
   --t-med: 260ms;
-  --t-slow: 620ms;
+  --t-slow: 420ms;
 
   /* Layers */
   --z-header: 100;
@@ -86,29 +89,34 @@
 html.light {
   color-scheme: light;
   --bg: #ffffff;
-  --bg-subtle: #f6f7fb;
+  --bg-subtle: #f7f7fc;
   --bg-muted: #eceef6;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --text: #0b1020;
-  --text-2: #3a4260;
-  --text-3: #596280;
+  --text: #13132a;
+  --text-2: #42445b;
+  --text-3: #5a5c76;
   --line: rgba(11, 16, 32, 0.1);
   --line-strong: rgba(11, 16, 32, 0.2);
-  --accent: #7338a5;
-  --accent-hover: #5c2b87;
-  --link: #6a2f9c;
-  --accent-soft: rgba(115, 56, 165, 0.08);
-  --accent-line: rgba(115, 56, 165, 0.28);
+  --accent: #6640dc;
+  --button-fill: var(--brand-purple);
+  --button-hover: #5c2b87;
+  --button-sheen: linear-gradient(165deg, #c782ff40, transparent 52%, #28074847);
+  --button-text: #6a2f9c;
+  --button-tint: rgba(115, 56, 165, 0.08);
+  --link: #6038cb;
+  --gradient-heading: linear-gradient(120deg, #7338a5 0%, #4a5fc4 48%, #0b8a84 100%);
+  --accent-soft: rgba(99, 65, 221, 0.08);
+  --accent-line: rgba(99, 65, 221, 0.28);
   --on-accent: #ffffff;
   --teal-text: #08766f;
   --teal-soft: rgba(4, 193, 184, 0.12);
   --positive: #0b7a53;
   --warning: #9a5b00;
   --danger: #b42318;
-  --focus: #7338a5;
+  --focus: #6640dc;
   --header-bg: rgba(255, 255, 255, 0.82);
-  --glow-a: rgba(115, 56, 165, 0.16);
+  --glow-a: rgba(99, 65, 221, 0.16);
   --glow-b: rgba(4, 193, 184, 0.16);
   --grid-line: rgba(11, 16, 32, 0.045);
   --shadow-sm: 0 1px 2px rgba(11, 16, 32, 0.06), 0 2px 8px -2px rgba(11, 16, 32, 0.06);
@@ -131,9 +139,14 @@ html.dark,
   --text-3: #99a2ba;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.2);
-  --accent: #8b4fc8;
-  --accent-hover: #9c63d6;
-  --link: #c2a0f7;
+  --accent: #6841d6;
+  --button-fill: #8b4fc8;
+  --button-hover: #8041bb;
+  --button-sheen: linear-gradient(165deg, #c782ff24, transparent 52%, #35095847);
+  --button-text: #c2a0f7;
+  --button-tint: var(--accent-soft);
+  --link: #c5b1ff;
+  --gradient-heading: linear-gradient(120deg, #c2a0f7 0%, #7fb4f0 46%, #3ddcd0 100%);
   --accent-soft: rgba(165, 115, 245, 0.14);
   --accent-line: rgba(165, 115, 245, 0.4);
   --on-accent: #ffffff;
@@ -144,7 +157,7 @@ html.dark,
   --danger: #ff8a7a;
   --focus: #c9a8ff;
   --header-bg: rgba(8, 12, 24, 0.78);
-  --glow-a: rgba(115, 56, 165, 0.34);
+  --glow-a: rgba(99, 65, 221, 0.34);
   --glow-b: rgba(4, 193, 184, 0.2);
   --grid-line: rgba(255, 255, 255, 0.05);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -156,4 +169,14 @@ html.dark,
 .ink {
   background: var(--bg);
   color: var(--text);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 4rem;
+    --landscape: url('/assets/img/ridges-820.webp');
+  }
+}
+@media (min-width: 1521px), (min-resolution: 1.5dppx) and (min-width: 1100px) {
+  :root { --landscape: url('/assets/img/ridges-2021.webp'); }
 }

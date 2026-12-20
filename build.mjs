@@ -39,8 +39,8 @@ async function minify(code, loader) {
 }
 
 /** Concatenate every file in a directory in name order. @param {string} dir @param {string} ext */
-async function bundle(dir, ext) {
-  const names = (await readdir(dir)).filter((n) => n.endsWith(ext)).sort();
+async function bundle(dir, ext, include = () => true) {
+  const names = (await readdir(dir)).filter((n) => n.endsWith(ext) && include(n)).sort();
   const parts = await Promise.all(names.map((n) => readFile(path.join(dir, n), 'utf8')));
   return parts.join('\n');
 }
@@ -66,23 +66,48 @@ async function build() {
   await cp(path.join(SRC, 'static'), OUT, { recursive: true });
 
   // 2. CSS and JS bundles. A content hash in the query string busts caches on change.
-  const css = await minify(await bundle(path.join(SRC, 'styles'), '.css'), 'css');
-  const js = await minify(await bundle(path.join(SRC, 'scripts'), '.js'), 'js');
-  await writeOut('assets/css/site.css', css);
-  await writeOut('assets/js/site.js', js);
-  const assets = {
-    css: `/assets/css/site.css?v=${hash(css)}`,
-    js: `/assets/js/site.js?v=${hash(js)}`,
+  const scriptRoutes = new Map([
+    ['06-form.js', '/contact/'], ['07-calculator.js', '/roi-calculator/'],
+    ['08-pricing.js', '/pricing/'], ['09-signin.js', '/sign-in/'],
+    ['10-preview.js', '/'], ['11-faq.js', '/faq/'],
+  ]);
+  const styles = path.join(SRC, 'styles');
+  const scripts = path.join(SRC, 'scripts');
+  const css = await minify(await bundle(styles, '.css', n => !n.endsWith('-home.css')), 'css');
+  const home = await minify(await bundle(styles, '.css', n => n.endsWith('-home.css')), 'css');
+  const js = await minify(await bundle(scripts, '.js', n => !scriptRoutes.has(n)), 'js');
+  async function asset(rel, code) {
+    await writeOut('assets/' + rel, code);
+    return '/assets/' + rel + '?v=' + hash(code);
+  }
+  const baseAssets = {
+    css: await asset('css/site.css', css),
+    home: await asset('css/home.css', home),
+    js: await asset('js/site.js', js),
   };
+  const routeScripts = new Map();
+  for (const name of await readdir(scripts)) {
+    const route = scriptRoutes.get(name);
+    if (!route) continue;
+    let source = await readFile(path.join(scripts, name), 'utf8');
+    if (name === '10-preview.js') {
+      // Keep the role library in the cacheable deferred script, off the initial HTML path.
+      const { examples } = await load('components/preview.mjs');
+      source = `(function () {\n${source}\nsetupInterviewPreview(${JSON.stringify(examples)});\n})();`;
+    }
+    const code = await minify(source, 'js');
+    routeScripts.set(route, await asset('js/' + name.slice(3), code));
+  }
 
   // 3. Pages.
   const seen = new Set();
   for (const page of pages) {
     if (seen.has(page.path)) throw new Error(`Duplicate page path: ${page.path}`);
     seen.add(page.path);
+    const assets = { ...baseAssets, extra: routeScripts.get(page.path) };
     const htmlText = renderDocument(page, { site, assets, pages });
     const rel = page.file ?? path.join(page.path, 'index.html');
-    await writeOut(rel, htmlText);
+    await writeOut(rel, htmlText.replace(/[ \t]+$/gm, ''));
   }
 
   // 4. Redirect stubs for URLs published by the previous site (GitHub Pages cannot send 301s).
@@ -92,15 +117,22 @@ async function build() {
   }
 
   // 5. sitemap.xml and robots.txt.
-  const today = new Date().toISOString().slice(0, 10);
+  // Avoid reporting a publication date for every URL on unrelated rebuilds.
   const urls = pages
     .filter((p) => !p.noindex)
-    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><lastmod>${today}</lastmod><priority>${(p.priority ?? 0.6).toFixed(1)}</priority></url>`);
+    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><priority>${(p.priority ?? 0.6).toFixed(1)}</priority></url>`);
   await writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   await writeOut('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`);
 
+  // Keep the requested dossier available to local reviewers only. GitHub Pages
+  // receives tracked files. --public also produces a clean archive-ready root.
+  const dossier = path.join(ROOT, 'project-docs', 'redesign');
+  if (!args.has('--public') && existsSync(dossier)) {
+    await cp(dossier, path.join(OUT, '.review'), { recursive: true });
+  }
+
   const kb = (n) => (n / 1024).toFixed(1) + ' KB';
-  console.log(`built ${pages.length} pages, ${Object.keys(redirects).length} redirects · css ${kb(css.length)} · js ${kb(js.length)} · ${Date.now() - started} ms`);
+  console.log(`built ${pages.length} pages, ${Object.keys(redirects).length} redirects · shared css ${kb(css.length)} · homepage css ${kb(home.length)} · shared js ${kb(js.length)} · ${Date.now() - started} ms`);
 }
 
 /** @param {string} absolute @param {string} relative */

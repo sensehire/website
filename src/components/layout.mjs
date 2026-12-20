@@ -26,13 +26,13 @@ import { nav, footerNav, legalNav } from '../content/nav.mjs';
 /**
  * @typedef {object} BuildContext
  * @property {typeof import('../site.config.mjs').site} site
- * @property {{ css: string, js: string }} assets
+ * @property {{ css: string, home: string, js: string, extra?: string }} assets
  * @property {Page[]} pages
  */
 
 /**
  * The official SenseHire wordmark, resized from src/static/images/SenseHire_logo.png by
- * tools/brand-assets.mjs (195×24 CSS pixels at 1×, 2× and 3×). Never swap in another logo file.
+ * tools/brand-assets.mjs. Let the browser select a rendition for the displayed width.
  * The header copy is fetched at low priority so the stylesheet and font that the hero text (the
  * mobile LCP element) waits for go first; the footer copy loads lazily. width/height reserve the
  * space, so nothing shifts. An official SVG master would be about 10–20 KB lighter than these PNGs.
@@ -40,7 +40,7 @@ import { nav, footerNav, legalNav } from '../content/nav.mjs';
  */
 function logo(alt, lazy = false) {
   const base = '/assets/img/brand/sensehire-logo';
-  return `<img src="${base}-195.png" srcset="${base}-390.png 2x, ${base}-585.png 3x" alt="${esc(alt)}" width="195" height="24"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="low"'}>`;
+  return `<img src="${base}-195.png" srcset="${base}-195.png 195w, ${base}-390.png 390w, ${base}-585.png 585w" sizes="min(60vw, 16rem)" alt="${esc(alt)}" width="195" height="24"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="low"'}>`;
 }
 
 /** Every "Sign in" link goes through /sign-in/, which forwards to the application when it answers. */
@@ -55,8 +55,8 @@ const SOCIAL = {
   instagram: { name: 'Instagram', glyph: 'instagram' },
 };
 
-/** Runs before first paint: applies the saved or system theme and marks the page as scripted. */
-const THEME_SCRIPT = "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('sensehire-site-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.remove('light','dark');d.classList.add(t,'js')})();";
+/** Runs before first paint: applies the saved or system theme. */
+const THEME_SCRIPT = "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('sensehire-site-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.classList.remove('light','dark');d.classList.add(t)})();";
 
 /**
  * Content Security Policy, delivered as a <meta> tag because GitHub Pages cannot set headers.
@@ -70,7 +70,7 @@ function contentSecurityPolicy(site, page) {
   const connect = ["'self'", ...(page.connectSrc ?? [])];
   const { provider } = site.analytics;
   if (provider === 'plausible') { scripts.push('https://plausible.io'); connect.push('https://plausible.io'); }
-  if (provider === 'gtm') { scripts.push("'unsafe-inline'", 'https://www.googletagmanager.com'); connect.push('https://www.google-analytics.com', 'https://www.googletagmanager.com'); }
+  if (provider === 'gtm') { scripts.push('https://www.googletagmanager.com'); connect.push('https://www.google-analytics.com', 'https://www.googletagmanager.com'); }
   if (site.lead.endpoint) connect.push(new URL(site.lead.endpoint).origin);
   return [
     "default-src 'self'",
@@ -91,6 +91,7 @@ export function renderDocument(page, ctx) {
   const title = page.fullTitle ?? `${page.title} | ${site.name}`;
   const canonical = absoluteUrl(page.path);
   const ogImage = absoluteUrl(page.ogImage ?? '/assets/img/og-default.png');
+  const main = page.render(ctx);
 
   const jsonLd = [...baseJsonLd(page, ctx), ...(page.jsonLd ?? [])];
 
@@ -121,34 +122,39 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>${THEME_SCRIPT}</script>
 <link rel="stylesheet" href="${assets.css}">
+${page.path === '/' ? `<link rel="stylesheet" href="${assets.home}">` : ''}
 ${jsonLd.map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`).join('\n')}
-${analyticsSnippet(site)}
 ${page.head ?? ''}
 </head>
-<body data-sales-email="${esc(site.contact.salesEmail)}"${site.lead.endpoint ? ` data-lead-endpoint="${esc(site.lead.endpoint)}"` : ''}>
+<body data-sales-email="${esc(site.contact.supportEmail)}"${site.lead.endpoint ? ` data-lead-endpoint="${esc(site.lead.endpoint)}"` : ''}>
 <a class="skip-link" href="#main">Skip to main content</a>
 ${header(page, ctx)}
 <main id="main" tabindex="-1">
-${page.render(ctx)}
+${main}
 </main>
 ${footer(ctx)}
+${analyticsPreferences(site)}
 ${page.hideMobileCta ? '' : mobileCta()}
 <script src="${assets.js}" defer></script>
+${assets.extra ? `<script src="${assets.extra}" defer></script>` : ''}
 </body>
 </html>
 `;
 }
 
 /** @param {BuildContext['site']} site */
-function analyticsSnippet(site) {
+function analyticsPreferences(site) {
   const { provider, domain, id } = site.analytics;
-  if (provider === 'plausible') {
-    return `<script defer data-domain="${esc(domain)}" src="https://plausible.io/js/script.js"></script>`;
-  }
-  if (provider === 'gtm' && id) {
-    return `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(id)});</script>`;
-  }
-  return '';
+  if (!provider || (provider === 'gtm' && !id)) return '';
+  const service = provider === 'gtm' ? 'Google Tag Manager' : 'Plausible';
+  return html`<aside class="consent" data-analytics="${provider}" data-setting="${esc(provider === 'gtm' ? id : domain)}" aria-label="Analytics preferences" hidden>
+    <strong>Allow optional analytics?</strong>
+    <p>With your permission, we use ${service} to understand page visits and interactions. You can change this choice in the footer. <a href="/legal/privacy/">Privacy notice</a></p>
+    <div class="btn-row">
+      <button class="btn btn--secondary btn--sm" type="button" value="deny">Decline</button>
+      <button class="btn btn--primary btn--sm" type="button" value="allow">Allow analytics</button>
+    </div>
+  </aside>`;
 }
 
 /** @param {Page} page @param {BuildContext} ctx */
@@ -163,10 +169,19 @@ function baseJsonLd(page, ctx) {
       name: site.name,
       url: site.origin + '/',
       logo: absoluteUrl('/assets/img/brand/sensehire-mark-512.png'),
-      email: site.contact.salesEmail,
+      email: site.contact.supportEmail,
       sameAs: Object.values(site.social),
     });
     out.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.origin + '/' });
+  }
+  if (!page.noindex) {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': page.path === '/contact/' ? 'ContactPage' : page.path === '/company/' ? 'AboutPage' : 'WebPage',
+      name: page.fullTitle ?? page.title, description: page.description,
+      url: absoluteUrl(page.path), inLanguage: site.locale,
+      isPartOf: { '@type': 'WebSite', name: site.name, url: absoluteUrl('/') },
+    });
   }
   if (page.breadcrumbs?.length) {
     const trail = [{ name: 'Home', path: '/' }, ...page.breadcrumbs];
@@ -231,6 +246,7 @@ function header(page, ctx) {
     return html`<details>
         <summary>${item.label}${icon('chevron-down')}</summary>
         <div class="drawer__group">
+          ${item.feature ? `<a class="drawer__sublink" href="${item.feature.href}">${item.feature.cta}</a>` : ''}
           ${item.groups.map((group) => html`<p class="drawer__label">${group.label}</p>
             ${group.links.map((link) => html`<a class="drawer__sublink" href="${link.href}">${link.title}</a>`)}`)}
         </div>
@@ -246,9 +262,10 @@ function header(page, ctx) {
       </ul>
     </nav>
     <div class="header-actions">
+      <a class="nav-link basic-menu" href="#directory">Menu</a>
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">${icon('moon', { class: 'icon-moon' })}${icon('sun', { class: 'icon-sun' })}</button>
       ${signIn ? `<a class="btn btn--ghost btn--sm hide-md" href="${SIGN_IN_PAGE}"${page.path === SIGN_IN_PAGE ? ' aria-current="page"' : ''} data-track="sign_in" data-track-label="header">Sign in</a>` : ''}
-      <a class="btn btn--primary btn--sm hide-sm" href="/contact/" data-track="cta_demo" data-track-label="header">Request a demo</a>
+      <a class="btn btn--primary btn--sm hide-sm" href="/contact/" data-track="cta_demo" data-track-label="header">Request a demo${icon('arrow-up-right')}</a>
       <button class="icon-btn menu-toggle" type="button" data-drawer-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu">${icon('menu', { class: 'icon-open' })}${icon('x', { class: 'icon-close' })}</button>
     </div>
   </div>
@@ -269,12 +286,12 @@ function footer(ctx) {
   const { site } = ctx;
   const year = new Date().getFullYear();
   const signIn = site.app.signInUrl;
-  return html`<footer class="site-footer ink">
+  return html`<footer class="site-footer" id="directory">
   <div class="container container--wide">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="${site.name} home">${logo(site.name, true)}</a>
-        <p>AI interviews, verified integrity and workforce intelligence on one platform, with a person accountable for every hiring decision.</p>
+        <p>Structured AI interviews, role-specific assessments and workforce planning across industries.</p>
       </div>
       ${footerNav.map((col) => html`<nav class="footer-col" aria-label="${esc(col.label)}">
         <h2>${col.label}</h2>
@@ -287,6 +304,7 @@ function footer(ctx) {
     <div class="footer-bottom">
       <p>© ${year} ${site.name}. All rights reserved.</p>
       <ul class="footer-legal" role="list">
+        ${site.analytics.provider && (site.analytics.provider !== 'gtm' || site.analytics.id) ? '<li><button type="button" class="privacy-settings" data-privacy-settings>Analytics preferences</button></li>' : ''}
         ${legalNav.map((link) => `<li><a href="${link.href}">${link.title}</a></li>`)}
       </ul>
       <ul class="footer-social" role="list">

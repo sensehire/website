@@ -45,6 +45,9 @@
       open(item);
       item.setAttribute('data-pinned', '');
     });
+    p.panel.addEventListener('click', function (event) {
+      if (event.target.closest('a')) close(item);
+    });
     p.trigger.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowDown') {
         event.preventDefault();
@@ -89,6 +92,9 @@
         if (first) first.focus();
       }
     };
+    drawer.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setDrawer(false);
+    });
     toggle.addEventListener('click', function () { setDrawer(drawer.hidden); });
     document.addEventListener('keydown', function (event) {
       if (drawer.hidden) return;

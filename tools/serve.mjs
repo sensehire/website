@@ -21,6 +21,7 @@ const TYPES = {
 
 async function resolveFile(urlPath) {
   const clean = path.normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
+  if (clean.toLowerCase().split(path.sep).includes('.review')) return null;
   const base = path.join(root, clean);
   if (!base.startsWith(root)) return null;
   const candidates = [base, base + '.html', path.join(base, 'index.html')];
@@ -32,7 +33,8 @@ async function resolveFile(urlPath) {
 
 http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
-  let file = await resolveFile(pathname);
+  let file;
+  try { file = await resolveFile(pathname); } catch { res.writeHead(400).end('Bad request'); return; }
   let status = 200;
   if (!file) { file = await resolveFile('/404.html'); status = 404; }
   if (!file) { res.writeHead(404).end('Not found'); return; }

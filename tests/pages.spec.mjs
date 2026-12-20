@@ -1,11 +1,13 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { mockPricing } from './pricing-helpers.mjs';
 import { sitePaths, watch } from './helpers.mjs';
 
 const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440, 1920, 2560];
 
 for (const path of sitePaths()) {
   test(`page loads cleanly: ${path}`, async ({ page }) => {
+    if (path === '/pricing/') await mockPricing(page);
     const problems = watch(page);
     const response = await page.goto(path, { waitUntil: 'networkidle' });
     expect(response?.status()).toBe(200);
@@ -24,7 +26,7 @@ for (const path of sitePaths()) {
 }
 
 test.describe('no horizontal overflow', () => {
-  for (const path of ['/', '/platform/', '/platform/ai-interviews/', '/platform/evaluation-reports/', '/solutions/gcc/', '/pricing/', '/security/', '/tour/', '/roi-calculator/', '/contact/', '/faq/', '/legal/privacy/']) {
+  for (const path of ['/', '/industries/', '/platform/', '/platform/ai-interviews/', '/platform/evaluation-reports/', '/solutions/gcc/', '/pricing/', '/security/', '/tour/', '/roi-calculator/', '/contact/', '/faq/', '/legal/privacy/']) {
     test(path, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'chromium', 'viewport sweep runs once, in Chromium');
       for (const width of WIDTHS) {

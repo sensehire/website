@@ -1,5 +1,6 @@
 /* Theme toggle. The class on <html> is set before first paint by an inline script in the
    document head; this file only handles the button. */
+document.documentElement.classList.add('js');
 (function () {
   'use strict';
   var KEY = 'sensehire-site-theme';

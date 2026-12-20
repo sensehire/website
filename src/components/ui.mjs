@@ -9,6 +9,10 @@ const IMG_BASE = '/assets/img/product/';
 
 export const SAMPLE_NOTE = 'Product screenshot with sample data.';
 
+// Match the image columns in .page-hero__grid and .split, including the desktop gutters.
+export const HERO_SIZES = '(min-width: 960px) min(756px, 50vw), 94vw';
+export const SPLIT_SIZES = '(min-width: 960px) min(816px, 54vw), 94vw';
+
 /**
  * Responsive product screenshot (AVIF + WebP). Width and height are always set, so the
  * image reserves its space before it loads.
@@ -19,7 +23,7 @@ export const SAMPLE_NOTE = 'Product screenshot with sample data.';
 export function shot(name, opts) {
   const meta = IMAGES[name];
   if (!meta) throw new Error(`Unknown image: ${name}`);
-  const sizes = opts.sizes ?? '(min-width: 1280px) 1160px, 94vw';
+  const sizes = opts.sizes ?? 'min(1440px, 94vw)';
   const set = (ext) => meta.widths.map((w) => `${IMG_BASE}${name}-${w}.${ext} ${w}w`).join(', ');
   let mobileSources = '';
   if (opts.mobile) {
@@ -35,12 +39,14 @@ export function shot(name, opts) {
   // Tall crops are capped in width so they do not tower over the text beside them.
   const ratio = meta.height / meta.width;
   const shape = ratio > 1.9 ? 'shot--narrow' : ratio > 1.2 ? 'shot--portrait' : '';
-  return html`<figure class="${cx('shot', shape, opts.class)}">
+  const isMap = /^(talent-map|site-planner)(-focus)?$/.test(name);
+  return html`<figure class="${cx('shot', shape, isMap && 'shot--map', opts.class)}">
   <picture>
     ${mobileSources}<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">
     <source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">
     <img src="${IMG_BASE}${name}-${fallback}.webp" width="${meta.width}" height="${meta.height}" alt="${esc(opts.alt)}"${opts.eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}>
   </picture>
+  ${name !== 'interviewer' ? `<button type="button" class="expand-shot" data-full="${IMG_BASE}${name}-${meta.widths.at(-1)}.webp" aria-label="Enlarge product screenshot" aria-haspopup="dialog">${icon('expand')}</button>` : ''}
   ${caption}
 </figure>`;
 }
@@ -64,7 +70,7 @@ export function sectionHead(o) {
 </div>`;
 }
 
-/** Primary / secondary button link. @param {{ href: string, label: string, variant?: 'primary'|'secondary'|'ghost', size?: 'lg'|'sm', track?: string, trackLabel?: string, arrow?: boolean }} o */
+/** Button link. @param {{ href: string, label: string, variant?: 'primary'|'secondary'|'teal'|'ghost', size?: 'lg'|'sm', track?: string, trackLabel?: string, arrow?: boolean }} o */
 export function button(o) {
   const variant = o.variant ?? 'primary';
   return `<a class="${cx('btn', `btn--${variant}`, o.size && `btn--${o.size}`)}" href="${o.href}"${o.track ? ` data-track="${o.track}" data-track-label="${esc(o.trackLabel ?? '')}"` : ''}>${o.label}${o.arrow ? icon('arrow-right', { class: 'arrow' }) : ''}</a>`;
@@ -82,10 +88,10 @@ export function checklist(items, o = {}) {
 </ul>`;
 }
 
-/** Card with icon, title, body and optional link. @param {{ icon?: string, title: string, body: string, href?: string, cta?: string, level?: number }} o */
+/** Card with icon, title, body and optional link. @param {{ id?: string, icon?: string, title: string, body: string, href?: string, cta?: string, level?: number }} o */
 export function card(o) {
   const tag = `h${o.level ?? 3}`;
-  return html`<div class="card" data-reveal>
+  return html`<div class="card"${o.id ? ` id="${esc(o.id)}"` : ''} data-reveal>
   ${o.icon ? `<span class="card__icon">${icon(o.icon)}</span>` : ''}
   <${tag} class="h4">${o.title}</${tag}>
   <p>${o.body}</p>
@@ -132,7 +138,7 @@ export function faqJsonLd(items) {
 
 /**
  * Closing call to action band.
- * @param {{ title?: string, text?: string, primary?: { href: string, label: string }, secondary?: { href: string, label: string }, id?: string }} [o]
+ * @param {{ title?: string, text?: string, primary?: { href: string, label: string, track?: string }, secondary?: { href: string, label: string }, id?: string }} [o]
  */
 export function ctaBand(o = {}) {
   const primary = o.primary ?? { href: '/contact/', label: 'Request a demo' };
@@ -141,10 +147,10 @@ export function ctaBand(o = {}) {
   return html`<section class="cta-band ink" aria-labelledby="${id}-title">
   <div class="cta-band__glow" aria-hidden="true"></div>
   <div class="container cta-band__inner" data-reveal>
-    <h2 id="${id}-title">${o.title ?? 'See it run on a role you are hiring for'}</h2>
-    <p class="lead">${o.text ?? 'Bring one open requisition. In 30 minutes we will set up the interview, run it, and walk through the report your reviewers would get.'}</p>
+    <h2 id="${id}-title">${o.title ?? 'Bring a role to your demo'}</h2>
+    <p class="lead">${o.text ?? 'See how your questions become an interview and a report your hiring team can review together.'}</p>
     <div class="btn-row btn-row--center">
-      ${button({ href: primary.href, label: primary.label, size: 'lg', arrow: true, track: 'cta_demo', trackLabel: `${id}_band` })}
+      ${button({ href: primary.href, label: primary.label, size: 'lg', arrow: true, track: primary.track ?? 'cta_demo', trackLabel: `${id}_band` })}
       ${button({ href: secondary.href, label: secondary.label, size: 'lg', variant: 'secondary', track: 'cta_secondary', trackLabel: `${id}_band` })}
     </div>
   </div>
@@ -158,6 +164,7 @@ export function ctaBand(o = {}) {
  */
 export function tabs(o) {
   return html`<div class="${cx('tabs', o.class)}" data-tabs>
+  ${o.id === 'tour' ? o.tabs.map(tab=>`<span id="${tab.key}" class="tour-anchor"></span>`) : ''}
   <div class="tabs__list" role="tablist" aria-label="${esc(o.label)}">
     ${o.tabs.map((tab, i) => `<button class="tabs__tab" type="button" role="tab" id="${o.id}-tab-${tab.key}" aria-controls="${o.id}-panel-${tab.key}" aria-selected="${i === 0}" ${i === 0 ? '' : 'tabindex="-1"'} data-track="tab" data-track-label="${esc(`${o.id}:${tab.key}`)}">${tab.icon ? icon(tab.icon) : ''}<span>${tab.label}</span></button>`)}
   </div>
@@ -179,8 +186,8 @@ export function pageHero(o) {
         ${o.actions ? `<div class="btn-row">${o.actions}</div>` : ''}
         ${o.note ? `<p class="note">${o.note}</p>` : ''}
       </div>
+      ${o.media ? `<div class="page-hero__media">${o.media}</div>` : ''}
     </div>
-    ${o.media ? `<div class="page-hero__media" data-reveal>${o.media}</div>` : ''}
   </div>
 </section>`;
 }

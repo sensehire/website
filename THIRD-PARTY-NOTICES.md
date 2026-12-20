@@ -25,3 +25,10 @@ Screenshots of the Talent Map and Site Planner include map tiles © OpenStreetMa
 ## Development tools (not shipped)
 
 Playwright, axe-core, Lighthouse, esbuild and sharp are used to build and test the site. None of their code is included in `docs/`.
+
+## Instrument Serif Italic
+
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif).
+The Latin italic WOFF2 is self-hosted from [Fontsource](https://fontsource.org/fonts/instrument-serif)
+under the SIL Open Font License 1.1. The full license ships in
+`assets/fonts/instrument-serif-OFL.txt`.

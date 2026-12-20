@@ -4,6 +4,7 @@
  * `redirects` maps URLs published by the previous site to their new homes
  * (GitHub Pages cannot send 301s, so each one becomes a small redirect page).
  */
+import { industryPage } from './industries.mjs';
 import home from './home.mjs';
 import { platformOverview, platformDetailPages } from './platform.mjs';
 import { solutionPages } from './solutions.mjs';
@@ -19,6 +20,7 @@ export const pages = [
   home,
   platformOverview,
   ...platformDetailPages,
+  industryPage,
   ...solutionPages,
   candidateExperience,
   pricing,

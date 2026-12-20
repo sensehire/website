@@ -1,5 +1,4 @@
-/* Reveal on scroll. Content is visible by default; the .js class set in the head opts in,
-   and prefers-reduced-motion switches the effect off in CSS. */
+/* Reveal only after this controller loads. Reduced motion keeps all content visible. */
 (function () {
   'use strict';
   var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
@@ -8,6 +7,7 @@
     nodes.forEach(function (node) { node.classList.add('is-in'); });
     return;
   }
+  document.documentElement.classList.add('reveal-ready');
   // Stagger siblings that enter together.
   nodes.forEach(function (node) {
     var siblings = Array.prototype.filter.call(node.parentElement.children, function (el) { return el.hasAttribute('data-reveal'); });
@@ -20,6 +20,6 @@
       entry.target.classList.add('is-in');
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
   nodes.forEach(function (node) { observer.observe(node); });
 })();

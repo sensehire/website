@@ -1,5 +1,6 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { plansBase } from './pricing-helpers.mjs';
 import AxeBuilder from '@axe-core/playwright';
 
 // The application's sign-in address (src/site.config.mjs → app.signInUrl). Every request to it is
@@ -78,7 +79,7 @@ test.describe('sign in', () => {
     const csp = async (path) => ((await (await request.get(path)).text()).match(/connect-src ([^;"]*)/) || [])[1];
     expect(await csp('/sign-in/')).toBe(`'self' ${APP}`);
     expect(await csp('/')).toBe("'self'");
-    expect(await csp('/pricing/')).toBe("'self'");
+    expect(await csp('/pricing/')).toBe(`'self' ${new URL(plansBase).origin}`);
   });
 
   test('without JavaScript the page offers the direct link and the note', async ({ browser }) => {
