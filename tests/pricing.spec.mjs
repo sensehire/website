@@ -107,7 +107,9 @@ test('static audience selection works even when scripts cannot run', async ({ br
   await expect(page.locator('.plan:visible')).toHaveCount(3);
   await expect(page.locator('#pro .shp-amount:visible')).toHaveText('₹499');
   await expect(page.locator('#pro')).toContainText('500 credits');
-  await expect(page.locator('#pro noscript')).toContainText('₹4,990 billed yearly');
+  const annual = page.locator('#pro noscript .plan__note');
+  await expect(annual).toBeVisible();
+  await expect(annual).toHaveText('₹4,990 billed yearly, including GST.');
   await expect(page.locator('[data-billing-toggle]')).toBeHidden();
   await page.close();
 });
