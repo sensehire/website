@@ -1,19 +1,20 @@
 // @ts-check
 /**
- * Saved public plans from /api/v1/public/plans/{organizations,individuals},
- * checked 2026-12-20. Amounts are GST-inclusive INR. Keep the service's
- * annual invoices including paise, independent of the rounded monthly display.
+ * Saved public plans from /api/v1/public/plans/{organizations,individuals}:
+ * catalogue v16 of 2026-12-30, line by line as the service words them. Amounts
+ * are GST-inclusive INR. Keep the service's annual invoices including paise,
+ * independent of the rounded monthly display.
  */
 export const GST_PERCENT = 18;
 export const quarterHourCredits = 50;
 export const creditRates = [
-  `AI interviews ${quarterHourCredits} credits per started 15 min`,
+  `AI Interviews ${quarterHourCredits} credits per started 15 min`,
   'Coding round 20 credits per interview',
   'Whiteboard round 10 credits per interview',
   'Advanced integrity review 10 credits per started 15 min',
-  'CV analysis 2 credits per CV',
+  'CV Analysis 2 credits per CV',
   'Learning Studio 20 credits per session',
-  'WhatsApp and SMS outreach 1 credit per message',
+  'Assessment Hub 25 credits per Assessment',
   'Search, dashboards, reports, help Free',
 ];
 
@@ -35,7 +36,7 @@ export const individualPlans = [
   },
   {
     id: 'pro', name: 'Pro', audience: 'Everything you need to prepare seriously.',
-    monthly: 499, yearly: 4990, credits: 500, minutes: 20,
+    monthly: 499, yearly: 4990, credits: 500, minutes: 15,
   },
 ].map(plan => ({
   ...plan,
@@ -54,69 +55,107 @@ export const plans = [
     id: 'trial', name: 'Trial',
     audience: 'Try SenseHire on your own roles for 14 days.',
     monthly: 0, yearly: 0, seats: 5, credits: 1000,
-    interviewsPerMonth: 10, minutes: 30, retentionDays: 5,
+    interviewsPerMonth: 10, minutes: 30,
     highlights: [
-      'Coding and whiteboard rounds',
+      'AI Interviews',
+      'Coding round',
+      'Whiteboard round',
       'Advanced integrity review',
-      'Talent drives and Talent Map',
-      'Choice of interviewer avatar',
+      'Interviewer Avatar choice',
+      'Recording Retention · 7 days',
+      'CV Analysis · Up to 10 CVs',
+      'Learning Studio · Up to 5 sessions · 5 min each',
+      'Talent Drives',
+      'Talent Map',
+      'Reports · 10 max',
     ],
-    upgrade: 'Job board listing and interview requests, Email outreach and templates: Starter',
+    upgrade: 'Job Board listing and interview requests, Outreach and templates, Assessment Hub: Starter',
     cta: 'Request a free trial',
   },
   {
     id: 'starter', name: 'Starter',
     audience: 'For small teams starting out with AI interviews.',
     monthly: 7100, yearly: 71000.01, seats: 10, credits: 4000,
-    interviewsPerMonth: 50, minutes: 45, retentionDays: 30,
+    interviewsPerMonth: 40, minutes: 45,
     highlights: [
-      'Coding and whiteboard rounds',
-      'Job board listing with interview requests',
-      'Email outreach and templates',
-      'Reports in PDF and Excel',
+      'AI Interviews',
+      'Coding round',
+      'Whiteboard round',
+      'Recording Retention · 30 days',
+      'CV Analysis · Up to 500 CVs a month',
+      'Learning Studio · Up to 50 sessions a month · 10 min each',
+      'Job Board listing and interview requests',
+      'Outreach and templates',
+      'Reports · 200 max',
+      'Assessment Hub · Up to 50 assessments a month',
     ],
-    upgrade: 'Advanced integrity review, Interviewer avatar choice, Talent drives and 5 more: Growth',
+    upgrade: 'Advanced integrity review, Interviewer Avatar choice, Talent Drives and 5 more: Growth',
     cta: 'Talk to sales',
   },
   {
     id: 'growth', name: 'Growth',
     audience: 'For growing teams that hire at volume.',
-    monthly: 14400, yearly: 144000, seats: 100, credits: 10000,
-    interviewsPerMonth: 200, minutes: 60, retentionDays: 90,
+    monthly: 14400, yearly: 144000, seats: 50, credits: 10000,
+    interviewsPerMonth: 100, minutes: 60,
     featured: true,
     highlights: [
       'Everything in Starter',
-      'Talent drives with batch scheduling',
-      'Talent Map',
       'Advanced integrity review',
-      'Interviewer avatar choice and your logo',
+      'Interviewer Avatar choice',
+      'Recording Retention · 90 days',
+      'CV Analysis · Up to 1,000 CVs a month',
+      'Learning Studio · Up to 200 sessions a month · 15 min each',
+      'Talent Drives',
+      'Talent Map',
+      'Reports · 1000 max',
+      'Workforce Planning (GCC)',
+      'Custom Branding · Logo on job board',
+      'WhatsApp and SMS outreach',
+      'Audit Export',
+      'Assessment Hub · Up to 200 assessments a month',
+      '25% of unused credits carry over',
     ],
     cta: 'Talk to sales',
   },
   {
     id: 'business', name: 'Business',
     audience: 'For larger organizations that plan and scale hiring.',
-    monthly: 32600, yearly: 326000.02, seats: 200, credits: 25000,
-    interviewsPerMonth: 600, minutes: 60, retentionDays: 365,
-    highlights: ['Everything in Growth', 'Workforce planning (GCC)'],
+    monthly: 32600, yearly: 326000.02, seats: 100, credits: 25000,
+    interviewsPerMonth: 250, minutes: 60,
+    highlights: [
+      'Everything in Growth',
+      'Recording Retention · 365 days',
+      'CV Analysis · Up to 3,000 CVs a month',
+      'Learning Studio · Up to 500 sessions a month · 30 min each',
+      'Reports · 2000 max',
+      'Assessment Hub · Up to 500 assessments a month',
+      '50% of unused credits carry over',
+    ],
     cta: 'Talk to sales',
   },
   {
     id: 'enterprise', name: 'Enterprise',
     audience: 'For enterprises and GCCs, on contract terms.',
     monthly: null, yearly: null, seats: null, credits: null,
-    interviewsPerMonth: null, minutes: null, retentionDays: null,
-    highlights: ['Everything in Business', 'Committed credits at a volume rate'],
+    interviewsPerMonth: null, minutes: 60,
+    highlights: [
+      'Everything in Business',
+      'Recording Retention · Set by contract',
+      'CV Analysis · No monthly cap',
+      'Learning Studio · No monthly cap',
+      'Reports · No limit',
+      'Assessment Hub · No limit',
+      'Committed credits at a volume rate',
+      'Annual invoice with purchase order',
+    ],
     cta: 'Connect us',
   },
 ].map(plan => {
   const trial = plan.id === 'trial';
   const seatLimit = plan.seats ? `${plan.seats} seats` : 'Unlimited seats';
-  const interviewLimit = plan.interviewsPerMonth
-    ? `Up to ${plan.interviewsPerMonth} interviews${trial ? '' : ' a month'}, ${plan.minutes} minutes each`
-    : 'No monthly interview cap';
-  const recordings = plan.retentionDays
-    ? `Recordings kept for ${plan.retentionDays} days` : 'Recording retention set by contract';
+  const interviewLimit = `${plan.interviewsPerMonth
+    ? `Up to ${plan.interviewsPerMonth} interviews${trial ? '' : ' a month'}` : 'No monthly interview cap'}, ${plan.minutes} minutes each`;
+  const recordings = plan.highlights.find(line => line.startsWith('Recording Retention'));
   // Scheduling limits are independent of the number of interviews credits can fund.
   const creditTitle = plan.credits ? `${formatter.format(plan.credits)} credits` : 'Committed credits';
   const creditNote = plan.credits
@@ -124,7 +163,6 @@ export const plans = [
     : 'Committed annual pool, trued up each quarter';
   return {
     ...plan, seatLimit, interviewLimit, recordings, creditTitle, creditNote,
-    features: [seatLimit, interviewLimit, ...plan.highlights, recordings,
-      ...(plan.id === 'enterprise' ? ['Annual invoice with purchase order'] : [])],
+    features: [seatLimit, interviewLimit, ...plan.highlights],
   };
 });

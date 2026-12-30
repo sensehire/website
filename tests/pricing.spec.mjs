@@ -14,9 +14,9 @@ test('saved plans show GST-inclusive prices, invoice totals and credit allowance
   await expect(amounts).toHaveText(['₹0', '₹7,100', '₹14,400', '₹32,600', 'Custom']);
   await expect(credits).toHaveText(['1,000 credits', '4,000 credits', '10,000 credits', '25,000 credits', 'Committed credits']);
   await expect(page.locator('#starter .plan__credits')).toContainText('about 40 half-hour interviews');
-  await expect(page.locator('.data--compare tbody tr').filter({ hasText: 'Starter' })).toContainText('Up to 50 interviews a month');
+  await expect(page.locator('.data--compare tbody tr').filter({ hasText: 'Starter' })).toContainText('Up to 40 interviews a month');
   await expect(page.locator('#calculator')).toContainText('Advanced integrity review 10 credits per started 15 min');
-  await expect(page.locator('#calculator')).toContainText('1 credit per message');
+  await expect(page.locator('#calculator')).toContainText('Assessment Hub 25 credits per Assessment');
   await page.getByRole('button', { name: /Annual/ }).click();
   await expect(amounts).toHaveText(['₹0', '₹5,917', '₹12,000', '₹27,167', 'Custom']);
   await expect(page.locator('#starter .plan__note:visible')).toHaveText('billed ₹71,000.01 yearly (incl. 18% GST)');
