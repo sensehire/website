@@ -5,6 +5,7 @@
  *   - one <h1> per page, no skipped heading levels, no duplicate ids
  *   - unique titles and descriptions of sensible length, canonical present
  *   - images have alt, width and height; local assets exist
+ *   - videos have controls and captions, load nothing by themselves and never start by themselves
  *   - JSON-LD parses; sitemap lists every indexable page
  *   - no placeholder text
  *   - brand: every logo, icon and social image is a file tools/brand-assets.mjs derived from the
@@ -150,6 +151,13 @@ for (const file of files) {
     const tag = m[0];
     if (!/\salt="/.test(tag)) errors.push(`${rel}: <img> without alt`);
     if (!/\swidth="/.test(tag) || !/\sheight="/.test(tag)) errors.push(`${rel}: <img> without width/height`);
+  }
+
+  // Videos
+  for (const m of raw.matchAll(/(<video\b[^>]*>)([\s\S]*?)<\/video>/g)) {
+    if (!/\scontrols\b/.test(m[1]) || !/\spreload="none"/.test(m[1])) errors.push(`${rel}: <video> without controls or preload="none"`);
+    if (/\sautoplay\b/.test(m[1])) errors.push(`${rel}: <video> starts by itself`);
+    if (!/<track kind="captions" src="[^"]+" srclang="[^"]+"/.test(m[2])) errors.push(`${rel}: <video> without captions`);
   }
 
   // JSON-LD

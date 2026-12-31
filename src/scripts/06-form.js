@@ -74,7 +74,7 @@
     return [
       'Name: ' + data.name,
       'Work email: ' + data.email,
-      'Company or organisation: ' + data.company,
+      'Company or organization: ' + data.company,
       data.title && 'Role: ' + data.title,
       data.volume && 'Interviews per month: ' + data.volume,
       'Interested in: ' + interest.selectedOptions[0].text,

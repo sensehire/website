@@ -50,6 +50,7 @@
 }
 .plan__credits strong { font-size: .94rem; color: var(--text); }
 .plan__upgrade { margin-top: 1rem; font-size: var(--text-2xs); color: var(--text-3); }
+.plan__pending { display: block; color: var(--text-3); font-size: var(--text-2xs); }
 .plan .shp-amount { font-size: clamp(1.3rem, 1.65vw, 1.7rem); overflow-wrap: anywhere; }
 .plan .shp-cyc { margin-bottom: .9rem; }
 .plan .shp-cyc .plan__note { min-height: 3.1em; }
@@ -787,3 +788,6 @@ table.data--compare tbody th {
     object-position: top;
   }
 }
+
+/* The list and the paragraph above it sit in one column on the tour. */
+.tour__notes .checklist { margin-top: 1rem; }

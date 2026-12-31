@@ -39,8 +39,8 @@ export function shot(name, opts) {
   // Tall crops are capped in width so they do not tower over the text beside them.
   const ratio = meta.height / meta.width;
   const shape = ratio > 1.9 ? 'shot--narrow' : ratio > 1.2 ? 'shot--portrait' : '';
-  const isMap = /^(talent-map|site-planner)(-focus)?$/.test(name);
-  return html`<figure class="${cx('shot', shape, isMap && 'shot--map', opts.class)}">
+  const isLight = /^(talent-|site-planner|gcc-|assessment-|manager-|engagement-|interview-schedule|analytics-)/.test(name);
+  return html`<figure class="${cx('shot', shape, isLight && 'shot--light', opts.class)}">
   <picture>
     ${mobileSources}<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">
     <source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">

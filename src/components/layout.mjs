@@ -16,6 +16,7 @@ import { nav, footerNav, legalNav } from '../content/nav.mjs';
  * @property {string} [file]          Output file override (used by 404.html).
  * @property {{ name: string, path: string }[]} [breadcrumbs]
  * @property {object[]} [jsonLd]      Extra Schema.org objects for this page.
+ * @property {string[]} [videos]      Keys in content/videos.mjs, for the sitemap.
  * @property {string} [ogImage]       Site path of a 1200×630 image.
  * @property {boolean} [hideMobileCta]
  * @property {string} [head]          Extra markup for <head> (for example an image preload).

@@ -72,7 +72,7 @@ function mapView() {
     ${shot('talent-map-focus',{alt:'Sample India talent map with candidate counts by city and a ranked list of hiring locations.',sizes:PREVIEW_SIZES,caption:'<span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>'})}
     <div><p class="eyebrow">Talent intelligence</p>
       <h2>Where else could we hire?</h2>
-      <p>Use Talent Map to compare skills and experience across cities. Then search Talent Hub for candidates who fit your next branch, clinic or service centre.</p>
+      <p>Use Talent Map to compare skills and experience across cities. Then search Talent Hub for candidates who fit your next branch, clinic or service center.</p>
       ${linkArrow('/platform/talent-intelligence/#talent-map','Explore Talent Map','preview_map')}
       ${linkArrow('/platform/candidate-management/#talent-hub','Search with Talent Hub','preview_hub')}
     </div>

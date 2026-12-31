@@ -39,9 +39,14 @@
   const text = (el, selector) => el.querySelector(selector)?.textContent.trim() || '';
   const check = root.querySelector('.checklist svg');
 
+  // The service lists some lines before the application offers them.
+  const pending = root.dataset.pending.split('|').map(line => line.toLowerCase());
+
   function item(label) {
     const li = node('li');
-    li.append(check.cloneNode(true), node('span', '', label));
+    const line = node('span', '', label);
+    if (pending.includes(label.toLowerCase())) line.append(' ', node('small', 'plan__pending', 'Not available yet'));
+    li.append(check.cloneNode(true), line);
     return li;
   }
 
@@ -111,7 +116,7 @@
   function comparison(cards) {
     const table = node('table', 'data data--compare');
     const row = table.createTHead().insertRow();
-    for (const title of ['Plan', 'Credits', 'Seats', 'Interview limits', 'Recordings']) {
+    for (const title of ['Plan', 'Credits', 'Seats', 'Interview limits', 'Assessments', 'Recordings']) {
       const th = node('th', '', title);
       th.scope = 'col';
       row.append(th);
@@ -123,8 +128,10 @@
       th.scope = 'row';
       tr.append(th);
       const match = pattern => plan.bullets.find(line => pattern.test(line)) || 'See plan details';
+      const assessments = plan.bullets.find(line => /^assessment hub/i.test(line));
       for (const value of [[plan.credits, plan.detail].filter(Boolean).join(' · '),
-          match(/seats?/i), match(/interview(s| cap)/i), match(/recording/i)]) {
+          match(/seats?/i), match(/interview(s| cap)/i),
+          assessments ? assessments.split(' · ')[1] || 'Included' : 'Not included', match(/recording/i)]) {
         tr.insertCell().textContent = value;
       }
     }

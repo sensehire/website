@@ -2,6 +2,7 @@
 import { html } from '../lib/html.mjs';
 import { icon } from '../components/icons.mjs';
 import { shot, HERO_SIZES, SPLIT_SIZES, sectionHead, button, linkArrow, checklist, card, ctaBand, faqList, faqJsonLd, pageHero, looksStrip } from '../components/ui.mjs';
+import { video, videoJsonLd } from '../components/video.mjs';
 import { platformPages, platformPage } from '../content/platform.mjs';
 import { pickFaqs } from '../content/faqs.mjs';
 
@@ -17,7 +18,7 @@ function capabilityPage(data) {
   const faqs = pickFaqs(data.faqs);
   const path = `/platform/${data.slug}/`;
   const trail = [{ name: 'Platform', path: '/platform/' }, { name: data.nav, path }];
-  let mediaIndex = 0;
+  const videos = data.sections.flatMap((section) => (section.video ? [section.video] : []));
 
   return {
     path,
@@ -25,8 +26,11 @@ function capabilityPage(data) {
     description: data.description,
     priority: 0.8,
     breadcrumbs: trail,
-    jsonLd: [faqJsonLd(faqs)],
-    render: () => html`
+    videos,
+    jsonLd: [faqJsonLd(faqs), ...videos.map(videoJsonLd)],
+    render: () => {
+      let mediaIndex = 0;
+      return html`
 ${pageHero({
   trail,
   eyebrow: data.eyebrow,
@@ -62,7 +66,7 @@ ${data.slug === 'ai-interviews' ? html`<section class="section section--tight se
       const rest = html`<p>${section.body}</p>
         ${section.bullets ? checklist(section.bullets) : ''}
         ${section.link ? linkArrow(section.link.href, section.link.label, `platform_${data.slug}`) : ''}`;
-      if (!section.shot) {
+      if (!section.shot && !section.video) {
         return html`<div class="split split--text"${anchor}>
         <div class="split__copy" data-reveal>${head}</div>
         <div class="split__body" data-reveal>${rest}</div>
@@ -75,7 +79,7 @@ ${data.slug === 'ai-interviews' ? html`<section class="section section--tight se
       const reverse = mediaIndex++ % 2 === 1;
       return html`<div class="split${reverse ? ' split--reverse' : ''}"${anchor}>
         ${copy}
-        <div data-reveal>${shot(section.shot.name, { alt: section.shot.alt, mobile: section.shot.mobile, caption: section.shot.caption, sizes: SPLIT_SIZES })}</div>
+        <div data-reveal>${section.video ? video(section.video, { sizes: SPLIT_SIZES }) : shot(section.shot.name, { alt: section.shot.alt, mobile: section.shot.mobile, caption: section.shot.caption, sizes: SPLIT_SIZES })}</div>
       </div>`;
     })}
   </div>
@@ -125,29 +129,30 @@ ${data.more ? html`<section class="section section--subtle" aria-labelledby="mor
 </section>
 
 ${ctaBand({ id: `cta-${data.slug}` })}
-`,
+`;
+    },
   };
 }
 
 export const platformDetailPages = platformPages.map(capabilityPage);
 
 const groups = [
-  { title: 'Interview and assess', slugs: ['ai-interviews', 'evaluation-reports', 'interview-integrity', 'technical-assessments'] },
+  { title: 'Interview and assess', slugs: ['ai-interviews', 'assessment-hub', 'evaluation-reports', 'interview-integrity', 'technical-assessments'] },
   { title: 'Source and hire', slugs: ['candidate-management', 'talent-intelligence', 'analytics'] },
-  { title: 'Plan and govern', slugs: ['workforce-intelligence', 'administration'] },
+  { title: 'Plan and govern', slugs: ['workforce-intelligence', 'integrations', 'administration'] },
 ];
 
 const roles = [
-  ['Enterprise admin', 'Sets up the organisation, invites managers and recruiters, sees organisation-wide dashboards, plans and billing, and the workforce workspace.'],
-  ['Manager', 'Owns requirements, templates and the question bank, reviews reports and records the manager review.'],
-  ['Recruiter', 'Works the candidate queue, schedules interviews, and records the recruiter review.'],
-  ['Candidate', 'Interviews, reviews skills in Talent Passport and manages consent and privacy requests.'],
-  ['Guest', 'Browses the job board, analyses their CV, practises interviews and requests a real one.'],
+  ['Enterprise admin', 'Sets up the organization and its connections, invites managers and recruiters, and sees dashboards, reports, billing and the GCC workspace.'],
+  ['Manager', 'Owns requirements, templates and tests, plans seats, reviews reports and records the final decision.'],
+  ['Recruiter', 'Works the engagement queue, schedules interviews and records the recruiter review.'],
+  ['Candidate', 'Takes interviews and assessments, reviews skills in Talent Passport and manages consent and privacy requests.'],
+  ['Guest', 'Browses the job board, analyzes their CV, practices interviews and requests a real one.'],
 ];
 
 const foundations = [
   ['lock', 'One identity service', 'Sign-in through OpenID Connect, with short-lived tokens and roles read from the token on every request.'],
-  ['database', 'A database per service', 'Each service manages its own records and checks the organisation on requests.'],
+  ['database', 'A database per service', 'Each service manages its own records and checks the organization on requests.'],
   ['cpu', 'One AI gateway', 'The language model gateway supports versioned prompts, structured output checks and usage records.'],
   ['key', 'Encrypted recordings', 'Recorded segments are encrypted under a key per session and linked in a hash chain.'],
   ['history', 'Tamper-evident audit log', 'Append-only, hash-chained and verified on a schedule.'],
@@ -158,7 +163,7 @@ const foundations = [
 export const platformOverview = {
   path: '/platform/',
   title: 'Platform: AI Interviews, Hiring, Workforce Planning',
-  description: 'How SenseHire connects workforce planning, sourcing, AI interviews, integrity checks, evaluation reports and analytics on one platform.',
+  description: 'How SenseHire connects workforce planning, sourcing, skills assessments, AI interviews, integrity checks, evaluation reports and analytics on one platform.',
   priority: 0.9,
   breadcrumbs: [{ name: 'Platform', path: '/platform/' }],
   render: () => html`
@@ -174,13 +179,13 @@ ${pageHero({
 
 <section class="section section--line" aria-labelledby="flow-title">
   <div class="container container--wide">
-    ${sectionHead({ eyebrow: 'How it fits together', title: 'Follow a role through the hiring process', id: 'flow-title', lead: 'A workforce plan can lead to a requisition, an interview and a decision. Explore the steps your team needs.' })}
+    ${sectionHead({ eyebrow: 'How it fits together', title: 'Follow a role through the hiring process', id: 'flow-title', lead: 'A plan can lead to a requirement, an assessment, an interview and a decision. Start with the steps your team needs.' })}
     <div class="flow" data-reveal>
       ${[
-        ['Plan', 'Capabilities, roles, demand plans and skill gaps.', '/platform/workforce-intelligence/'],
-        ['Find', 'Skills Graph, Talent Map and Rediscovery.', '/platform/talent-intelligence/'],
-        ['Interview', 'Role-specific questions and workplace scenarios.', '/platform/ai-interviews/'],
-        ['Verify', 'Interview fraud checks and human review of flags.', '/platform/interview-integrity/'],
+        ['Plan', 'Seats by quarter, skill gaps and how to fill them.', '/platform/workforce-intelligence/'],
+        ['Find', 'Talent Hub, the Talent Map and past interviews.', '/platform/talent-intelligence/'],
+        ['Assess', 'Job-like tasks in the candidate’s own time.', '/platform/assessment-hub/'],
+        ['Interview', 'Role-specific questions, with checks for fraud.', '/platform/ai-interviews/'],
         ['Decide', 'Two human reviews and a final decision.', '/platform/evaluation-reports/'],
         ['Learn', 'Dashboards, reports and the Analytics Assistant.', '/platform/analytics/'],
       ].map(([title, text, href]) => `<a class="flow__step" href="${href}"><h3 class="h4">${title}</h3><p>${text}</p></a>`)}
@@ -208,7 +213,7 @@ ${pageHero({
       <div class="split__copy" data-reveal>
         <p class="eyebrow">Who uses it</p>
         <h2 id="roles-title">The people behind each decision</h2>
-        <p>Each role has its own workspace and permissions. Recruiters follow their candidates while enterprise admins see activity across the organisation.</p>
+        <p>Each role has its own workspace and permissions. Recruiters follow their candidates while enterprise admins see activity across the organization.</p>
         ${linkArrow('/platform/administration/', 'Administration and privacy', 'platform_roles')}
       </div>
       <dl class="roles" data-reveal>

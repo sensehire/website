@@ -2,14 +2,14 @@
 import { html, esc } from '../lib/html.mjs';
 import { icon } from '../components/icons.mjs';
 import { sectionHead, button, linkArrow, checklist, ctaBand, faqList, faqJsonLd, pageHero, callout } from '../components/ui.mjs';
-import { plans, individualPlans, quarterHourCredits, creditRates, inr, GST_PERCENT } from '../content/plans.mjs';
+import { plans, individualPlans, notYetAvailable, quarterHourCredits, creditRates, inr, GST_PERCENT } from '../content/plans.mjs';
 import { industryOptions } from '../content/industries.mjs';
 import { faqGroups } from '../content/faqs.mjs';
 import { site } from '../site.config.mjs';
 
 const pricingFaqs = faqGroups.find((g) => g.id === 'pricing')?.items ?? [];
 const individualFaqs = [
-  { q: 'Which plan should I choose for interview practice?', a: 'Choose Individual to practise on your own. Compare the longest interview you can take and the credits you receive with each plan.' },
+  { q: 'Which plan should I choose for interview practice?', a: 'Choose Individual to practice on your own. Compare the longest interview you can take and the credits you receive with each plan.' },
   { q: 'Can I use my credits for more than interviews?', a: 'Yes. Practice interviews, CV analysis and Learning Studio share one credit balance.' },
   { q: 'Do I need an organization account?', a: 'No. You can use an individual account to prepare for interviews and review your CV.' },
 ];
@@ -60,7 +60,7 @@ function planCard(plan) {
     ${plan.yearly ? `<noscript><p class="plan__note">${inr(plan.yearly)} billed yearly, including GST.</p></noscript>` : ''}
     <div class="plan__credits"><strong>${plan.creditTitle}</strong><span>${plan.creditNote}</span></div>
     ${button({ ...action, variant: plan.featured ? 'primary' : 'secondary', track: 'plan_cta', trackLabel: plan.id })}
-    ${checklist(plan.features)}
+    ${checklist(plan.features.map((line) => (notYetAvailable.includes(line) ? `${line} <small class="plan__pending">Not available yet</small>` : line)))}
     ${plan.upgrade ? `<p class="plan__upgrade">${plan.upgrade}</p>` : ''}
   </article>`;
 }
@@ -69,7 +69,7 @@ function planCard(plan) {
 export const pricing = {
   path: '/pricing/',
   title: 'Pricing for Organizations and Individuals',
-  description: 'Compare SenseHire plans for hiring teams and individuals. Explore monthly and annual pricing, interview credits, CV analysis and practice tools.',
+  description: 'Compare SenseHire plans for hiring teams and individuals: monthly and annual prices including GST, seats, interviews, assessments and usage credits.',
   connectSrc: [plansBase.origin],
   hideMobileCta: true,
   priority: 0.9,
@@ -83,7 +83,7 @@ ${pageHero({
   lead: 'Compare hiring plans for your organization or choose a personal plan for interview practice, CV analysis and learning.',
 })}
 
-<div data-pricing data-plans-base="${esc(plansBase.href)}" data-app-origin="${site.app.signInUrl ? esc(new URL(site.app.signInUrl).origin) : ''}">
+<div data-pricing data-plans-base="${esc(plansBase.href)}" data-app-origin="${site.app.signInUrl ? esc(new URL(site.app.signInUrl).origin) : ''}" data-pending="${esc(notYetAvailable.join('|'))}">
 <section class="section section--flush-top" aria-labelledby="plans-title">
   <div class="container container--wide">
     <h2 class="sr-only" id="plans-title">Plans</h2>
@@ -106,6 +106,7 @@ ${pageHero({
       <div class="plans">${individualPlans.map(planCard)}</div>
       <p class="note center plan-footnote">Prices in INR, including GST at the rate in brackets.</p>
     </div>
+    <p class="note center" data-org-details>${notYetAvailable.join(' and ')} are part of the plan list but not available yet. Our team switches Assessment Hub on for your organization.</p>
   </div>
 </section>
 
@@ -116,7 +117,7 @@ ${pageHero({
     <div class="table-wrap" tabindex="0" role="region" aria-label="Plan comparison table">
       <table class="data data--compare">
         <thead>
-          <tr>${['Plan', 'Credits', 'Seats', 'Interview limits', 'Recordings'].map(label => `<th scope="col">${label}</th>`)}</tr>
+          <tr>${['Plan', 'Credits', 'Seats', 'Interview limits', 'Assessments', 'Recordings'].map(label => `<th scope="col">${label}</th>`)}</tr>
         </thead>
         <tbody>
           ${plans.map(plan => html`<tr>
@@ -124,6 +125,7 @@ ${pageHero({
             <td>${plan.creditTitle} · ${plan.creditNote}</td>
             <td>${plan.seatLimit}</td>
             <td>${plan.interviewLimit}</td>
+            <td>${plan.assessments}</td>
             <td>${plan.recordings}</td>
           </tr>`)}
         </tbody>
@@ -270,9 +272,9 @@ export const contact = {
           </div>
           <div class="form__row">
             <div class="field">
-              <label for="f-company">Company or organisation</label>
+              <label for="f-company">Company or organization</label>
               <input id="f-company" name="company" type="text" maxlength="160" autocomplete="organization" required aria-describedby="f-company-error">
-              <p class="field__error" id="f-company-error">Enter your company or organisation.</p>
+              <p class="field__error" id="f-company-error">Enter your company or organization.</p>
             </div>
             <div class="field">
               <label for="f-interest">What would you like?</label>
@@ -285,6 +287,8 @@ export const contact = {
                 <option value="business">Business plan</option>
                 <option value="enterprise">Enterprise terms</option>
                 <option value="gcc">GCC workforce planning</option>
+                <option value="assessments">Assessment Hub</option>
+                <option value="integrations">A connection to our hiring or HR system</option>
                 <option value="security">A security review</option>
               </select>
             </div>

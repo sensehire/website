@@ -18,6 +18,12 @@ export const creditRates = [
   'Search, dashboards, reports, help Free',
 ];
 
+/**
+ * Lines of the plan catalogue that the application does not offer yet. The cards keep the wording of the service and
+ * say so beside it, also when the current plans are loaded (scripts/08-pricing.js). Remove a line when it goes live.
+ */
+export const notYetAvailable = ['WhatsApp and SMS outreach', 'Audit Export'];
+
 const formatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 
 /** @param {number} amount */
@@ -156,13 +162,14 @@ export const plans = [
   const interviewLimit = `${plan.interviewsPerMonth
     ? `Up to ${plan.interviewsPerMonth} interviews${trial ? '' : ' a month'}` : 'No monthly interview cap'}, ${plan.minutes} minutes each`;
   const recordings = plan.highlights.find(line => line.startsWith('Recording Retention'));
+  const assessments = plan.highlights.find(line => line.startsWith('Assessment Hub ·'))?.split(' · ')[1] ?? 'Not included';
   // Scheduling limits are independent of the number of interviews credits can fund.
   const creditTitle = plan.credits ? `${formatter.format(plan.credits)} credits` : 'Committed credits';
   const creditNote = plan.credits
     ? `${trial ? 'once' : 'a month'} · about ${Math.floor(plan.credits / (2 * quarterHourCredits))} half-hour interviews`
     : 'Committed annual pool, trued up each quarter';
   return {
-    ...plan, seatLimit, interviewLimit, recordings, creditTitle, creditNote,
+    ...plan, seatLimit, interviewLimit, recordings, assessments, creditTitle, creditNote,
     features: [seatLimit, interviewLimit, ...plan.highlights],
   };
 });

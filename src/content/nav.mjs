@@ -22,6 +22,7 @@ export const nav = [
         label: 'Interview and assess',
         links: [
           { title: 'AI Interviews', desc: 'Structured voice interviews and workplace scenarios', href: '/platform/ai-interviews/', icon: 'mic' },
+          { title: 'Assessment Hub', desc: 'Skills tests your reviewers score with clear rules', href: '/platform/assessment-hub/', icon: 'list-checks' },
           { title: 'Interview Integrity', desc: 'Fraud detection with identity, voice and screen checks', href: '/platform/interview-integrity/', icon: 'scan-face' },
           { title: 'Evaluation Reports', desc: 'Check scores against the answers behind them', href: '/platform/evaluation-reports/', icon: 'clipboard-check' },
           { title: 'Coding and Whiteboard', desc: 'Optional exercises for technical roles', href: '/platform/technical-assessments/', icon: 'code' },
@@ -31,16 +32,17 @@ export const nav = [
         id: 'hire',
         label: 'Source and hire',
         links: [
-          { title: 'Candidate Management', desc: 'Talent Hub, CV parsing and the Public Job Board', href: '/platform/candidate-management/', icon: 'users' },
+          { title: 'Candidate Management', desc: 'Talent Hub, engagement queue and the job board', href: '/platform/candidate-management/', icon: 'users' },
           { title: 'Talent Intelligence', desc: 'Talent Map, skills and past interviews', href: '/platform/talent-intelligence/', icon: 'map' },
-          { title: 'Analytics and Reporting', desc: 'Hiring dashboards and a reporting assistant', href: '/platform/analytics/', icon: 'bar-chart' },
+          { title: 'Analytics and Reporting', desc: 'Dashboards, hiring reports and an assistant', href: '/platform/analytics/', icon: 'bar-chart' },
         ],
       },
       {
         id: 'plan',
         label: 'Plan and govern',
         links: [
-          { title: 'Workforce Intelligence', desc: 'Plan hiring, transfers and reskilling', href: '/platform/workforce-intelligence/', icon: 'network' },
+          { title: 'Workforce Intelligence', desc: 'Plan seats, close skill gaps and compare cities', href: '/platform/workforce-intelligence/', icon: 'network' },
+          { title: 'Integrations', desc: 'Greenhouse, Keka, job boards and file imports', href: '/platform/integrations/', icon: 'plug' },
           { title: 'Administration and Privacy', desc: 'Roles, audit trail, consent and data requests', href: '/platform/administration/', icon: 'settings' },
         ],
       },
@@ -61,19 +63,19 @@ export const nav = [
         id: 'teams',
         label: 'By team',
         links: [
-          { title: 'Enterprise Talent Acquisition', desc: 'Standardise first rounds across teams', href: '/solutions/enterprise-hiring/', icon: 'building' },
-          { title: 'Global Capability Centers', desc: 'Compare locations and plan each centre', href: '/solutions/gcc/', icon: 'globe' },
+          { title: 'Enterprise Talent Acquisition', desc: 'Give first rounds one standard across teams', href: '/solutions/enterprise-hiring/', icon: 'building' },
+          { title: 'Global Capability Centers', desc: 'Plan each center seat by seat', href: '/solutions/gcc/', icon: 'globe' },
           { title: 'Technology Hiring', desc: 'Assess code and system design together', href: '/solutions/technology-hiring/', icon: 'cpu' },
           { title: 'Small Teams', desc: 'Run a first round without booking a panel', href: '/solutions/small-teams/', icon: 'users' },
           { title: 'Recruitment Agencies', desc: 'Revisit past interviews for a new brief', href: '/solutions/recruitment-agencies/', icon: 'briefcase' },
         ],
       },
       {
-        id: 'programmes',
-        label: 'By programme',
+        id: 'programs',
+        label: 'By program',
         links: [
-          { title: 'High-Volume and Campus Drives', desc: 'Interview a whole intake in scheduled waves', href: '/solutions/high-volume-hiring/', icon: 'graduation-cap' },
-          { title: 'Candidate Experience', desc: 'What candidates see, consent to and can practise', href: '/candidate-experience/', icon: 'user-check' },
+          { title: 'High-Volume and Campus Drives', desc: 'Assess a whole intake and track the results', href: '/solutions/high-volume-hiring/', icon: 'graduation-cap' },
+          { title: 'Candidate Experience', desc: 'What candidates see, consent to and can practice', href: '/candidate-experience/', icon: 'user-check' },
         ],
       },
     ],
@@ -96,7 +98,7 @@ export const nav = [
         id: 'guides',
         label: 'Explore',
         links: [
-          { title: 'Product Tour', desc: 'Follow a branch service interview into review', href: '/tour/', icon: 'play' },
+          { title: 'Product Tour', desc: 'Follow an interview into review, or watch a video', href: '/tour/', icon: 'play' },
           { title: 'Sample Report', desc: 'Inspect the evidence behind an answer', href: '/tour/#evidence', icon: 'file-text' },
           { title: 'ROI Calculator', desc: 'Estimate time and cost from your inputs', href: '/roi-calculator/', icon: 'line-chart' },
         ],
@@ -153,6 +155,7 @@ export const footerNav = [
     links: [
       { title: 'Platform overview', href: '/platform/' },
       { title: 'AI Interviews', href: '/platform/ai-interviews/' },
+      { title: 'Assessment Hub', href: '/platform/assessment-hub/' },
       { title: 'Coding and Whiteboard', href: '/platform/technical-assessments/' },
       { title: 'Interview Integrity', href: '/platform/interview-integrity/' },
       { title: 'Evaluation Reports', href: '/platform/evaluation-reports/' },
@@ -160,6 +163,7 @@ export const footerNav = [
       { title: 'Talent Intelligence', href: '/platform/talent-intelligence/' },
       { title: 'Workforce Intelligence', href: '/platform/workforce-intelligence/' },
       { title: 'Analytics and Reporting', href: '/platform/analytics/' },
+      { title: 'Integrations', href: '/platform/integrations/' },
       { title: 'Administration and Privacy', href: '/platform/administration/' },
     ],
   },
@@ -182,6 +186,7 @@ export const footerNav = [
     label: 'Resources',
     links: [
       { title: 'Product tour', href: '/tour/' },
+      { title: 'Short videos', href: '/tour/#videos' },
       { title: 'ROI calculator', href: '/roi-calculator/' },
       { title: 'Pricing', href: '/pricing/' },
       { title: 'Questions and answers', href: '/faq/' },

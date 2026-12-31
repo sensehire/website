@@ -17,6 +17,7 @@ const TYPES = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
   '.md': 'text/markdown; charset=utf-8', '.mp4': 'video/mp4', '.webm': 'video/webm',
+  '.vtt': 'text/vtt; charset=utf-8',
 };
 
 async function resolveFile(urlPath) {
@@ -39,9 +40,20 @@ http.createServer(async (req, res) => {
   if (!file) { file = await resolveFile('/404.html'); status = 404; }
   if (!file) { res.writeHead(404).end('Not found'); return; }
   const body = await readFile(file);
-  res.writeHead(status, {
+  const headers = {
     'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
-    'Cache-Control': 'no-cache',
-  });
+    'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes',
+  };
+  // Like GitHub Pages: players ask for a video piece by piece, and Safari plays nothing without it.
+  const range = status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+    const end = Math.min(range[1] && range[2] ? Number(range[2]) : body.length - 1, body.length - 1);
+    if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${body.length}` }).end(); return; }
+    res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${body.length}`, 'Content-Length': end - start + 1 });
+    res.end(body.subarray(start, end + 1));
+    return;
+  }
+  res.writeHead(status, { ...headers, 'Content-Length': body.length });
   res.end(body);
 }).listen(port, () => console.log(`Serving ${root} at http://localhost:${port}`));

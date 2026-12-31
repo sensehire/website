@@ -58,6 +58,7 @@ async function build() {
   const { site, absoluteUrl } = await load('site.config.mjs');
   const { pages, redirects } = await load('pages/index.mjs');
   const { renderDocument } = await load('components/layout.mjs');
+  const { videoSitemap } = await load('components/video.mjs');
 
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
@@ -120,8 +121,8 @@ async function build() {
   // Avoid reporting a publication date for every URL on unrelated rebuilds.
   const urls = pages
     .filter((p) => !p.noindex)
-    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><priority>${(p.priority ?? 0.6).toFixed(1)}</priority></url>`);
-  await writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+    .map((p) => `  <url><loc>${absoluteUrl(p.path)}</loc><priority>${(p.priority ?? 0.6).toFixed(1)}</priority>${(p.videos ?? []).map(videoSitemap).join('')}</url>`);
+  await writeOut('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   await writeOut('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`);
 
   // Keep the requested dossier available to local reviewers only. GitHub Pages

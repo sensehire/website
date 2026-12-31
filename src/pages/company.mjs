@@ -17,7 +17,7 @@ const principles = [
 export const company = {
   path: '/company/',
   title: 'About SenseHire',
-  description: 'Learn how SenseHire helps teams across industries use role-specific interviews, human review and talent intelligence to make hiring decisions.',
+  description: 'Learn how SenseHire helps teams across industries use role-specific interviews, assessments, human review and workforce planning to decide whom to hire.',
   priority: 0.6,
   breadcrumbs: [{ name: 'About', path: '/company/' }],
   render: () => html`
@@ -40,7 +40,7 @@ ${pageHero({
       <div class="split__copy" data-reveal>
         <p class="eyebrow">Vision</p>
         <h2>Put interview evidence to work again</h2>
-        <p>Skills demonstrated today can matter for another role tomorrow. We want hiring teams to find that evidence again, with the candidate’s permission, and workforce planners to understand the skills their organisation needs next.</p>
+        <p>Skills demonstrated today can matter for another role tomorrow. We want hiring teams to find that evidence again, with the candidate’s permission, and workforce planners to understand the skills their organization needs next.</p>
       </div>
     </div>
   </div>
@@ -98,12 +98,12 @@ ${ctaBand({ id: 'cta-company' })}
 `,
 };
 
-const UPDATED = '28 November 2026';
+const UPDATED = '31 December 2026';
 
 function leadSentence() {
   return site.lead.endpoint
-    ? 'When you submit the demo request form, the details you enter (name, work e-mail, organisation, request type and any optional industry or hiring details) are sent to us so that we can reply.'
-    : 'The demo request form does not transmit anything from this website. It prepares an e-mail in your own mail application, addressed to us. If you send that e-mail, we receive what you wrote and your e-mail address, as with any e-mail.';
+    ? 'When you submit the demo request form, the details you enter (name, work email, organization, request type and any optional industry or hiring details) are sent to us so that we can reply.'
+    : 'The demo request form does not transmit anything from this website. It prepares an email in your own mail application, addressed to us. If you send that email, we receive what you wrote and your email address, as with any email.';
 }
 
 function analyticsSentence() {
@@ -124,7 +124,7 @@ ${pageHero({ trail: [{ name: 'Privacy', path: '/legal/privacy/' }], eyebrow: 'Le
 <section class="section section--flush-top">
   <div class="container">
     <div class="prose">
-      <p class="updated">Last updated 20 December 2026.</p>
+      <p class="updated">Last updated ${UPDATED}.</p>
       <h2>Who we are</h2>
       <p>This website is operated by SenseHire Private Limited ("SenseHire", "we"). You can reach us about privacy at <a href="mailto:${site.contact.supportEmail}">${site.contact.supportEmail}</a>; please put "Privacy" in the subject line.</p>
       <h2>What this website collects</h2>
@@ -132,14 +132,15 @@ ${pageHero({ trail: [{ name: 'Privacy', path: '/legal/privacy/' }], eyebrow: 'Le
         <li><strong>Preferences:</strong> The site saves your choice of light or dark theme in your browser’s local storage. It never leaves your device.</li>
         <li><strong>Analytics and tracking:</strong> ${analyticsSentence()}</li>
         <li><strong>The demo request form:</strong> ${leadSentence()}</li>
+        <li><strong>Videos:</strong> the short product videos come from this website, not from a video platform. A video loads only when you press play and sets no cookies.</li>
         <li><strong>The ROI calculator:</strong> the numbers you enter are used in your browser only and are not sent anywhere.</li>
         ${site.app.signInUrl ? `<li><strong>Signing in:</strong> before sending you on, the Sign in page checks that the SenseHire application at ${esc(new URL(site.app.signInUrl).host)} answers. That check is a plain request from your browser to our application's server, which, like any web server, sees technical data such as your IP address. Nothing you type on this website is sent with it.</li>` : ''}
         <li><strong>Server logs:</strong> the site is served by GitHub Pages. Like any web host, GitHub processes technical data such as your IP address when you request a page, under its own privacy statement.</li>
       </ul>
-      <h2>If you e-mail us</h2>
-      <p>We use what you send us to reply and to follow up on your enquiry. We do not sell personal data. Our e-mail is hosted by a third-party provider, which processes it on our behalf.</p>
+      <h2>If you email us</h2>
+      <p>We use what you send us to reply and to follow up on your inquiry. We do not sell personal data. Our email is hosted by a third-party provider, which processes it on our behalf.</p>
       <h2>The SenseHire product</h2>
-      <p>This notice does not cover the SenseHire product. When an organisation uses SenseHire to interview you, that organisation decides why and how your data is used, and its own privacy notice applies. Candidates can see and withdraw their consents and raise access or erasure requests from inside the product, or by contacting the organisation that invited them.</p>
+      <p>This notice does not cover the SenseHire product. When an organization uses SenseHire to interview you, that organization decides why and how your data is used, and its own privacy notice applies. Candidates can see and withdraw their consents and raise access or erasure requests from inside the product, or by contacting the organization that invited them.</p>
       <h2>Your choices</h2>
       <p>You can ask us what personal data we hold about you from your contact with us, and ask us to correct or delete it, by writing to the address above. Depending on where you live, data-protection law may give you further rights.</p>
       <h2>Changes</h2>
@@ -166,15 +167,15 @@ ${pageHero({ trail: [{ name: 'Terms', path: '/legal/terms/' }], eyebrow: 'Legal'
       <h2>About these terms</h2>
       <p>This website is operated by SenseHire Private Limited. By using it you accept these terms. If you do not accept them, please do not use the website.</p>
       <h2>The product is covered by its own agreement</h2>
-      <p>Access to and use of the SenseHire product is governed by the written agreement between SenseHire and the customer organisation, including its commercial and data-protection terms. Nothing on this website changes that agreement.</p>
+      <p>Access to and use of the SenseHire product is governed by the written agreement between SenseHire and the customer organization, including its commercial and data-protection terms. Nothing on this website changes that agreement.</p>
       <h2>Information on this website</h2>
       <p>We describe the product as accurately as we can at the date shown on each page, including what it does not do. The product changes, so a description here is not a warranty that a capability will be available to you. Screenshots show sample data.</p>
-      <p>Prices are shown in Indian rupees before tax and are an invitation to discuss an order, not an offer capable of acceptance. The price and terms that apply to you are those in your order or agreement.</p>
+      <p>Prices are shown in Indian rupees and include GST unless we say otherwise. They are an invitation to discuss an order, not an offer capable of acceptance. The price and terms that apply to you are those in your order or agreement.</p>
       <p>The ROI calculator produces an estimate from the numbers you enter. It is not a forecast or a guarantee of results.</p>
       <h2>Using the website</h2>
-      <p>You may view, link to and quote from this website. You may not attempt to disrupt it, gain unauthorised access to it, or use it to mislead others about SenseHire.</p>
+      <p>You may view, link to and quote from this website. You may not attempt to disrupt it, gain unauthorized access to it, or use it to mislead others about SenseHire.</p>
       <h2>Intellectual property</h2>
-      <p>The SenseHire name and logo, and the text, images and software on this website, belong to SenseHire or its licensors. Fonts and icons are used under open-source licences.</p>
+      <p>The SenseHire name and logo, and the text, images and software on this website, belong to SenseHire or its licensors. Fonts and icons are used under open-source licenses.</p>
       <h2>Liability</h2>
       <p>The website is provided as it is. To the extent the law allows, SenseHire is not liable for loss arising from reliance on the website alone. Nothing in these terms limits liability that cannot be limited by law.</p>
       <h2>Contact</h2>

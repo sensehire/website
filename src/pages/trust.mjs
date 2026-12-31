@@ -16,18 +16,18 @@ const controls = [
   {
     id: 'access', eyebrow: 'Access', title: 'Identity and access',
     items: [
-      ['key', 'Sign-in through OpenID Connect', 'The identity service supports an authorisation code flow with PKCE. Discuss identity provider configuration during onboarding.'],
+      ['key', 'Sign-in through OpenID Connect', 'The identity service supports an authorization code flow with PKCE. Discuss identity provider configuration during onboarding.'],
       ['lock', 'Two-factor sign-in', 'Time-based one-time passwords, with brute-force protection and a password policy on the identity service.'],
-      ['users', 'Roles read from the signed token', 'Protected services use signed tokens to check the user’s identity, role and organisation.'],
+      ['users', 'Roles read from the signed token', 'Protected services use signed tokens to check the user’s identity, role and organization.'],
       ['network', 'Separate service identities', 'Services that call each other use their own scoped credentials, and service-only roles are removed from any user token.'],
     ],
   },
   {
     id: 'isolation', eyebrow: 'Isolation', title: 'Tenant isolation',
     items: [
-      ['database', 'Organisation-scoped access', 'Services check the organisation associated with a request before returning or changing tenant records.'],
+      ['database', 'Organization-scoped access', 'Services check the organization associated with a request before returning or changing tenant records.'],
       ['layers', 'Row-level security where data is most sensitive', 'Candidate, workforce and skills databases include row-level security policies.'],
-      ['search', 'Filtered search', 'Keyword and semantic searches support filters by organisation.'],
+      ['search', 'Filtered search', 'Keyword and semantic searches support filters by organization.'],
       ['globe', 'One region per deployment', 'Each deployment uses a single data region. Verify the region and residency settings before rollout.'],
     ],
   },
@@ -37,7 +37,7 @@ const controls = [
       ['key', 'Encrypted recordings', 'Each recorded segment is encrypted with AES-256-GCM under a key per session, wrapped by a key per tenant, and linked in a hash chain. Playback copies are transcoded separately and rely on storage-level encryption, which is configured per deployment.'],
       ['file-text', 'Field-level encryption', 'Sensitive free-text fields in candidate and workforce records are encrypted with AES-256-GCM under a versioned key ring.'],
       ['shield-check', 'Uploads scanned', 'The document service scans uploads for malware and rejects them when it cannot complete the scan.'],
-      ['lock', 'Production configuration checks', 'In production configurations, services refuse to start if a required secret is empty or a known development default. Recording key-encryption keys can be held in HashiCorp Vault.'],
+      ['lock', 'Production configuration checks', 'In production configurations, services refuse to start if a required secret is empty or a known development default. Recording key-encryption keys can be held in a separate vault, such as OpenBao or HashiCorp Vault.'],
     ],
   },
   {
@@ -47,13 +47,15 @@ const controls = [
       ['file-text', 'Access and erasure requests', 'Candidates can submit requests directly. Reviewers verify identity and track the request against its deadline.'],
       ['history', 'Erasure records', 'The workflow checks for legal holds before deletion. Recording erasure covers the session key and recording files. Completed erasures generate a certificate.'],
       ['clock', 'Retention policies', 'Retention runs on a schedule and each run is logged. How long recordings are kept is set for your deployment and agreed before go-live.'],
+      ['plug', 'What connected systems receive', 'Greenhouse and Keka get interview status, the final decision and a report link, if you allow it. Identity checks, integrity flags, recordings and transcripts are never sent.'],
+      ['list-checks', 'Less monitoring in assessments', 'Assessments use no camera, microphone, screen or ID check. They record window changes and pasted text, and show candidates what is recorded before they start.'],
     ],
   },
   {
     id: 'audit', eyebrow: 'Audit trail', title: 'Who reviewed the decision?',
     items: [
       ['user-check', 'A record of each review', 'The hiring report separates the recruiter review, manager review and final decision. Submitted reviews lock, and the team records a reason for overriding the recommendation.'],
-      ['history', 'Tamper-evident audit log', 'Authorised operators can check recorded platform events. New entries link to earlier ones, and scheduled checks look for changes to the log.'],
+      ['history', 'Tamper-evident audit log', 'Authorized SenseHire staff can check recorded platform events. New entries link to earlier ones, and scheduled checks look for changes to the log. There is no audit page or export for customers today.'],
     ],
   },
   {
@@ -70,7 +72,7 @@ const controls = [
 export const security = {
   path: '/security/',
   title: 'Security and Privacy',
-  description: 'How SenseHire isolates tenants, encrypts recordings, records consent, handles erasure requests and keeps a tamper-evident audit log.',
+  description: 'How SenseHire isolates tenants, encrypts recordings, records consent, limits what connected systems receive and handles erasure requests.',
   priority: 0.8,
   breadcrumbs: [{ name: 'Security and privacy', path: '/security/' }],
   jsonLd: [faqJsonLd(securityFaqs)],
@@ -113,7 +115,7 @@ ${controls.map((group, index) => html`<section id="${group.id}" class="section${
         ${linkArrow('/responsible-ai/', 'How the AI is governed', 'security_ai')}
       </div>
       <div data-reveal>
-        ${callout({ icon: 'layers', title: 'Deployment', body: 'SenseHire runs as containerised services and is deployed with your team. Transport encryption at the edge and between internal services, key management and network controls depend on the deployment and are agreed during scoping.' })}
+        ${callout({ icon: 'layers', title: 'Deployment', body: 'SenseHire runs as containerized services and is deployed with your team. Transport encryption at the edge and between internal services, key management and network controls depend on the deployment and are agreed during scoping.' })}
         <div style="height:1rem"></div>
         ${callout({ icon: 'eye', title: 'Accessibility', body: 'The product publishes an accessibility statement and a self-assessed conformance report against WCAG 2.2 A and AA. It has not yet been audited by a third party.' })}
       </div>
@@ -140,7 +142,9 @@ const principles = [
   ['eye', 'Expression and tone estimates', 'Where enabled, reports may include expression estimates and an interpretation of answer tone. These estimates do not affect the score or establish intent.'],
   ['file-text', 'Consent before recording', 'A monitored interview requires consent to recording and other checks. Optional face analysis starts on and can be switched off. Co-browsing starts off.'],
   ['scale', 'Integrity and appeals', 'Reviewers examine incidents and supporting evidence. Integrity flags can reduce scores. Candidates can submit an appeal.'],
-  ['layers', 'A consistent structure', 'Teams can reuse a template and rubric for a role. Generated follow-ups are labelled with the reason they were asked.'],
+  ['layers', 'A consistent structure', 'Teams can reuse a template and rubric for a role. Generated questions are labeled with the reason they were asked.'],
+  ['sparkles', 'Clear rules when candidates use AI', 'In an assessment, your team sets for each section whether candidates may use AI. They see the rule first, and approved help does not lower a score.'],
+  ['list-checks', 'Proposals, not verdicts', 'AI can propose a score for a written answer in an assessment. It counts only after a reviewer confirms or changes it, with the name hidden.'],
   ['cpu', 'Models you can control', 'The language model gateway supports self-hosted models and approved endpoints. It tracks prompt versions and supports regression checks.'],
   ['history', 'A record of the review', 'Evaluations record the model and prompt version. Reviews are locked on submission, and platform events are written to a hash-chained audit log.'],
 ];
@@ -169,9 +173,10 @@ ${pageHero({
         <h3>${icon('cpu')}What SenseHire does</h3>
         ${checklist([
           'Asks the questions in your template and follows up on the answers',
-          'Transcribes the conversation and records scenario responses',
+          'Transcribes what the candidate says aloud',
           'Uses expected answers to grade technical depth and problem solving where available',
           'Records identity, voice and environment signals with their evidence',
+          'Proposes scores for written assessment answers, for a reviewer to confirm',
           'Writes a report with a score, a recommendation and its reasons',
         ])}
       </div>
@@ -235,9 +240,11 @@ ${pageHero({
         <li>${icon('minus')}<span><strong>No independent bias audit has been published.</strong> We do not claim the system is free of bias.</span></li>
         <li>${icon('minus')}<span><strong>Adverse-impact monitoring needs data we do not collect.</strong> A four-fifths-rule monitor is built in, but the product does not collect demographic data today.</span></li>
         <li>${icon('minus')}<span><strong>Scored incidents can reduce the overall result.</strong> Check the integrity breakdown in the report.</span></li>
+        <li>${icon('minus')}<span><strong>Dismissing a flag does not change the score.</strong> It records your judgment. Weigh the score and the dismissal together.</span></li>
+        <li>${icon('minus')}<span><strong>We have not published a validity study.</strong> Check that your questions and tasks reflect the job, and compare results with how people do in the role.</span></li>
         <li>${icon('minus')}<span><strong>Not every competency is graded on content.</strong> Communication, collaboration and engagement come from rule-based measures of the conversation.</span></li>
-        <li>${icon('minus')}<span><strong>Scoring equivalence across languages has yet to be established.</strong> Review transcripts and check grading against human judgements in each language you use.</span></li>
-        <li>${icon('minus')}<span><strong>There is no in-product accommodation workflow yet.</strong> Hiring teams should offer another route to candidates who need one.</span></li>
+        <li>${icon('minus')}<span><strong>Scoring equivalence across languages has yet to be established.</strong> Review transcripts and check grading against human judgment in each language you use.</span></li>
+        <li>${icon('minus')}<span><strong>Accommodations need a person.</strong> Candidates can ask for an alternative in the consent window, or for an adjustment before an assessment. Your team has to reply and arrange it.</span></li>
       </ul>
     </div>
   </div>

@@ -583,6 +583,7 @@ html:not(.js) .demo-frame .tabs::before {
   .for-teams .section-head, .home-faq .section-head { margin-bottom: 1rem; }
   .home-product .tabs__list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-radius: 1rem; }
   .home-product .tabs__tab { padding-inline: .55rem; font-size: .82rem; }
+  .home-product .tabs__tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .capabilities { grid-template-columns: 1fr; gap: 0; }

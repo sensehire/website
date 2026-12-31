@@ -26,12 +26,13 @@ node tools/measure-interactions.mjs
 
 | To change | Edit |
 |---|---|
-| Prices, seats, interview limits, plan features | `src/content/plans.mjs` |
+| Prices, seats, interview and assessment limits, plan features | `src/content/plans.mjs`. `notYetAvailable` lists catalogue lines the application does not offer yet; the cards say so beside them. |
 | Industry examples, sample conversations, panel notes and role prompts | `src/content/industries.mjs` feeds the homepage simulation, `/industries/` and the contact selector. Keep each example to three exchanges and maintain a stable id for shared links. |
 | Header menus and footer links | `src/content/nav.mjs` |
 | Questions and answers | `src/content/faqs.mjs` |
 | A capability page (text, sections, limits) | `src/content/platform.mjs` |
 | A solution page | `src/pages/solutions.mjs` |
+| Short videos: titles, transcripts, durations | `src/content/videos.mjs`; the player is `src/components/video.mjs` and `src/scripts/13-video.js` |
 | Home, pricing, contact, trust, company, legal | the matching file in `src/pages/` |
 | Scripted interview and report preview | `src/components/preview.mjs` and `src/scripts/10-preview.js` |
 | Page-specific bundles | `build.mjs` and `src/components/layout.mjs` |
@@ -62,7 +63,16 @@ Then `npm run build && npm run check`.
 
 The sample teaching, production planning, retail and branch service interviews use synthetic conversations. The banking report uses invented answers and scores for demonstration. Keep role names, transcript text and panel notes consistent when replacing a capture.
 
-Product screens come from local product components and demonstration fixtures. The interview preview is a scripted simulation. See `project-docs/redesign/implementation.md` and `tools/images.mjs` for sources. Run `npm run images` only with the full raw capture set available. Normal builds use the committed renditions.
+Product screens come from local product components and demonstration fixtures. The interview preview is a scripted simulation. See `project-docs/redesign/implementation.md` and `tools/images.mjs` for sources. Run `npm run images` only with the full raw capture set available. Normal builds use the committed renditions. To replace single pictures, name them: `node tools/images.mjs --only talent-map,gcc-gaps`. All other files stay as they are.
+
+## Short videos
+
+Three videos of 75 to 84 seconds are served from `src/static/assets/video/` as MP4 (H.264, AAC) with English WebVTT captions. They show the application with invented data. Nothing loads before a visitor presses play: the page has a picture, a play button and a transcript. Without JavaScript the browser's own player is shown instead.
+
+- Show one with `video('get-started')`. Add its id to the page's `videos` for the sitemap and `videoJsonLd('get-started')` to its `jsonLd`.
+- The captions and the transcript repeat the narration word for word. `tests/videos.spec.mjs` checks that, the length of 30 to 90 seconds, playback, and that nothing loads early.
+- Safari asks for videos in byte ranges. GitHub Pages supports that, and so does `tools/serve.mjs`.
+- The scripts that make them stay local, in `tools/product-shots/video/`.
 
 ## Logo and icons
 

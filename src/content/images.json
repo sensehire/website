@@ -159,6 +159,15 @@
       1416
     ]
   },
+  "interviewer": {
+    "width": 1588,
+    "height": 991,
+    "widths": [
+      480,
+      720,
+      1200
+    ]
+  },
   "interview-room": {
     "width": 2880,
     "height": 1720,
@@ -306,8 +315,8 @@
     ]
   },
   "talent-map": {
-    "width": 2672,
-    "height": 2280,
+    "width": 2696,
+    "height": 2324,
     "widths": [
       720,
       1200,
@@ -316,8 +325,27 @@
     ]
   },
   "talent-map-focus": {
-    "width": 1992,
-    "height": 1480,
+    "width": 2016,
+    "height": 1498,
+    "widths": [
+      640,
+      1000,
+      1640
+    ]
+  },
+  "talent-map-cities": {
+    "width": 2696,
+    "height": 2324,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2320
+    ]
+  },
+  "talent-map-cities-focus": {
+    "width": 2016,
+    "height": 1620,
     "widths": [
       640,
       1000,
@@ -325,8 +353,8 @@
     ]
   },
   "site-planner": {
-    "width": 2672,
-    "height": 2280,
+    "width": 2696,
+    "height": 2058,
     "widths": [
       720,
       1200,
@@ -335,11 +363,258 @@
     ]
   },
   "site-planner-focus": {
-    "width": 708,
-    "height": 1898,
+    "width": 672,
+    "height": 1864,
     "widths": [
       460,
-      690
+      672
+    ]
+  },
+  "assessment-task": {
+    "width": 2720,
+    "height": 1700,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "assessment-task-focus": {
+    "width": 1392,
+    "height": 1342,
+    "widths": [
+      480,
+      840,
+      1392
+    ]
+  },
+  "assessment-review": {
+    "width": 2004,
+    "height": 1505,
+    "widths": [
+      720,
+      1200,
+      2004
+    ]
+  },
+  "assessment-review-focus": {
+    "width": 856,
+    "height": 1100,
+    "widths": [
+      480,
+      856
+    ]
+  },
+  "assessment-tests": {
+    "width": 2440,
+    "height": 1064,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2440
+    ]
+  },
+  "assessment-tests-focus": {
+    "width": 1010,
+    "height": 620,
+    "widths": [
+      480,
+      1010
+    ]
+  },
+  "gcc-overview": {
+    "width": 2632,
+    "height": 1462,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "gcc-overview-focus": {
+    "width": 1090,
+    "height": 1110,
+    "widths": [
+      480,
+      840,
+      1090
+    ]
+  },
+  "gcc-gaps": {
+    "width": 1868,
+    "height": 1466,
+    "widths": [
+      720,
+      1200,
+      1868
+    ]
+  },
+  "gcc-gaps-focus": {
+    "width": 920,
+    "height": 1210,
+    "widths": [
+      480,
+      920
+    ]
+  },
+  "gcc-hiring": {
+    "width": 2640,
+    "height": 1082,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "gcc-hiring-focus": {
+    "width": 1150,
+    "height": 560,
+    "widths": [
+      480,
+      1150
+    ]
+  },
+  "talent-sources": {
+    "width": 2640,
+    "height": 1310,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2400
+    ]
+  },
+  "talent-sources-focus": {
+    "width": 1100,
+    "height": 640,
+    "widths": [
+      480,
+      1100
+    ]
+  },
+  "manager-dashboard": {
+    "width": 2392,
+    "height": 1278,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2392
+    ]
+  },
+  "manager-dashboard-focus": {
+    "width": 786,
+    "height": 560,
+    "widths": [
+      480,
+      786
+    ]
+  },
+  "talent-hub-matches": {
+    "width": 2292,
+    "height": 1005,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2292
+    ]
+  },
+  "talent-hub-matches-focus": {
+    "width": 1150,
+    "height": 724,
+    "widths": [
+      480,
+      840,
+      1150
+    ]
+  },
+  "engagement-queue": {
+    "width": 2388,
+    "height": 1240,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2388
+    ]
+  },
+  "engagement-queue-focus": {
+    "width": 1160,
+    "height": 790,
+    "widths": [
+      480,
+      1160
+    ]
+  },
+  "interview-schedule": {
+    "width": 2292,
+    "height": 1456,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2292
+    ]
+  },
+  "interview-schedule-focus": {
+    "width": 1020,
+    "height": 1000,
+    "widths": [
+      480,
+      1020
+    ]
+  },
+  "analytics-assistant": {
+    "width": 2292,
+    "height": 1156,
+    "widths": [
+      720,
+      1200,
+      1800,
+      2292
+    ]
+  },
+  "analytics-assistant-focus": {
+    "width": 1130,
+    "height": 650,
+    "widths": [
+      480,
+      1130
+    ]
+  },
+  "video-get-started": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "video-read-a-report": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "video-your-interview": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
     ]
   },
   "look-female-4": {
@@ -374,6 +649,14 @@
       320
     ]
   },
+  "look-female-5": {
+    "width": 600,
+    "height": 750,
+    "widths": [
+      160,
+      320
+    ]
+  },
   "look-male-3": {
     "width": 600,
     "height": 750,
@@ -398,23 +681,6 @@
       320
     ]
   },
-  "interviewer": {
-    "width": 1588,
-    "height": 991,
-    "widths": [
-      480,
-      720,
-      1200
-    ]
-  },
-  "look-female-5": {
-    "width": 600,
-    "height": 750,
-    "widths": [
-      160,
-      320
-    ]
-  },
   "look-male-4": {
     "width": 600,
     "height": 750,
@@ -429,30 +695,6 @@
     "widths": [
       160,
       320
-    ]
-  },
-  "gcc-members": {
-    "width": 448,
-    "height": 329,
-    "widths": [
-      448
-    ]
-  },
-  "hiring-queue": {
-    "width": 1240,
-    "height": 520,
-    "widths": [
-      640,
-      1240
-    ]
-  },
-  "hiring-analytics": {
-    "width": 2100,
-    "height": 1268,
-    "widths": [
-      640,
-      1200,
-      2100
     ]
   }
 }

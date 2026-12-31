@@ -4,42 +4,50 @@ import { icon } from '../components/icons.mjs';
 import { industries } from '../content/industries.mjs';
 import { preview, PREVIEW_SIZES } from '../components/preview.mjs';
 import { shot, shotSrcset, button, linkArrow, tabs, ctaBand, faqList, faqJsonLd } from '../components/ui.mjs';
+import { video, videoJsonLd } from '../components/video.mjs';
 import { plans, inr } from '../content/plans.mjs';
 import { pickFaqs } from '../content/faqs.mjs';
 import { absoluteUrl } from '../site.config.mjs';
 
-const homeFaqs = pickFaqs(['product.industries','product.scenario','integrity.fraud','integrity.bias','candidates.report','candidates.support','pricing.trial']);
+const homeFaqs = pickFaqs(['product.industries','product.scenario','assessments.what','product.integrations','integrity.fraud','integrity.bias','candidates.support','pricing.trial']);
+const SHOWCASE_SIZES = '(min-width: 801px) min(780px, 51vw), 94vw';
+/** @type {{ key: string, label: string, icon: string, title: string, copy: string, href: string, more: string, video?: string, image?: string, mobile?: string, alt?: string }[]} */
 const stages = [
+  {
+    key:'overview', label:'Overview', icon:'play', title:'See how a team gets from an open role to a decision.',
+    copy:'Search for candidates, interview with structure and check the evidence. In just over a minute, see who does what and where people decide.',
+    href:'/tour/', more:'Take the full tour', video:'get-started'
+  },
   {
     key:'voice', label:'Voice interviews', icon:'audio-lines', title:'Start with the job. Follow the answer.',
     copy:'A pupil thinks one eighth is bigger than one sixth. A teacher suggests drawing two equal strips. The interviewer asks why they must be equal and keeps the answer for the panel.',
-    href:'ai-interviews', more:'Explore AI interviews', image:'education-interview', mobile:'education-focus',
+    href:'/platform/ai-interviews/', more:'Explore AI interviews', image:'education-interview', mobile:'education-focus',
     alt:'Nadia interviewing a maths teacher about a common misunderstanding with fractions.'
   },
   {
-    key:'scenario', label:'Scenarios', icon:'message', title:'What did they do when the plan changed?',
-    copy:'A parts delivery is late and two orders are due. In the Scenario tab, a production planner explains the situation, their task, the action they took and the result.',
-    href:'ai-interviews', more:'Explore interview formats', image:'manufacturing-scenario', mobile:'manufacturing-response',
-    alt:'A production planner explains how they changed the shift plan after a late delivery.'
+    key:'assessment', label:'Assessments', icon:'list-checks', title:'See the work before you meet.',
+    copy:'Which stores need a visit this week? Give candidates the orders and ask for a query. A rule checks the result, and a reviewer reads the reasoning.',
+    href:'/platform/assessment-hub/', more:'Explore Assessment Hub', image:'assessment-task', mobile:'assessment-task-focus',
+    alt:'A candidate writes a query for a sample task and checks its result before submitting.'
   },
   {
     key:'review', label:'Human review', icon:'user-check', title:'Check the answer behind the score.',
     copy:'Did the branch officer call back by four as promised? Check the transcript and the evidence behind the score. Apply the same criteria to everyone interviewing for the role.',
-    href:'evaluation-reports', more:'Explore evaluation reports', image:'branch-findings',
+    href:'/platform/evaluation-reports/', more:'Explore evaluation reports', image:'branch-findings',
     alt:'The report highlights a promised callback and suggests asking who would take over a longer delay.'
   },
   {
     key:'code', label:'Code &amp; design', icon:'code', title:'Add a practical task when the role calls for it.',
-    copy:'For a software role, ask candidates to write and run code or sketch a system on the whiteboard. Review the test results and diagram alongside their explanation.',
-    href:'technical-assessments', more:'Explore technical assessments', image:'interview-code', mobile:'interview-code-focus',
+    copy:'For a software role, ask candidates to write and run code or sketch a system on the whiteboard. Review the code and the diagram alongside their explanation.',
+    href:'/platform/technical-assessments/', more:'Explore coding and whiteboard', image:'interview-code', mobile:'interview-code-focus',
     alt:'A separate engineering example with a Python order handler in the code editor.'
   },
 ];
 const teams = [
   ['Enterprise hiring', 'Scale first rounds across teams with shared rubrics and recorded reviews.', 'enterprise-hiring'],
-  ['Campus hiring', 'Schedule a cohort in batches and track the drive from one dashboard.', 'high-volume-hiring'],
-  ['Global Capability Centers', 'Compare locations and plan for gaps in skill coverage.', 'gcc'],
-  ['Recruitment agencies', 'Organise shortlists and interview evidence by requisition.', 'recruitment-agencies'],
+  ['Campus hiring', 'Upload the CVs of a drive, send everyone the same assessment and track the results.', 'high-volume-hiring'],
+  ['Global Capability Centers', 'See the state of every seat, then hire, move or train to fill it.', 'gcc'],
+  ['Recruitment agencies', 'Organize shortlists and interview evidence by role.', 'recruitment-agencies'],
   ['Small teams', 'Run a structured first round without coordinating a panel.', 'small-teams'],
   ['Technology hiring', 'Bring coding, system design and discussion into one interview.', 'technology-hiring'],
 ];
@@ -49,6 +57,10 @@ const platformLinks = [
   ['users','Talent Hub','Search your candidate pool and build a shortlist.', '/platform/candidate-management/#talent-hub'],
   ['file-text','CV Analysis','See strengths, gaps and suggested edits to your CV.', '/candidate-experience/#cv-analysis'],
   ['briefcase','Public Job Board','Sign in to explore openings and request an interview.', '/candidate-experience/#job-board'],
+  ['send','Engagement Queue','Know whom to contact next, and what to do.', '/platform/candidate-management/#engagement'],
+  ['network','GCC workspace','Plan seats by quarter and close skill gaps.', '/platform/workforce-intelligence/'],
+  ['sparkles','Analytics Assistant','Ask about your hiring and check the count.', '/platform/analytics/#assistant'],
+  ['plug','Integrations','Connect Greenhouse or Keka and keep your records.', '/platform/integrations/'],
 ];
 
 const integrityChecks = [
@@ -61,18 +73,21 @@ export default {
   path: '/',
   title: 'AI Interviews, Assessments and Talent Intelligence',
   fullTitle: 'SenseHire | AI Interviews, Assessments & Talent Intelligence',
-  description: 'Run structured AI interviews across industries, from government and banking to education, healthcare and retail. Review answers and plan your workforce.',
+  description: 'Run structured AI interviews and skills assessments in any industry. Check the evidence behind each score, let people decide and plan the seats you need next.',
   priority: 1,
   head: `<link rel="preload" as="image" type="image/avif" imagesrcset="${shotSrcset('interviewer', 'avif')}" imagesizes="${PREVIEW_SIZES}" fetchpriority="high">`,
+  videos: ['get-started'],
   jsonLd: [
     {
       '@context':'https://schema.org','@type':'SoftwareApplication', name:'SenseHire',
       applicationCategory:'BusinessApplication', applicationSubCategory:'AI interview and talent intelligence platform',
       operatingSystem:'Web',url:absoluteUrl('/'),screenshot:absoluteUrl('/assets/img/product/branch-interview-1200.webp'),
-      description:'Structured AI interviews across industries with Talent Map, Talent Hub, CV Analysis, job listings, interview fraud checks and human-reviewed decisions.',
+      description:'Structured AI interviews and skills assessments across industries, with evidence for every score, interview fraud checks, workforce planning and human-reviewed decisions.',
+      featureList:['Structured AI interviews in five spoken languages','Skills assessments with ten task types','Evaluation reports with cited answers','Interview integrity checks with human review','Talent Hub, Talent Map and Talent Rediscovery','Engagement Queue and interview scheduling','GCC seat planning and skill gaps','Dashboards, hiring reports and Analytics Assistant','Greenhouse and Keka connections'],
       offers:pricedPlans.map(p=>({'@type':'Offer', name:p.name, price:String(p.monthly),priceCurrency:'INR',url:absoluteUrl('/pricing/#'+p.id),description:`${p.name} plan, per month including GST`})),
     },
     faqJsonLd(homeFaqs),
+    videoJsonLd('get-started'),
   ],
   render:()=>html`
 <section class="hero" aria-labelledby="headline">
@@ -136,11 +151,11 @@ export default {
     </div>
     ${tabs({id:'room',label:'Interview rounds',tabs:stages.map(s=>({
       ...s,panel:html`<div class="showcase">
-        <div><h3>${s.title}</h3><p>${s.copy}</p>${linkArrow('/platform/'+s.href+'/',s.more,'round_'+s.key)}</div>
-        ${shot(s.image,{alt:s.alt,mobile:s.mobile,sizes:'(min-width: 801px) min(780px, 51vw), 94vw',caption:'SenseHire product screen with sample data.'})}
+        <div><h3>${s.title}</h3><p>${s.copy}</p>${linkArrow(s.href,s.more,'round_'+s.key)}</div>
+        ${s.video ? video(s.video,{sizes:SHOWCASE_SIZES}) : shot(s.image,{alt:s.alt,mobile:s.mobile,sizes:SHOWCASE_SIZES,caption:'SenseHire product screen with sample data.'})}
       </div>`
     }))})}
-    <nav class="capabilities" aria-label="Find candidates and explore jobs">
+    <nav class="capabilities" aria-label="More of the platform">
       ${platformLinks.map(([symbol,title,text,href])=>html`<a href="${href}">
         ${icon(symbol)}<span><strong>${title}</strong>${text}</span>${icon('arrow-up-right')}
       </a>`)}
@@ -156,7 +171,7 @@ export default {
         ${linkArrow('/platform/analytics/#reports','Explore hiring reports','home_reports')}
         ${linkArrow('/roi-calculator/','Estimate time saved','home_roi')}
       </div>
-      ${shot('hiring-analytics', {alt:'Manager dashboard with interview trends, hiring funnel and pending decisions.',sizes:'(min-width: 801px) min(562px, 37vw), 94vw',caption:'Manager dashboard with sample data.'})}
+      ${shot('manager-dashboard', {alt:'Manager dashboard with reviews to do now, the health of each open requirement and the interviews of the day.',mobile:'manager-dashboard-focus',sizes:'(min-width: 801px) min(562px, 37vw), 94vw',caption:'Manager dashboard with sample data.'})}
     </div>
     <div class="team-list">${teams.map(([title,text,path])=>html`<a href="/solutions/${path}/"><span><strong>${title}</strong>${text}</span>${icon('arrow-up-right')}</a>`)}</div>
   </div>
@@ -166,7 +181,7 @@ export default {
     <div class="decision-grid">
       <div class="decision-trust">
         ${icon('shield-check')}<h2 id="start-title">Privacy and audit trails</h2>
-        <p>Candidates can review consent and request their data. Hiring teams record decisions and reasons for overrides. A tamper-evident audit log helps authorised staff investigate changes.</p>
+        <p>Candidates can review consent and request their data. Hiring teams record decisions and reasons for overrides. A tamper-evident audit log helps authorized staff investigate changes.</p>
         <div>${linkArrow('/security/#privacy','Privacy controls')}${linkArrow('/security/#audit','Audit trail')}</div>
       </div>
       <div class="decision-price">
