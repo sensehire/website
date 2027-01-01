@@ -96,7 +96,7 @@ export const plans = [
       'Assessment Hub · Up to 50 assessments a month',
     ],
     upgrade: 'Advanced integrity review, Interviewer Avatar choice, Talent Drives and 5 more: Growth',
-    cta: 'Talk to sales',
+    cta: 'Sign in to get started',
   },
   {
     id: 'growth', name: 'Growth',
@@ -121,7 +121,7 @@ export const plans = [
       'Assessment Hub · Up to 200 assessments a month',
       '25% of unused credits carry over',
     ],
-    cta: 'Talk to sales',
+    cta: 'Sign in to get started',
   },
   {
     id: 'business', name: 'Business',
@@ -137,7 +137,7 @@ export const plans = [
       'Assessment Hub · Up to 500 assessments a month',
       '50% of unused credits carry over',
     ],
-    cta: 'Talk to sales',
+    cta: 'Sign in to get started',
   },
   {
     id: 'enterprise', name: 'Enterprise',

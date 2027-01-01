@@ -105,7 +105,7 @@ test.describe('static pricing fallback', () => {
 
   test('plan buttons carry the plan into the contact form', async ({ page }) => {
     await page.goto('/pricing/');
-    await page.locator('#growth').getByRole('link', { name: 'Talk to sales' }).click();
+    await page.locator('#growth').getByRole('link', { name: 'Sign in to get started' }).click();
     await expect(page).toHaveURL(/\/contact\/\?interest=growth$/);
     await expect(page.locator('#f-interest')).toHaveValue('growth');
   });
