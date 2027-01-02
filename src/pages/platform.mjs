@@ -187,7 +187,7 @@ ${pageHero({
         ['Assess', 'Job-like tasks in the candidate’s own time.', '/platform/assessment-hub/'],
         ['Interview', 'Role-specific questions, with checks for fraud.', '/platform/ai-interviews/'],
         ['Decide', 'Two human reviews and a final decision.', '/platform/evaluation-reports/'],
-        ['Learn', 'Dashboards, reports and the Analytics Assistant.', '/platform/analytics/'],
+        ['Learn', 'Dashboards, reports and SenseMate Analytics.', '/platform/analytics/'],
       ].map(([title, text, href]) => `<a class="flow__step" href="${href}"><h3 class="h4">${title}</h3><p>${text}</p></a>`)}
     </div>
     <p class="industry-note">${linkArrow('/industries/', 'See interview examples by industry', 'platform_industries')}</p>

@@ -59,7 +59,7 @@ const platformLinks = [
   ['briefcase','Public Job Board','Sign in to explore openings and request an interview.', '/candidate-experience/#job-board'],
   ['send','Engagement Queue','Know whom to contact next, and what to do.', '/platform/candidate-management/#engagement'],
   ['network','GCC workspace','Plan seats by quarter and close skill gaps.', '/platform/workforce-intelligence/'],
-  ['sparkles','Analytics Assistant','Ask about your hiring and check the count.', '/platform/analytics/#assistant'],
+  ['sparkles','SenseMate Analytics','Ask about your hiring and check the count.', '/platform/analytics/#assistant'],
   ['plug','Integrations','Connect Greenhouse or Keka and keep your records.', '/platform/integrations/'],
 ];
 
@@ -83,7 +83,7 @@ export default {
       applicationCategory:'BusinessApplication', applicationSubCategory:'AI interview and talent intelligence platform',
       operatingSystem:'Web',url:absoluteUrl('/'),screenshot:absoluteUrl('/assets/img/product/branch-interview-1200.webp'),
       description:'Structured AI interviews and skills assessments across industries, with evidence for every score, interview fraud checks, workforce planning and human-reviewed decisions.',
-      featureList:['Structured AI interviews in five spoken languages','Skills assessments with ten task types','Evaluation reports with cited answers','Interview integrity checks with human review','Talent Hub, Talent Map and Talent Rediscovery','Engagement Queue and interview scheduling','GCC seat planning and skill gaps','Dashboards, hiring reports and Analytics Assistant','Greenhouse and Keka connections'],
+      featureList:['Structured AI interviews in five spoken languages','Skills assessments with ten task types','Evaluation reports with cited answers','Interview integrity checks with human review','Talent Hub, Talent Map and Talent Rediscovery','Engagement Queue and interview scheduling','GCC seat planning and skill gaps','Dashboards, hiring reports and SenseMate Analytics','Greenhouse and Keka connections'],
       offers:pricedPlans.map(p=>({'@type':'Offer', name:p.name, price:String(p.monthly),priceCurrency:'INR',url:absoluteUrl('/pricing/#'+p.id),description:`${p.name} plan, per month including GST`})),
     },
     faqJsonLd(homeFaqs),

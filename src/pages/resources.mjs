@@ -274,7 +274,7 @@ ${pageHero({
       <div class="split__copy">
         <p class="eyebrow">Help and Support</p>
         <h2 id="support-title">Need help with an interview?</h2>
-        <p>Open Help and Support in your account. Search the guides and FAQs, ask the AI assistant or use Contact Support to write to the team.</p>
+        <p>Open Help and Support in your account. Search the guides and FAQs, ask SenseMate, the AI assistant, or use Contact Support to write to the team.</p>
         <p>Can’t sign in? Email <a href="mailto:${site.contact.supportEmail}">${site.contact.supportEmail}</a>. Leave out passwords, ID photos and interview recordings.</p>
       </div>
       <div class="split__copy">

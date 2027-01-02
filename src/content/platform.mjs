@@ -639,7 +639,7 @@ export const platformPages = [
     nav: 'Analytics and Reporting',
     icon: 'bar-chart',
     title: 'Recruitment Analytics and Reporting',
-    description: 'Dashboards that show what needs attention now, hiring reports in PDF and Excel, and an analytics assistant that shows how each figure was worked out.',
+    description: 'Dashboards that show what needs attention now, hiring reports in PDF and Excel, and SenseMate Analytics, which shows how each figure was worked out.',
     eyebrow: 'Analytics and reporting',
     hero: { name: 'manager-dashboard', mobile: 'manager-dashboard-focus', alt: 'Manager dashboard: reviews and requirements that need attention now, the health of each open requirement and the interviews of the day.', caption: 'Manager dashboard with sample data.' },
     h1: 'See where your hiring pipeline <em>slows down.</em>',
@@ -647,7 +647,7 @@ export const platformPages = [
     facts: [
       ['gauge', 'A dashboard for each role', 'Enterprise admin, manager and recruiter'],
       ['bell', 'What needs you now', 'Reviews, approvals, stalled roles, replies'],
-      ['sparkles', 'Analytics Assistant', 'Plain questions, exact counts'],
+      ['sparkles', 'SenseMate Analytics', 'Plain questions, exact counts'],
       ['file-text', 'Hiring reports', 'PDF and Excel'],
     ],
     sections: [
@@ -658,7 +658,7 @@ export const platformPages = [
         bullets: ['Managers see reviews to do, requirements to approve and the workload of the team', 'Recruiters see what is overdue, what is due today and who has not replied', 'Enterprise admins see hiring by manager, seats, credits and plan usage', 'The rules behind each label are shown beside it'],
       },
       {
-        id: 'assistant', eyebrow: 'Analytics Assistant',
+        id: 'assistant', eyebrow: 'SenseMate Analytics',
         title: 'Ask about your hiring activity',
         body: '“Where are candidates dropping off?” Type the question or say it. The assistant picks a ready-made calculation, counts your records and shows how the figure was worked out.',
         bullets: [
@@ -667,7 +667,7 @@ export const platformPages = [
           'Pin answers to a board and email it every week to up to ten people',
           'Export an answer as an image, CSV, Excel or PDF',
         ],
-        shot: { name: 'analytics-assistant', mobile: 'analytics-assistant-focus', alt: 'Analytics Assistant with a question box, a few figures at a glance and suggested questions about interviews and drop-off.' },
+        shot: { name: 'analytics-assistant', mobile: 'analytics-assistant-focus', alt: 'SenseMate Analytics with a question box, a few figures at a glance and suggested questions about interviews and drop-off.' },
       },
       {
         id: 'reports', eyebrow: 'Reports',
@@ -825,7 +825,7 @@ export const platformPages = [
       {
         id: 'support', eyebrow: 'Help and Support',
         title: 'Find a guide or ask for help',
-        body: 'Search the knowledge base for guides, videos and FAQs. The AI assistant can cite relevant articles. If you still need help, write to the support team from your account.',
+        body: 'Search the knowledge base for guides, videos and FAQs. SenseMate, the AI assistant, can cite relevant articles. If you still need help, write to the support team from your account.',
         link: { href: '/candidate-experience/#support', label: 'Get help with an interview' },
       },
     ],
